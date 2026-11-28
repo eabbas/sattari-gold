@@ -9,12 +9,14 @@ use App\Models\aboutUsValue;
 use App\Models\aboutUsGallery;
 use App\Models\logo;
 use Illuminate\Support\Facades\Storage;
+use DB;
+use Log;
 
 
 class AboutUsController extends Controller{
     public function create(){
         $logo = logo::first();
-        $aboutUs = aboutUs::first();
+        $aboutUs = aboutUs::latest()->first();
         $categories = category::with('products')->has('products')->get();
         if($aboutUs){
             $aboutUs->value;
@@ -31,20 +33,8 @@ class AboutUsController extends Controller{
                     'description' => ['nullable'],
                     'ourStory' => ['nullable'],
                     'video' => ['nullable'],
-                    'title1' => ['nullable'],
-                    'description1' => ['nullable'],
-                    'imagecord1' => ['nullable'],
-                    'title2' => ['nullable'],
-                    'description2' => ['nullable'],
-                    'imagecord2' => ['nullable'],
-                    'title3' => ['nullable'],
-                    'description3' => ['nullable'],
-                    'imagecord3' => ['nullable'],
-                    'title4' => ['nullable'],
-                    'description4' => ['nullable'],
-                    'imagecord4' => ['nullable'],
-                    'image1' => ['nullable'],
-                    'image2' => ['nullable'],
+                    'cards' => ['nullable'],
+                    'banners' => ['nullable'],
                 ],
                 [
                 'title.required' => 'پر کردن این فیلد الزامی است.',
@@ -55,8 +45,8 @@ class AboutUsController extends Controller{
         if (isset($request->video)) {
             $img_path = $request->file('video')->store('video', 'public');
         }
-        $aboutUs=aboutUs::updateOrCreate(
-            ['id'=>1],
+        $aboutUs=aboutUs::firstOrCreate(
+            ['title'=>$request->title],
             [
             'title'=>$request->title,
             'description'=>$request->description,
@@ -64,89 +54,60 @@ class AboutUsController extends Controller{
             'video'=>$img_path
         ]);
         
-        $img_path1=null;
-        if (isset($request->imagecord1)) {
-            $img_path1 = $request->file('imagecord1')->store('imageaboutUs', 'public');
+        if(isset($request->cards) && count($request->cards) > 0){
+            DB::table('about_us_values')->truncate();
+            $files = Storage::disk('public')->files('aboutCards');
+            Storage::disk('public')->delete($files);
+            foreach($request->cards as $card){
+                $path = null;
+                if(isset($card['image'])){
+                    $name = time()."_".$card['image']->getClientOriginalName();
+                    $path = $card['image']->storeAs('aboutCards', $name, 'public');
+                }
+                $aboutValue = aboutUsValue::create([
+                    'title'=>$card['title'],
+                    'description'=>$card['description'],
+                    'image'=>$path,
+                    'about_us_id'=>$aboutUs->id
+                ]);
+            }
         }
-        aboutUsValue::updateOrCreate(
-            ['id'=>1],
-            [
-            'title'=>$request->title1,
-            'description'=>$request->description1,
-            'image'=>$img_path1,
-            'aboutUs_id'=>$aboutUs->id
-        ]);
 
-        $img_path2=null;
-        if (isset($request->imagecord2)) {
-            $img_path2 = $request->file('imagecord2')->store('imageaboutUs', 'public');
+        if(isset($request->banners) && count($request->banners) > 0){
+            $rows = aboutUsGallery::where('flag', 1)->get();
+            foreach($rows as $row){
+                if($row->image){
+                    Storage::disk('public')->delete($row->image);
+                }
+                $row->delete();
+            }
+            foreach($request->banners as $banner){
+                $name = time()."_".$banner->getClientOriginalName();
+                $path = $banner->storeAs('aboutGallery', $name, 'public');
+                
+                $aboutGallery = aboutUsGallery::create([
+                    'image'=>$path,
+                    'flag'=>1,
+                    'about_us_id'=>$aboutUs->id
+                ]);
+            }
         }
-        aboutUsValue::updateOrCreate(
-            ['id'=>2],
-            [
-            'title'=>$request->title2,
-            'description'=>$request->description2,
-            'image'=>$img_path2,
-            'aboutUs_id'=>$aboutUs->id
-        ]);
-
-        $img_path3=null;
-        if (isset($request->imagecord3)) {
-            $img_path3 = $request->file('imagecord3')->store('imageaboutUs', 'public');
-        }
-        aboutUsValue::updateOrCreate(
-            ['id'=>3],
-            [
-            'title'=>$request->title3,
-            'description'=>$request->description3,
-            'image'=>$img_path3,
-            'aboutUs_id'=>$aboutUs->id
-        ]);
-
-        $img_path4=null;
-        if (isset($request->imagecord4)) {
-            $img_path4 = $request->file('imagecord4')->store('imageaboutUs', 'public');
-        }
-        aboutUsValue::updateOrCreate(
-            ['id'=>4],
-            [
-            'title'=>$request->title4,
-            'description'=>$request->description4,
-            'image'=>$img_path4,
-            'aboutUs_id'=>$aboutUs->id
-        ]);
-
-        $img1=null;
-        if (isset($request->image1)) {
-            $img1 = $request->file('image1')->store('imageaboutUs', 'public');
-        }
-        aboutUsGallery::updateOrCreate(
-            ['id'=>1],
-            [
-            'image'=>$img1,
-            'flag'=>1,
-            'aboutUs_id'=>$aboutUs->id
-        ]);
-
-        $img2=null;
-        if (isset($request->image2)) {
-            $img2 = $request->file('image1')->store('imageaboutUs', 'public');
-        }
-        aboutUsGallery::updateOrCreate(
-            ['id'=>2],
-            [
-            'image'=>$img2,
-            'flag'=>1,
-            'aboutUs_id'=>$aboutUs->id
-        ]);
-        if(isset($request->gallery)){
-
+        if(isset($request->gallery) && count($request->gallery) > 0){
+            $rows = aboutUsGallery::where('flag', 0)->get();
+            foreach($rows as $row){
+                if($row->image){
+                    Storage::disk('public')->delete($row->image);
+                }
+                $row->delete();
+            }
             foreach($request->gallery as $gallery){
-                $path=$gallery->store('imageaboutUs', 'public');
+                $name = time()."_".$gallery->getClientOriginalName();
+                $path = $gallery->storeAs('aboutGallery', $name, 'public');
+                
                 aboutUsGallery::create([
                     'image'=>$path,
                     'flag'=>0,
-                    'aboutUs_id'=>$aboutUs->id
+                    'about_us_id'=>$aboutUs->id
                 ]);
             }
         }
@@ -154,12 +115,13 @@ class AboutUsController extends Controller{
     }
     public function aboutUs()
     {
-        $aboutUs=aboutUs::first();
+        $aboutUs=aboutUs::latest()->first();
         $logo = logo::first();
         $categories = category::with('products')->has('products')->get();
         if($aboutUs){
             $aboutUs->value;
             $aboutUs->gallery;
+            
             return view('aboutUs', ['logo' => $logo, 'categories' => $categories, 'aboutUs'=>$aboutUs]);
         }
         return view('aboutUs', ['logo'=>$logo, 'categories'=>$categories]);

@@ -37,7 +37,7 @@
                             </label>
                             <input type="text" name="title" placeholder="عنوان درباره ما را وارد کنید"
                                 class="w-full border rounded-xl p-3 outline-none focus:border-amber-500"
-                                value="{{ old('title', $aboutUs->title) }}" required>
+                                value="{{ old('title', isset($aboutUs) ? $aboutUs->title : '') }}" required>
                             @error('title')
                                 <span class="text-xs text-red-500">{{ $message }}</span>
                             @enderror
@@ -46,7 +46,7 @@
                         <div>
                             <label class="block text-sm font-medium mb-2">توضیحات</label>
                             <textarea rows="4" name="description" placeholder="توضیحات صفحه را وارد کنید..."
-                                class="w-full border rounded-xl p-3 outline-none focus:border-amber-500">{{ old('description', $aboutUs->description) }}</textarea>
+                                class="w-full border rounded-xl p-3 outline-none focus:border-amber-500">{{ old('description', isset($aboutUs) ? $aboutUs->description : '') }}</textarea>
 
                         </div>
                     </div>
@@ -66,22 +66,20 @@
                     <h2 class="font-bold text-lg mb-6">تصاویر اصلی</h2>
 
                     <div class="grid md:grid-cols-2 gap-5">
+                        @for ($k = 0; $k < 2; $k++)
+                            <div>
+                                <label class="block text-sm font-medium mb-3">تصویر اصلی اول</label>
+                                <input type="file" name="banners[{{ $k }}]" accept="image/*"
+                                    class="w-full border border-dashed rounded-xl p-4 bg-gray-50">
+                            </div>
+                        @endfor
 
-                        <div>
-                            <label class="block text-sm font-medium mb-3">تصویر اصلی اول</label>
-                            <input type="file" name="image1" accept="image/*"
-                                class="w-full border border-dashed rounded-xl p-4 bg-gray-50">
-                            @error('image1')
-                                <span class="text-xs text-red-500">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div>
+                        {{-- <div>
                             <label class="block text-sm font-medium mb-3">تصویر اصلی دوم</label>
                             <input type="file" name="image2" accept="image/*"
                                 class="w-full border border-dashed rounded-xl p-4 bg-gray-50">
 
-                        </div>
+                        </div> --}}
 
                     </div>
                 </section>
@@ -93,7 +91,7 @@
                         <div>
                             <label class="block text-sm font-medium mb-2">متن داستان ما</label>
                             <textarea rows="6" name="ourStory" placeholder="داستان برند خود را بنویسید..."
-                                class="w-full border rounded-xl p-3 outline-none focus:border-amber-500">{{ old('ourStory', $aboutUs->ourStory) }}</textarea>
+                                class="w-full border rounded-xl p-3 outline-none focus:border-amber-500">{{ old('ourStory', isset($aboutUs) ? $aboutUs->ourStory : '') }}</textarea>
 
                         </div>
                     </div>
@@ -109,51 +107,25 @@
                     <p class="text-sm text-gray-400 mb-6">چهار ارزش اصلی برند خود را معرفی کنید.</p>
 
                     <div class="grid md:grid-cols-2 gap-5">
+                            @php
+                                $j=1;
+                            @endphp
+                        @for($i=0; $i<4; $i++)
+                            <div class="border rounded-2xl p-5 space-y-4">
+                                <h3 class="font-bold in-fa">کارت {{ $j }}</h3>
+                                <input type="text" name="cards[{{ $i }}][title]" value="{{ isset($aboutUs) && isset($aboutUs->value[$i]) ? $aboutUs->value[$i]['title'] : '' }}"
+                                    placeholder="عنوان کارت" class="w-full border rounded-xl p-3">
 
-                        <div class="border rounded-2xl p-5 space-y-4">
-                            <h3 class="font-semibold">کارت اول</h3>
-                            <input type="text" name="title1" value="{{ old('title1', $aboutUs->value[0]['title']) }}"
-                                placeholder="عنوان کارت" class="w-full border rounded-xl p-3">
+                                <textarea rows="3" name="cards[{{ $i }}][description]" placeholder="توضیحات کارت" class="w-full border rounded-xl p-3">{{ isset($aboutUs) && isset($aboutUs->value[$i]) ? $aboutUs->value[$i]['description'] : '' }}</textarea>
 
-                            <textarea rows="3" name="description1" placeholder="توضیحات کارت" class="w-full border rounded-xl p-3">{{ old('description1', $aboutUs->value[0]['description']) }}</textarea>
+                                <input type="file" name="cards[{{ $i }}][image]" accept="image/*" class="w-full text-sm">
 
-                            <input type="file" name="imagecord1" accept="image/*" class="w-full text-sm">
-
-                        </div>
-
-                        <div class="border rounded-2xl p-5 space-y-4">
-                            <h3 class="font-semibold">کارت دوم</h3>
-                            <input type="text" name="title2" value="{{ old('title2', $aboutUs->value[1]['title']) }}"
-                                placeholder="عنوان کارت" class="w-full border rounded-xl p-3">
-
-                            <textarea rows="3" name="description2" placeholder="توضیحات کارت" class="w-full border rounded-xl p-3">{{ old('description2', $aboutUs->value[1]['description']) }}</textarea>
-
-                            <input type="file" name="imagecord2" accept="image/*" class="w-full text-sm">
-
-                        </div>
-
-                        <div class="border rounded-2xl p-5 space-y-4">
-                            <h3 class="font-semibold">کارت سوم</h3>
-                            <input type="text" name="title3" value="{{ old('title3', $aboutUs->value[2]['title']) }}"
-                                placeholder="عنوان کارت" class="w-full border rounded-xl p-3">
-
-                            <textarea rows="3" name="description3" placeholder="توضیحات کارت" class="w-full border rounded-xl p-3">{{ old('description3', $aboutUs->value[2]['description']) }}</textarea>
-
-                            <input type="file" name="imagecord3" accept="image/*" class="w-full text-sm">
-
-                        </div>
-
-                        <div class="border rounded-2xl p-5 space-y-4">
-                            <h3 class="font-semibold">کارت چهارم</h3>
-                            <input type="text" name="title4"
-                                value="{{ old('title4', $aboutUs->value[3]['title']) }}" placeholder="عنوان کارت"
-                                class="w-full border rounded-xl p-3">
-
-                            <textarea rows="3" name="description4" placeholder="توضیحات کارت" class="w-full border rounded-xl p-3">{{ old('title4', $aboutUs->value[3]['description']) }}</textarea>
-
-                            <input type="file" name="imagecord4" accept="image/*" class="w-full text-sm">
-
-                        </div>
+                            </div>
+                            @php
+                                $j++;
+                            @endphp
+                        @endfor
+                       
 
                     </div>
                 </section>
