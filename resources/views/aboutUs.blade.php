@@ -134,6 +134,7 @@
 
     <!-- WORKSHOP -->
     @foreach($aboutUs->gallery as $gallery)
+   
     @if($gallery->flag==1)
     <div class="relative h-[190px] md:h-[200px] rounded-2xl overflow-hidden group">
       <img
@@ -208,7 +209,7 @@
      @foreach($aboutUs->value as $value)
     <div class="group bg-[#fffaf3] border border-[#ead8c0] rounded-2xl p-7 text-center transition duration-300 hover:-translate-y-2 hover:shadow-xl">
       <div class="min-w-20 max-w-20 h-20 mx-auto mb-5 rounded-full bg-[#f4e6d2] flex items-center justify-center text-3xl gold">
-          <img class="rounded-full" src="{{ $value->image ? asset('storage/' . $value->image) : asset('storage/gold-default.png')}}" alt="">
+          <img class="rounded-full size-20 object-cover" src="{{ $value->image ? asset('storage/' . $value->image) : asset('storage/gold-default.png')}}" alt="">
       </div>
 
       <h3 class="lg:text-lg font-bold mb-3">

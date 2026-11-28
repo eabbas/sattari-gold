@@ -31,6 +31,7 @@ use App\Http\Middleware\checklogin;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/xyz', function () {
     // Schema::table('deals', function (Blueprint $table) {
@@ -368,7 +369,7 @@ Route::group([
     // 'middleware' => checkAccess::class
 ], function () {
     Route::post('/store', 'store')->name('store');
-    Route::get('/list', 'list')->name('list');
+    Route::get('/list', 'list')->name('list')->middleware([checklogin::class]);
 });
 
 // about us routes
@@ -377,12 +378,13 @@ Route::group([
     'as' => 'aboutUs.',
     'controller' => AboutUscontroller::class,
     // 'middleware' => checkAccess::class . ":transactionConfirmTime"
+    'middleware' => [checklogin::class]
 ], function () {
     Route::get('/create', 'create')->name('create');
     Route::post('/store', 'store')->name('store');
     Route::get('/edit/{id}', 'edit')->name('edit');
     Route::post('/delete', 'delete')->name('delete');
-    Route::get('/', 'aboutUs')->name('aboutUs');
+    Route::get('/', 'aboutUs')->name('aboutUs')->withoutMiddleware([checklogin::class]);
 });
 
 // fallback and missing

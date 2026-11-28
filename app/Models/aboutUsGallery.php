@@ -8,6 +8,10 @@ class aboutUsGallery extends Model{
     protected $fillable=[
         'image',
         'flag',
-        'aboutUs_id'
+        'about_us_id'
     ];
+
+    public function aboutUs(){
+        return $this->belongsTo(aboutUs::class);
+    }
 }

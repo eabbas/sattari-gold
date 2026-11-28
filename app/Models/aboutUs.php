@@ -12,9 +12,9 @@ class aboutUs extends Model{
         'video'
     ];
     public function value(){
-        return $this->hasMany(aboutUsValue::class , 'aboutUs_id');
+        return $this->hasMany(aboutUsValue::class);
     }
     public function gallery(){
-        return $this->hasMany(aboutUsGallery::class , 'aboutUs_id');
+        return $this->hasMany(aboutUsGallery::class);
     }
 }

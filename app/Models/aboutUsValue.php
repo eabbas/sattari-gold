@@ -9,6 +9,10 @@ class aboutUsValue extends Model{
         'title',
         'description',
         'image',
-        'aboutUs_id'
+        'about_us_id'
     ];
+
+    public function aboutUs(){
+        return $this->belongsTo(aboutUs::class);
+    }
 }
