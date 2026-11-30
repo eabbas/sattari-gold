@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('account_number');
             $table->string('shaba_number');
             $table->tinyInteger('default');
+            $table->tinyInteger('active');
             $table->timestamps();
         });
     }

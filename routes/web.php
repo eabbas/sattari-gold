@@ -49,10 +49,9 @@ Route::get('/xyz', function () {
         $table->longText("ourStory")->nullable()->change();
         $table->longText("description")->nullable()->change();
     });
-    // Schema::table('users', function (Blueprint $table) {
-    //     $table->string("password")->nullable()->change();
-    // });
-
+    Schema::table('credit_cards', function (Blueprint $table) {
+        $table->tinyInteger("active")->after('default');
+    });
 });
 
 // home routes
@@ -240,7 +239,6 @@ Route::group([
     Route::post('/edit', 'edit')->name('edit');
     Route::post('/update', 'update')->name('update');
     Route::get('/delete/{creditCard}', 'delete')->name('delete');
-    Route::get('/list', 'index')->middleware(checkAccess::class . ":all_creditCards")->name('index');
 });
 
 // reference sites routes

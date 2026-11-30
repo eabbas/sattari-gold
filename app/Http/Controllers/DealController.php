@@ -50,7 +50,7 @@ class DealController extends Controller
             }
         }
         $deals = deal::where('user_id', $user->id)->orderBy('date', 'desc')->orderBy('time', 'desc')->get();
-        return view('user.deal.create', ['asset' => $asset, 'totalGoldWeight' => $totalGoldWeight, 'logo' => $logo, "messages" => $messages, 'price' => $price, 'deals' => $deals]);
+        return view('user.deal.create', ['asset' => $asset, 'totalGoldWeight' => $totalGoldWeight, 'logo' => $logo, "messages" => $messages, 'price' => $price, 'deals' => $deals, 'user' => $user]);
     }
 
 
