@@ -1103,9 +1103,6 @@
                                         نقش
                                     </th>
                                     <th class="min-w-30 border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2">
-                                        آخرین بازدید
-                                    </th>
-                                    <th class="min-w-30 border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2">
                                         آخرین معامله
                                     </th>
                                     <th class="min-w-20 border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2">
@@ -1116,9 +1113,6 @@
                                     </th>
                                     <th class="min-w-20 border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2">
                                         وضعیت
-                                    </th>
-                                    <th class="min-w-20 border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2">
-                                        دسته‌بندی
                                     </th>
                                     <th class="max-w-20 border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2">
                                         ابزار
@@ -1159,10 +1153,6 @@
                                                 -
                                             </td>
                                             <td
-                                                class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center">
-                                                -
-                                            </td>
-                                            <td
                                                 class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa nationalCodeList">
                                                 {{ $user->nationalCode }}
                                             </td>
@@ -1183,10 +1173,6 @@
                                                         غیرفعال
                                                     </span>
                                                 @endif
-                                            </td>
-                                            <td
-                                                class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center">
-                                                قلک طلا
                                             </td>
                                             <td
                                                 class="relative p-1 md:px-3 md:py-2 text-center user-tools-cell w-full grid grid-cols-2 gap-2">

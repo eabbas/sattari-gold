@@ -1,162 +1,325 @@
 @extends('admin.app.dashboard')
-@section('title', 'ستاری گلد | مدیریت کارت ها ')
+
+@section('title', 'ستاری گلد | مدیریت کارت‌ها')
+
 @section('content')
+
     @if (session('success'))
         <div
-            class="modal py-5 px-8 rounded-lg shadow-lg bg-green-300 fixed top-10 right-0 sm:right-5 z-9999999999 flex justify-center items-center transition-all duration-300 in-fa">
-            <span class="text-sm text-[var(--light-theme-text-color)] in-fa in-fa"> {{ session('success') }} </span>
+            class="fixed top-5 right-5 z-[999999] flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-bold text-emerald-700 shadow-lg transition-all duration-300">
+            <span class="flex size-7 items-center justify-center rounded-full bg-emerald-100">✓</span>
+            {{ session('success') }}
         </div>
     @endif
+
     @if (session('failure'))
         <div
-            class="modal py-5 px-8 rounded-lg shadow-lg bg-red-300 fixed top-10 right-0 sm:right-5 z-9999999999 flex justify-center items-center transition-all duration-300 in-fa">
-            <span class="text-sm text-[var(--light-theme-text-color)] in-fa in-fa"> {{ session('failure') }} </span>
+            class="fixed top-5 right-5 z-[999999] flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-bold text-red-600 shadow-lg transition-all duration-300">
+            <span class="flex size-7 items-center justify-center rounded-full bg-red-100">!</span>
+            {{ session('failure') }}
         </div>
     @endif
-    <div class="w-full flex flex-col gap-4 justify-start items-center ">
-        <form action="{{ route('creditCard.store') }}" method="POST"
-            class="w-full flex flex-col gap-4 justify-start items-start p-4 bg-[#FAFBFD] border-2 border-(--border) rounded-xl">
-            @csrf
-            <input type="hidden" name="user_id" value="{{ Auth::id() }}">
-            <div class="w-full flex justify-start items-center md:gap-4 gap-2">
-                <div class="p-1 bg-(--active) rounded-full">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="size-3 fill-white">
-                        <path
-                            d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z" />
-                    </svg>
-                </div>
-                <span class="font-bold  max-md:text-sm">افزودن شماره کارت جدید</span>
-            </div>
-            <div class="w-full grid sm:grid-cols-2 grid-cols-1  gap-3 gap-y-7 justify-start items-center">
-                <div class="w-full flex flex-col justify-start items-start gap-2 relative">
-                    <label for="card_number" class="md:text-sm text-xs font-bold text-[#8B929D]">شماره
-                        کارت</label>
-                    <div class="w-full border-2 border-(--border) bg-white flex justify-between items-center rounded-xl">
-                        <input type="number" name="card_number" id="card_number" value="{{ old('card_number') }}"
-                            class="w-10/12 outline-none font-bold rounded-xl max-lg:text-sm py-2 px-3">
-                    </div>
-                    <span id="cardNumberErrorText" class="text-red-500 text-xs"></span>
-                    @error('card_number')
-                        <span class="text-red-500 text-xs">{{ $message }}</span>
-                    @enderror
-                </div>
-                <div class="flex justify-center items-center gap-4">
-                    <label for="show_in_home">کارت پیش فرض</label>
-                    <label for="show_in_home" class="w-[50px] h-[28px] flex rounded-full cursor-pointer relative">
-                        <input type="checkbox" name="default" value="1" id="show_in_home" hidden class="peer">
-                        <span
-                            class="size-full bg-gray-300 shadow-inner rounded-full peer-checked:bg-(--active) transition-all duration-300"></span>
-                        <span
-                            class="size-[20px] rounded-full bg-white absolute top-1 left-1 peer-checked:translate-x-[22px] transition-all duration-300 shadow-md"></span>
-                    </label>
-                </div>
-            </div>
-            <button type="submit"
-                class="self-end px-8 py-2.5 font-bold text-white bg-(--active) rounded-xl max-md:text-sm cursor-pointer">ثبت</button>
-        </form>
-        <div class="w-full overflow-x-auto">
-            <table class="w-full border-collapse border-1 border-(--border) text-sm">
-                <thead>
-                    <tr class="bg-gray-100 text-nowrap text-sm max-sm:text-xs">
-                        <th class="border-1 border-(--border) px-3 py-2">
-                            ردیف
-                        </th>
-                        <th class="border-1 border-(--border) px-3 py-2">
-                            نام و نام خانوادگی
-                        </th>
-                        <th class="border-1 border-(--border) px-3 py-2">
-                            شماره کارت
-                        </th>
-                        <th class="border-1 border-(--border) px-3 py-2">
-                            شماره شبا
-                        </th>
-                        <th class="border-1 border-(--border) px-3 py-2">
-                            شماره حساب
-                        </th>
-                        <th class="border-1 border-(--border) px-3 py-2">
-                            کارت پیش فرض
-                        </th>
 
-                        <th class="border-1 border-(--border) px-3 py-2">
-                            ابزار
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @php
-                        $i = 1;
-                    @endphp
-                    @foreach ($creditCards as $card)
-                        <tr class="item text-nowrap font-bold max-sm:text-sm">
-                            <td class="px-3 py-2 flex items-center justify-center in-fa">
-                                {{ $i }}
-                            </td>
-                            <td class="border-1 border-(--border) px-3 py-2 text-center">
-                                {{ $card->name }}
-                            </td>
-                            <td class="border-1 border-(--border) px-3 py-2 text-center in-fa">
-                                {{ $card->card_number }}
-                            </td>
-                            <td class="border-1 border-(--border) px-3 py-2 text-center in-fa">
-                                {{ $card->shaba_number }}
-                            </td>
-                            <td class="border-1 border-(--border) px-3 py-2 text-center in-fa">
-                                {{ $card->account_number }}
-                            </td>
-                            <td class="border-1 border-(--border) px-3 py-2">
-                                <label for="default{{ $card->id }}" onchange="defaultCard({{ $card->id }}, this)"
-                                    class="w-[50px] h-[28px] mx-auto flex rounded-full cursor-pointer relative">
-                                    <input type="radio" name="defaultCard" value="1" id="default{{ $card->id }}"
-                                        hidden class="peer" @if ($card->default) checked @endif>
-                                    <span
-                                        class="size-full bg-gray-300 shadow-inner rounded-full peer-checked:bg-(--active) transition-all duration-300"></span>
-                                    <span
-                                        class="size-[20px] rounded-full bg-white absolute top-1 left-1 peer-checked:translate-x-[22px] transition-all duration-300 shadow-md"></span>
+    <div class="flex w-full flex-col gap-6">
+
+        {{-- فرم افزودن کارت --}}
+        <div class="w-full overflow-hidden rounded-2xl border border-[#E7E2D9] bg-[#F8F5EF] shadow-sm">
+
+            <div class="flex items-center justify-between border-b border-[#E7E2D9] px-5 py-5 sm:px-7">
+                <div class="flex items-center gap-3">
+                    <div class="flex size-11 items-center justify-center rounded-xl bg-[#D6AD60]/15 text-[#B88A3B]">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" class="size-6">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="M3 10h18M7 15h3" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-black text-[#29251F] sm:text-lg">افزودن شماره کارت جدید</h2>
+                        <p class="mt-1 text-xs text-[#78716C]">اطلاعات کارت بانکی را وارد کنید</p>
+                    </div>
+                </div>
+
+                <span
+                    class="hidden rounded-lg border border-[#D6AD60]/30 bg-white px-3 py-1.5 text-xs font-bold text-[#B88A3B] sm:inline-flex">
+                    مدیریت حساب‌های بانکی
+                </span>
+            </div>
+
+            <form action="{{ route('creditCard.store') }}" method="POST" class="flex w-full flex-col gap-6 p-5 sm:p-7">
+                @csrf
+
+                <input type="hidden" name="user_id" value="{{ $user->id }}">
+
+                <div class="grid w-full grid-cols-1 gap-5 md:grid-cols-2">
+
+                    {{-- شماره کارت --}}
+                    <div class="flex w-full flex-col gap-2">
+                        <label for="card_number" class="text-sm font-bold text-[#29251F]">
+                            شماره کارت
+                            <span class="text-red-500">*</span>
+                        </label>
+
+                        <div
+                            class="flex w-full items-center rounded-xl border border-[#E7E2D9] bg-white transition-all focus-within:border-[#D6AD60] focus-within:ring-2 focus-within:ring-[#D6AD60]/15">
+                            <span class="flex items-center justify-center border-l border-[#E7E2D9] px-4 text-[#B88A3B]">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.8" class="size-5">
+                                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                                    <path d="M3 10h18" />
+                                </svg>
+                            </span>
+                            <input type="number" name="card_number" id="card_number" value="{{ old('card_number') }}"
+                                placeholder="شماره ۱۶ رقمی کارت"
+                                class="w-full rounded-xl bg-transparent px-4 py-3 text-sm font-bold text-[#29251F] outline-none placeholder:font-normal placeholder:text-[#A8A29E]">
+                        </div>
+
+                        <span id="cardNumberErrorText" class="text-xs text-red-500"></span>
+
+                        @error('card_number')
+                            <span class="text-xs font-medium text-red-500">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    {{-- انتخاب کاربر --}}
+                    @can('access', ['create_creditCard'])
+                        @isset($users)
+                            <div class="flex w-full flex-col gap-2">
+                                <label for="forUser" class="text-sm font-bold text-[#29251F]">
+                                    ایجاد شماره کارت برای:
                                 </label>
-                            </td>
-                            <td class="border-1 border-(--border) px-3 py-2 flex gap-2">
-                                <a href="{{ route('creditCard.delete', $card->id) }}"
-                                    class="open-popup-edit text-(--primary-dashboard) border-1 border-(--disactive) rounded-md p-1.5 mx-auto cursor-pointer flex items-center justify-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
-                                        class="size-4 fill-(--disactive)">
-                                        <path
-                                            d="M164.2 39.5L148.9 64H299.1L283.8 39.5c-2.9-4.7-8.1-7.5-13.6-7.5H177.7c-5.5 0-10.6 2.8-13.6 7.5zM311 22.6L336.9 64H384h32 16c8.8 0 16 7.2 16 16s-7.2 16-16 16H416V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V96H16C7.2 96 0 88.8 0 80s7.2-16 16-16H32 64h47.1L137 22.6C145.8 8.5 161.2 0 177.7 0h92.5c16.6 0 31.9 8.5 40.7 22.6zM64 96V432c0 26.5 21.5 48 48 48H336c26.5 0 48-21.5 48-48V96H64zm80 80V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V176c0-8.8 7.2-16 16-16s16 7.2 16 16zm96 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V176c0-8.8 7.2-16 16-16s16 7.2 16 16zm96 0V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V176c0-8.8 7.2-16 16-16s16 7.2 16 16z" />
-                                    </svg>
-                                </a>
-                            </td>
-                        </tr>
-                        @php
-                            $i++;
-                        @endphp
-                    @endforeach
-                </tbody>
-            </table>
+
+                                <div
+                                    class="flex w-full items-center rounded-xl border border-[#E7E2D9] bg-white transition-all focus-within:border-[#D6AD60] focus-within:ring-2 focus-within:ring-[#D6AD60]/15">
+                                    <span class="flex items-center justify-center border-l border-[#E7E2D9] px-4 text-[#B88A3B]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" class="size-5">
+                                            <circle cx="12" cy="8" r="4" />
+                                            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+                                        </svg>
+                                    </span>
+                                    <select name="forUser" id="forUser"
+                                        class="w-full cursor-pointer rounded-xl bg-transparent px-4 py-3 text-sm font-bold text-[#29251F] outline-none">
+                                        @foreach ($users as $u)
+                                            <option value="{{ $u->id }}" @if ($u->id == $user->id) selected @endif>
+                                                {{ $u->name }} {{ $u->family }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        @endisset
+                    @endcan
+
+                </div>
+
+                {{-- تنظیمات کارت --}}
+                <div class="grid grid-cols-1 gap-4 rounded-xl border border-[#E7E2D9] bg-white/70 p-4 sm:grid-cols-2">
+
+                    <div class="flex items-center justify-between gap-4 rounded-xl bg-[#F8F5EF] p-4">
+                        <div>
+                            <p class="text-sm font-bold text-[#29251F]">کارت پیش‌فرض</p>
+                            <p class="mt-1 text-xs text-[#78716C]">انتخاب به عنوان کارت اصلی کاربر</p>
+                        </div>
+
+                        <label for="show_in_home" class="relative flex h-7 w-[50px] shrink-0 cursor-pointer items-center">
+                            <input type="checkbox" name="default" value="1" id="show_in_home" hidden class="peer">
+                            <span
+                                class="absolute inset-0 rounded-full bg-[#E7E2D9] transition-all duration-300 peer-checked:bg-[#B88A3B]"></span>
+                            <span
+                                class="absolute right-1 size-5 rounded-full bg-white shadow-sm transition-all duration-300 peer-checked:-translate-x-[22px]"></span>
+                        </label>
+                    </div>
+
+                    @can('access', ['create_creditCard'])
+                        <div class="flex items-center justify-between gap-4 rounded-xl bg-[#F8F5EF] p-4">
+                            <div>
+                                <p class="text-sm font-bold text-[#29251F]">کارت مقصد</p>
+                                <p class="mt-1 text-xs text-[#78716C]">نمایش برای واریز کاربران</p>
+                            </div>
+
+                            <label for="active" class="relative flex h-7 w-[50px] shrink-0 cursor-pointer items-center">
+                                <input type="checkbox" name="active" value="1" id="active" hidden class="peer">
+                                <span
+                                    class="absolute inset-0 rounded-full bg-[#E7E2D9] transition-all duration-300 peer-checked:bg-[#B88A3B]"></span>
+                                <span
+                                    class="absolute right-1 size-5 rounded-full bg-white shadow-sm transition-all duration-300 peer-checked:-translate-x-[22px]"></span>
+                            </label>
+                        </div>
+                    @endcan
+
+                </div>
+
+                {{-- دکمه ثبت --}}
+                <div class="flex justify-end">
+                    <button type="submit"
+                        class="flex items-center justify-center gap-2 rounded-xl bg-[#B88A3B] px-8 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:bg-[#A47A30] hover:shadow-md active:scale-[0.98]">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" class="size-5">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        ثبت شماره کارت
+                    </button>
+                </div>
+
+            </form>
         </div>
+
+        {{-- لیست کارت‌ها --}}
+        <div class="w-full overflow-hidden rounded-2xl border border-[#E7E2D9] bg-white shadow-sm">
+
+            <div
+                class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E2D9] bg-[#F8F5EF] px-5 py-5 sm:px-7">
+                <div class="flex items-center gap-3">
+                    <div class="flex size-10 items-center justify-center rounded-xl bg-[#D6AD60]/15 text-[#B88A3B]">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" class="size-5">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="M3 10h18M7 15h3" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-black text-[#29251F]">کارت‌های بانکی</h2>
+                        <p class="mt-1 text-xs text-[#78716C]">مدیریت و تنظیم حساب‌های بانکی ثبت شده</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full overflow-x-auto">
+                <table class="w-full min-w-[950px] border-collapse text-sm">
+
+                    <thead>
+                        <tr class="bg-[#F8F5EF] text-xs font-bold text-[#78716C]">
+                            <th class="border-b border-[#E7E2D9] px-4 py-4">ردیف</th>
+                            <th class="border-b border-[#E7E2D9] px-4 py-4">نام و نام خانوادگی</th>
+                            <th class="border-b border-[#E7E2D9] px-4 py-4">شماره کارت</th>
+                            <th class="border-b border-[#E7E2D9] px-4 py-4">شماره شبا</th>
+                            <th class="border-b border-[#E7E2D9] px-4 py-4">شماره حساب</th>
+                            <th class="border-b border-[#E7E2D9] px-4 py-4">کارت پیش‌فرض</th>
+
+                            @can('access', ['create_creditCard'])
+                                <th class="border-b border-[#E7E2D9] px-4 py-4">کارت مقصد</th>
+                            @endcan
+
+                            <th class="border-b border-[#E7E2D9] px-4 py-4">ابزار</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-[#E7E2D9]">
+
+                        @php
+                            $i = 1;
+                        @endphp
+
+                        @foreach ($creditCards as $card)
+                            <tr
+                                class="item whitespace-nowrap font-medium text-[#29251F] transition-colors hover:bg-[#F8F5EF]/70">
+
+                                <td class="px-4 py-4 text-center text-[#78716C]">
+                                    {{ $i }}
+                                </td>
+
+                                <td class="px-4 py-4 text-center font-bold">
+                                    {{ $card->name }}
+                                </td>
+
+                                <td class="px-4 py-4 text-center font-bold tracking-wider text-[#B88A3B]" dir="ltr">
+                                    {{ $card->card_number }}
+                                </td>
+
+                                <td class="px-4 py-4 text-center text-[#57534E]" dir="ltr">
+                                    {{ $card->shaba_number }}
+                                </td>
+
+                                <td class="px-4 py-4 text-center text-[#57534E]" dir="ltr">
+                                    {{ $card->account_number }}
+                                </td>
+
+                                <td class="px-4 py-4">
+                                    <label for="default{{ $card->id }}"
+                                        class="relative mx-auto flex h-7 w-[50px] cursor-pointer items-center">
+                                        <input
+                                            onchange="updateCard({{ $card->id }}, {{ $card->user_id }}, this, 'default')"
+                                            type="radio" id="default{{ $card->id }}" hidden
+                                            name="default{{ $card->user_id }}" class="peer"
+                                            @if ($card->default) checked @endif>
+                                        <span
+                                            class="absolute inset-0 rounded-full bg-[#E7E2D9] transition-all duration-300 peer-checked:bg-[#B88A3B]"></span>
+                                        <span
+                                            class="absolute right-1 size-5 rounded-full bg-white shadow-sm transition-all duration-300 peer-checked:-translate-x-[22px]"></span>
+                                    </label>
+                                </td>
+
+                                @can('access', ['create_creditCard'])
+                                    <td class="px-4 py-4">
+                                        <label for="active{{ $card->id }}"
+                                            class="relative mx-auto flex h-7 w-[50px] cursor-pointer items-center">
+                                            <input
+                                                onchange="updateCard({{ $card->id }}, {{ $card->user_id }}, this, 'active')"
+                                                type="checkbox" id="active{{ $card->id }}" hidden
+                                                name="active{{ $card->id }}" class="peer"
+                                                @if ($card->active) checked @endif>
+                                            <span
+                                                class="absolute inset-0 rounded-full bg-[#E7E2D9] transition-all duration-300 peer-checked:bg-[#B88A3B]"></span>
+                                            <span
+                                                class="absolute right-1 size-5 rounded-full bg-white shadow-sm transition-all duration-300 peer-checked:-translate-x-[22px]"></span>
+                                        </label>
+                                    </td>
+                                @endcan
+
+                                <td class="px-4 py-4">
+                                    <div class="flex justify-center">
+                                        <a href="{{ route('creditCard.delete', $card->id) }}"
+                                            class="open-popup-edit flex size-9 items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-500 transition-all hover:border-red-300 hover:bg-red-100"
+                                            title="حذف کارت">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.8" class="size-4">
+                                                <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                            @php
+                                $i++;
+                            @endphp
+                        @endforeach
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
     </div>
+
     <script>
-        function defaultCard(cardId, el) {
+        function updateCard(cardId, userId, el, state) {
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': "{{ csrf_token() }}"
                 }
             })
+
             $.ajax({
                 url: "{{ route('creditCard.update') }}",
                 type: "POST",
                 dataType: "json",
                 data: {
                     'cardId': cardId,
-                    'userId': {{ Auth::id() }},
+                    'userId': userId,
+                    'state': state
                 },
                 success: function(data) {
-                    el.querySelector('input').checked = true
+                    console.log(data);
                 },
                 error: function() {
                     showMessage('open')
                     element.innerHTML = `
-                            <span>❌</span>
-                            <span class="text-shadow-lg">خطا در دریافت اطلاعات!</span>
-                        `
+                        <span>❌</span>
+                        <span class="text-shadow-lg">خطا در دریافت اطلاعات!</span>
+                    `
                     message.children[0].appendChild(element)
                     setTimeout(() => {
                         showMessage('close')
@@ -165,4 +328,5 @@
             })
         }
     </script>
+
 @endsection

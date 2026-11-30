@@ -316,7 +316,7 @@
 
                         </div>
 
-                        @if (Auth::user()->isActive)
+                        @if ($user->isActive)
                             <button type="button" id="buyBox" onclick="openBlock(this)" data-state="buy"
                                 class="w-full flex items-center justify-center gap-2
                                     bg-[#F8F5EF] hover:!bg-[#B88A3B]
@@ -368,7 +368,7 @@
 
                         </div>
 
-                        @if (Auth::user()->isActive)
+                        @if ($user->isActive)
                             <button type="button" id="sellBox" onclick="openBlock(this)" data-state="sell"
                                 class="w-full flex items-center justify-center gap-2
                                     bg-[#F8F5EF] hover:!bg-[#B88A3B]
@@ -675,6 +675,7 @@
                 onclick="event.stopPropagation()">
                 @csrf
 
+                <input type="hidden" name="userId" id="userId" value="{{ $user->id }}">
                 <input type="hidden" name="goldPrice" id="goldPrice">
                 <input type="hidden" name="action" id="actionInp">
                 <input type="hidden" name="calcBy" id="calcBy">

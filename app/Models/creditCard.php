@@ -13,9 +13,11 @@ class creditCard extends Model
         'account_number',
         'shaba_number',
         'default',
+        'active',
     ];
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 }

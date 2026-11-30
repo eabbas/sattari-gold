@@ -22,7 +22,7 @@ class WalletController extends Controller
         $logo = logo::first();
         $setting = transactionSetting::first();
         $price = livePrice::first();
-        $creditCard = CreditCard::orderByDesc('default')->get();
+        $creditCard = CreditCard::where('active', 1)->orderByDesc('default')->get();
         if ($price) {
             if ($price->difference_type == 'line') {
                 $line = priceLine::first();

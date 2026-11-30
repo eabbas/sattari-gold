@@ -9,14 +9,24 @@ use App\Models\logo;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class CreditCardController extends Controller
 {
-    public function create(User $user)
+    public function create(?User $user = null)
     {
+        if (!$user) {
+            $user = Auth::user();
+        }
         $logo = logo::first();
-        $creditCards = creditCard::where('user_id', $user->id ?? Auth::id())->get();
-        return view('user.creditCard.create', ['logo' => $logo, 'creditCards' => $creditCards]);
+        $users = null;
+        if (Gate::allows('access', ['create_creditCard'])) {
+            $creditCards = creditCard::all();
+            $users = User::select('id', 'name', 'family')->where('isApproved', 1)->get();
+        } else {
+            $creditCards = creditCard::where('user_id', $user->id ?? Auth::id())->get();
+        }
+        return view('user.creditCard.create', ['logo' => $logo, 'creditCards' => $creditCards, 'user' => $user, 'users' => $users]);
     }
     public function store(Request $request)
     {
@@ -33,26 +43,46 @@ class CreditCardController extends Controller
         if ($foundCard) {
             return redirect()->back()->with('failure', 'شماره کارت وارد شده یک بار ثبت شده است.');
         }
-        if (isset($request->default)) {
-            $allcard = creditCard::all();
-            foreach ($allcard as $card) {
-                $card->default = 0;
-                $card->save();
-            }
+        if (isset($request->forUser)) {
+            $user = User::find($request->forUser);
+        } else {
+            $user = User::find($request->user_id);
         }
-        $user = Auth::user();
         $cardInfoResult = bankCardInfo::check($request->card_number);
         if ($cardInfoResult['data']['name'] != null) {
             $card_nationalCode_check = CardMobileMatch::check($user->phoneNumber, $request->card_number);
             if ($card_nationalCode_check['data']) {
-                creditCard::create([
-                    'user_id' => $request->user_id,
-                    'card_number' => $request->card_number,
-                    'name' => $cardInfoResult['data']['name'],
-                    'account_number' => $cardInfoResult['data']['accountNumber'],
-                    'shaba_number' => $cardInfoResult['data']['iban'],
-                    'default' => $request->default ?? 0,
-                ]);
+                $cards = creditCard::where('user_id', $user->id)->get();
+                if (isset($request->default)) {
+                    foreach ($cards as $card) {
+                        $card->default = 0;
+                        $card->save();
+                    }
+                    creditCard::create([
+                        'user_id' => $user->id,
+                        'card_number' => $request->card_number,
+                        'name' => $cardInfoResult['data']['name'],
+                        'account_number' => $cardInfoResult['data']['accountNumber'],
+                        'shaba_number' => $cardInfoResult['data']['iban'],
+                        'default' => 1,
+                        'active' => $request->active ?? 0,
+                    ]);
+                } else {
+                    if (count($cards)) {
+                        $default = 0;
+                    } else {
+                        $default = 1;
+                    }
+                    creditCard::create([
+                        'user_id' => $user->id,
+                        'card_number' => $request->card_number,
+                        'name' => $cardInfoResult['data']['name'],
+                        'account_number' => $cardInfoResult['data']['accountNumber'],
+                        'shaba_number' => $cardInfoResult['data']['iban'],
+                        'default' => $default,
+                        'active' => $request->active ?? 0,
+                    ]);
+                }
                 return redirect()->back()->with('success', 'شماره کارت وارد شده به لیست افزوده شد.');
             } else {
                 return redirect()->back()->with('failure', 'شماره کارت وارد شده به نام صاحب حساب نیست.');
@@ -63,13 +93,24 @@ class CreditCardController extends Controller
     }
     public function update(Request $request)
     {
-        $allCards = creditCard::where('user_id', $request->userId)->get();
-        foreach ($allCards as $card) {
-            if ($card->id != $request->cardId) {
-                $card->default = 0;
+        if ($request->state == 'default') {
+            $allCards = creditCard::where('user_id', $request->userId)->get();
+            foreach ($allCards as $card) {
+                if ($card->id != $request->cardId) {
+                    $card->default = 0;
+                }
+                if ($card->id == $request->cardId) {
+                    $card->default = 1;
+                }
+                $card->save();
             }
-            if ($card->id == $request->cardId) {
-                $card->default = 1;
+        }
+        if ($request->state == 'active') {
+            $card = creditCard::find($request->cardId);
+            if ($card->active) {
+                $card->active = 0;
+            } else {
+                $card->active = 1;
             }
             $card->save();
         }
@@ -79,9 +120,5 @@ class CreditCardController extends Controller
     {
         $creditCard->delete();
         return redirect()->back()->with('failure', 'شماره کارت و اطلاعات آن حذف شد.');
-    }
-    public function index()
-    {
-        return view('admin.creditCard.create');
     }
 }
