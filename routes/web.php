@@ -49,8 +49,8 @@ Route::get('/xyz', function () {
         $table->longText("ourStory")->nullable()->change();
         $table->longText("description")->nullable()->change();
     });
-    Schema::table('credit_cards', function (Blueprint $table) {
-        $table->tinyInteger("active")->after('default');
+    Schema::table('transaction_confirm_times', function (Blueprint $table) {
+        $table->string("unit")->after('time');
     });
 });
 
@@ -222,9 +222,9 @@ Route::group([
     Route::get('/confirm/{deal}', 'confirm')->middleware(checkAccess::class . ":deal_confirm")->name('confirm');
     Route::post('/cancel', 'cancel')->middleware(checkAccess::class . ":deal_confirm")->name('cancel');
     Route::post('/store', 'store')->middleware(checkIsActive::class)->name('store');
-    Route::post('/storeTemporary', 'storeTemporary')->middleware(checkIsActive::class)->name('storeTemporary');
     Route::get('/list/{user?}', 'list')->middleware(checkIsApproved::class)->name('list');
     Route::get('/adminIndex', 'adminIndex')->middleware(checkAccess::class . ":deal_index")->name('adminIndex');
+    Route::post('/reject', 'reject')->name('reject');
 });
 
 // creditCard routes

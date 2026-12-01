@@ -7,7 +7,7 @@
     {{-- پیام موفقیت --}}
     @if (session('success'))
         <div
-            class="modal fixed top-10 right-0 sm:right-5 z-9999999999 flex items-center justify-center rounded-xl border border-green-200 bg-green-50 px-8 py-5 shadow-lg transition-all duration-300">
+            class="modal fixed top-10 right-0 sm:right-5 z-[9999999999] flex items-center justify-center rounded-xl border border-green-200 bg-green-50 px-8 py-5 shadow-lg transition-all duration-300">
             <span class="text-sm font-bold text-green-700">
                 {{ session('success') }}
             </span>
@@ -17,7 +17,7 @@
     {{-- پیام خطا --}}
     @if (session('failure'))
         <div
-            class="modal fixed top-10 right-0 sm:right-5 z-9999999999 flex items-center justify-center rounded-xl border border-red-200 bg-red-50 px-8 py-5 shadow-lg transition-all duration-300">
+            class="modal fixed top-10 right-0 sm:right-5 z-[9999999999] flex items-center justify-center rounded-xl border border-red-200 bg-red-50 px-8 py-5 shadow-lg transition-all duration-300">
             <span class="text-sm font-bold text-red-700">
                 {{ session('failure') }}
             </span>
@@ -193,11 +193,11 @@
                             <th class="min-w-50 border border-[#E7E2D9] px-3 py-3">نام و نام خانوادگی</th>
                             <th class="min-w-25 border border-[#E7E2D9] px-3 py-3">نوع معامله</th>
                             <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">تعداد / وزن</th>
-                            <th class="min-w-25 border border-[#E7E2D9] px-3 py-3">مظنه
-                                <span class="text-[10px] text-gray-400">(ریال)</span>
+                            <th class="min-w-25 border border-[#E7E2D9] px-3 py-3">
+                                مظنه <span class="text-[10px] text-gray-400">(ریال)</span>
                             </th>
-                            <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">مبلغ
-                                <span class="text-[10px] text-gray-400">(ریال)</span>
+                            <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">
+                                مبلغ <span class="text-[10px] text-gray-400">(ریال)</span>
                             </th>
                             <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">علت رد</th>
                             <th class="min-w-24 border border-[#E7E2D9] px-3 py-3">شماره سند</th>
@@ -228,16 +228,15 @@
                                         <span class="font-bold whitespace-nowrap">
                                             {{ $deal->user->name . ' ' . $deal->user->family }}
                                         </span>
-
                                     </div>
                                 </td>
 
                                 <td class="border border-[#E7E2D9] px-3 py-3">
                                     <span
                                         class="min-w-16 rounded-lg px-2 py-1 text-[10px] font-bold
-                                            {{ $deal->transaction->type == 'buy'
-                                                ? 'border border-green-200 bg-green-50 text-green-700'
-                                                : 'border border-red-200 bg-red-50 text-red-700' }}">
+                                        {{ $deal->transaction->type == 'buy'
+                                            ? 'border border-green-200 bg-green-50 text-green-700'
+                                            : 'border border-red-200 bg-red-50 text-red-700' }}">
                                         {{ $deal->transaction->type == 'buy' ? 'خرید' : 'فروش' }}
                                     </span>
                                 </td>
@@ -275,17 +274,32 @@
 
                                     @if ($deal->state == 'در انتظار')
                                         @can('access', 'deal_confirm')
-                                            <div class="transaction-status flex flex-col items-center gap-2"
-                                                data-start-at="2026-11-27T21:26:00" data-expires-at="2026-11-27T21:31:00">
+                                            @if ($time && $time->time)
+                                                <div class="transaction-status flex flex-col items-center gap-2"
+                                                    data-deal-id="{{ $deal->id }}" data-duration="{{ $time->time }}"
+                                                    data-unit="{{ $time->unit }}"
+                                                    data-created-at="{{ $deal->created_at->toIso8601String() }}">
+
+                                                    <span onclick="deal('open', {{ Js::from($deal) }})"
+                                                        style="background-color: {{ $deal->color }}20; color: {{ $deal->color }}; border-color: {{ $deal->color }};"
+                                                        class="status-label inline-flex cursor-pointer rounded-lg border px-3 py-1.5 font-bold whitespace-nowrap">
+                                                        {{ $deal->state }}
+                                                    </span>
+
+                                                    <div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-200">
+                                                        <div
+                                                            class="progress-bar h-full w-0 rounded-full bg-amber-500 transition-all duration-500">
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            @else
                                                 <span onclick="deal('open', {{ Js::from($deal) }})"
                                                     style="background-color: {{ $deal->color }}20; color: {{ $deal->color }}; border-color: {{ $deal->color }};"
                                                     class="inline-flex cursor-pointer rounded-lg border px-3 py-1.5 font-bold whitespace-nowrap">
                                                     {{ $deal->state }}
                                                 </span>
-                                                <div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-200">
-                                                    <div class="progress-bar h-full w-0 rounded-full bg-amber-500"></div>
-                                                </div>
-                                            </div>
+                                            @endif
                                         @endcan
                                     @else
                                         <span
@@ -308,7 +322,7 @@
 
     {{-- پاپ‌آپ بررسی معامله --}}
     <div id="popup"
-        class="fixed inset-0 z-999999 bg-black/50 flex items-center justify-center p-3 opacity-0 invisible transition-all duration-300">
+        class="fixed inset-0 z-[999999] bg-black/50 flex items-center justify-center p-3 opacity-0 invisible transition-all duration-300">
 
         <div class="w-full max-w-3xl rounded-2xl border border-[#E7E2D9] bg-[#F8F5EF] p-4 md:p-6 shadow-2xl">
 
@@ -387,26 +401,90 @@
         </div>
     </div>
 
-    {{--  --}}
+    {{-- مدیریت نوار پیشرفت معاملات --}}
     <script>
         document.addEventListener('DOMContentLoaded', function() {
 
-            // پیدا کردن تمام معاملات در انتظار تأیید
+            // پیدا کردن معاملات دارای زمان تأیید
             const transactions = document.querySelectorAll('.transaction-status');
 
             transactions.forEach(function(transaction) {
 
                 const progressBar = transaction.querySelector('.progress-bar');
+                const statusLabel = transaction.querySelector('.status-label');
 
-                const startAt = new Date(transaction.dataset.startAt).getTime();
-                const expiresAt = new Date(transaction.dataset.expiresAt).getTime();
+                // دریافت شناسه معامله
+                const dealId = transaction.dataset.dealId;
 
-                const totalTime = expiresAt - startAt;
+                // دریافت زمان از دیتابیس
+                const duration = Number(transaction.dataset.duration);
+                const unit = transaction.dataset.unit;
 
-                // بررسی معتبر بودن زمان
-                if (totalTime <= 0) {
-                    rejectTransaction(transaction);
-                    return;
+                // تبدیل زمان به میلی‌ثانیه
+                let totalTime = duration * 60000;
+
+                if (unit === 'second') {
+                    totalTime = duration * 1000;
+                }
+
+                if (unit === 'hour') {
+                    totalTime = duration * 3600000;
+                }
+
+                // زمان شروع معامله
+                const startTime = new Date(transaction.dataset.createdAt).getTime();
+
+                // زمان پایان معامله
+                const endTime = startTime + totalTime;
+
+                let timer;
+
+                // تغییر ظاهر وضعیت بعد از موفقیت Ajax
+                function changeStatus() {
+
+                    statusLabel.textContent = 'رد شده';
+
+                    statusLabel.removeAttribute('style');
+                    statusLabel.removeAttribute('onclick');
+
+                    statusLabel.classList.remove('cursor-pointer');
+                    statusLabel.classList.add(
+                        'border-red-200',
+                        'bg-red-50',
+                        'text-red-600'
+                    );
+
+                    // حذف نوار پیشرفت
+                    progressBar.parentElement.remove();
+                }
+
+                // تغییر وضعیت در دیتابیس
+                function rejectTransaction() {
+
+                    $.ajaxSetup({
+                        headers: {
+                            'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                        }
+                    });
+
+                    $.ajax({
+                        url: "{{ route('deal.reject') }}",
+                        type: "POST",
+                        dataType: "json",
+                        data: {
+                            dealId: dealId
+                        },
+                        success: function(data) {
+
+                            // فقط بعد از موفقیت درخواست، ظاهر وضعیت تغییر کند
+                            changeStatus();
+
+                        },
+                        error: function() {
+                            alert('خطا در تغییر وضعیت معامله');
+                        }
+                    });
+
                 }
 
                 // بروزرسانی نوار پیشرفت
@@ -414,59 +492,43 @@
 
                     const currentTime = Date.now();
 
-                    // محاسبه زمان سپری شده
-                    const elapsedTime = currentTime - startAt;
+                    // اگر زمان تمام شده باشد
+                    if (currentTime >= endTime) {
+                        clearInterval(timer);
+                        rejectTransaction();
+                        return;
+                    }
 
                     // محاسبه درصد پیشرفت
-                    let percentage = (elapsedTime / totalTime) * 100;
-
-                    // جلوگیری از کمتر یا بیشتر شدن درصد
-                    percentage = Math.min(Math.max(percentage, 0), 100);
+                    const passedTime = currentTime - startTime;
+                    const percentage = (passedTime / totalTime) * 100;
 
                     progressBar.style.width = percentage + '%';
+                }
 
-                    // بررسی پایان زمان
-                    if (currentTime >= expiresAt) {
-                        clearInterval(timer);
-                        rejectTransaction(transaction);
-                    }
+                // بررسی زمان شروع
+                if (!Number.isFinite(startTime) || totalTime <= 0) {
+                    return;
+                }
+
+                if (Date.now() >= endTime) {
+                    rejectTransaction();
+                    return;
                 }
 
                 // اجرای اولیه
                 updateProgress();
 
-                // بروزرسانی هر یک ثانیه
-                const timer = setInterval(updateProgress, 1000);
+                // بروزرسانی هر ثانیه
+                timer = setInterval(updateProgress, 1000);
 
             });
 
-            // تغییر وضعیت معامله به رد شده
-            function rejectTransaction(transaction) {
-
-                const statusLabel = transaction.querySelector('.status-label');
-                const progressBar = transaction.querySelector('.progress-bar');
-
-                // پر شدن کامل نوار
-                progressBar.style.width = '100%';
-
-                // تغییر متن وضعیت
-                statusLabel.textContent = 'رد شده';
-
-                // تغییر رنگ وضعیت
-                statusLabel.classList.remove('bg-amber-50', 'text-amber-600');
-                statusLabel.classList.add('bg-red-50', 'text-red-600');
-
-                // تغییر رنگ نوار
-                progressBar.classList.remove('bg-amber-500');
-                progressBar.classList.add('bg-red-500');
-            }
-
         });
     </script>
-    {{--  --}}
 
+    {{-- پاپ‌آپ گزارش معامله --}}
     <script>
-        // پاپ‌آپ گزارش معامله
         const openPopup_report = document.getElementById("openPopup_report");
         const closePopup_report = document.getElementById("closePopup_report");
         const closePopup_report2 = document.getElementById("closePopup_report2");

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('transaction_confirm_times', function (Blueprint $table) {
             $table->id();
             $table->integer('time');
+            $table->string('unit');
             $table->timestamps();
         });
     }

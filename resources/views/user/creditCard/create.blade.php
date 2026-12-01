@@ -14,7 +14,7 @@
 
     @if (session('failure'))
         <div
-            class="fixed top-5 right-5 z-[999999] flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-bold text-red-600 shadow-lg transition-all duration-300">
+            class="modal fixed top-5 right-5 z-[999999] flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-bold text-red-600 shadow-lg transition-all duration-300">
             <span class="flex size-7 items-center justify-center rounded-full bg-red-100">!</span>
             {{ session('failure') }}
         </div>
@@ -327,6 +327,14 @@
                 }
             })
         }
+
+        const modals = document.querySelectorAll('.modal');
+
+        modals.forEach((modal) => {
+            setTimeout(() => {
+                modal.classList.add('opacity-0', 'invisible');
+            }, 5000);
+        });
     </script>
 
 @endsection

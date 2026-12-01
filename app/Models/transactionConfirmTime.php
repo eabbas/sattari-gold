@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class transactionConfirmTime extends Model
 {
-    protected $fillable = ['time'];
+    protected $fillable = ['time', 'unit'];
 }

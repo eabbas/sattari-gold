@@ -13,6 +13,7 @@ use App\Models\dealTemporary;
 use App\Models\livePrice;
 use App\Models\priceLine;
 use App\Models\segment;
+use App\Models\transactionConfirmTime;
 use Illuminate\Support\Facades\Auth;
 use Log;
 
@@ -184,8 +185,21 @@ class DealController extends Controller
             }
         }
         $logo = logo::first();
-        return view('admin.deal.index', ['logo' => $logo, 'deals' => $deals]);
+        $time = transactionConfirmTime::first();
+        return view('admin.deal.index', ['logo' => $logo, 'deals' => $deals, 'time' => $time]);
     }
+
+    public function reject(Request $request)
+    {
+        $deal = deal::find($request->dealId);
+        $transaction = transaction::find($deal->transaction_id);
+        $transaction->isApproved = -1;
+        $deal->isApproved = -1;
+        $transaction->save();
+        $deal->save();
+        return response()->json($request->all());
+    }
+
     public function confirm(deal $deal)
     {
         $transaction = transaction::find($deal->transaction_id);
