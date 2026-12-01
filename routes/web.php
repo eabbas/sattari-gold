@@ -45,12 +45,19 @@ Route::get('/xyz', function () {
     //     $table->string('logo')->nullable()->change();
     // });
 
-    Schema::table('about_us', function (Blueprint $table) {
-        $table->longText("ourStory")->nullable()->change();
-        $table->longText("description")->nullable()->change();
+    // Schema::table('about_us', function (Blueprint $table) {
+    //     $table->longText("ourStory")->nullable()->change();
+    //     $table->longText("description")->nullable()->change();
+    // });
+    // Schema::table('transaction_confirm_times', function (Blueprint $table) {
+    //     $table->string("unit")->after('time');
+    // });
+
+    Schema::table('about_us_values', function (Blueprint $table) {
+        $table->renameColumn('aboutUs_id', 'about_us_id');
     });
-    Schema::table('transaction_confirm_times', function (Blueprint $table) {
-        $table->string("unit")->after('time');
+    Schema::table('about_us_galleries', function (Blueprint $table) {
+        $table->renameColumn('aboutUs_id', 'about_us_id');
     });
 });
 
