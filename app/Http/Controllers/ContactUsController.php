@@ -28,8 +28,8 @@ class ContactUsController extends Controller
     {
         $messages = contactUs::all();
         $logo = logo::first();
-        foreach($messages as $message){
-            switch($message->subject){
+        foreach ($messages as $message) {
+            switch ($message->subject) {
                 case "product":
                     $message->subject = 'مشاوره خرید محصول';
                     break;
@@ -45,13 +45,13 @@ class ContactUsController extends Controller
                 case "other":
                     $message->subject = 'سایر موارد';
                     break;
-                
             }
         }
-        return view('admin.contactus.index', ['messages'=>$messages, 'logo'=>$logo]);
+        return view('admin.contactus.index', ['messages' => $messages, 'logo' => $logo]);
     }
 
-    public function sendValidationCode(Request $request){
+    public function sendValidationCode(Request $request)
+    {
         $phoneNumber = $request->input('phoneNumber');
         $code = rand(1000, 10000);
         PhoneCode::upsert(['phoneNumber' => $phoneNumber, 'code' => $code], ['phoneNumber'], ['code']);
@@ -77,12 +77,13 @@ class ContactUsController extends Controller
         return response()->json($response);
     }
 
-    public function checkContactCode(Request $request){
+    public function checkContactCode(Request $request)
+    {
         $code = $request->input('code');
         $phoneNumber = $request->input('phoneNumber');
         $validate = PhoneCode::where('phoneNumber', $phoneNumber)->where('code', $code)->first();
         $flag = false;
-        if($validate){
+        if ($validate) {
             $flag = true;
         }
         return response()->json($flag);

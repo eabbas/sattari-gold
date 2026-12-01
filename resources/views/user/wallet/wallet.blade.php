@@ -1,6 +1,13 @@
 @extends('admin.app.dashboard')
-@section('title', 'کیف پول')
+
+@section('title', 'ستاری گلد | کیف پول')
+
 @section('content')
+
+    @php
+        $depositIsActive = (int) data_get($setting, 'depositIsActive', 0) === 1;
+        $withdrawIsActive = (int) data_get($setting, 'withdrawIsActive', 0) === 1;
+    @endphp
 
     {{-- پیام‌ها --}}
     @if (session('success'))
@@ -207,20 +214,27 @@
                 </h2>
             </div>
 
-            <form action="{{ route('wallet.transactionRequest') }}" method="POST" enctype="multipart/form-data">
+            <form id="walletTransactionForm" action="{{ route('wallet.transactionRequest') }}" method="POST"
+                enctype="multipart/form-data">
                 @csrf
+
                 <input type="hidden" name="userId" value="{{ $user->id }}">
+
                 <div class="grid grid-cols-6 gap-5 p-5 md:p-6">
 
                     {{-- انتخاب نوع تراکنش --}}
                     <div class="col-span-6 grid grid-cols-2 gap-3">
 
+                        {{-- واریز --}}
                         <div class="relative">
                             <input class="peer hidden" type="radio" name="transactionType" value="deposit"
-                                id="deposit" onclick="transactionMethod('deposit',this)">
+                                id="deposit" onclick="transactionMethod('deposit', this)" @disabled(!$depositIsActive)>
 
                             <label for="deposit"
-                                class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E7E2D9] bg-white p-4 transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#F8F5EF]">
+                                class="flex items-center gap-3 rounded-xl border border-[#E7E2D9] bg-white p-4 transition-all
+                                peer-enabled:cursor-pointer peer-enabled:hover:border-[#D6AD60]
+                                peer-checked:border-[#B88A3B] peer-checked:bg-[#F8F5EF]
+                                peer-disabled:cursor-not-allowed peer-disabled:bg-gray-50 peer-disabled:opacity-50">
                                 <span
                                     class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                                     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -233,15 +247,24 @@
                                     <span class="block mt-1 text-[10px] text-[#78716C]">افزایش موجودی کیف پول</span>
                                 </span>
                             </label>
-                            <span class="mt-2 block text-[10px] text-red-500"></span>
+
+                            @unless ($depositIsActive)
+                                <span class="mt-2 block text-[10px] text-red-500">
+                                    در حال حاضر امکان واریز فعال نیست.
+                                </span>
+                            @endunless
                         </div>
 
+                        {{-- برداشت --}}
                         <div class="relative">
                             <input class="peer hidden" type="radio" name="transactionType" value="withdraw"
-                                id="withdraw" onclick="transactionMethod('withdraw',this)">
+                                id="withdraw" onclick="transactionMethod('withdraw', this)" @disabled(!$withdrawIsActive)>
 
                             <label for="withdraw"
-                                class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E7E2D9] bg-white p-4 transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#F8F5EF]">
+                                class="flex items-center gap-3 rounded-xl border border-[#E7E2D9] bg-white p-4 transition-all
+                                peer-enabled:cursor-pointer peer-enabled:hover:border-[#D6AD60]
+                                peer-checked:border-[#B88A3B] peer-checked:bg-[#F8F5EF]
+                                peer-disabled:cursor-not-allowed peer-disabled:bg-gray-50 peer-disabled:opacity-50">
                                 <span
                                     class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-500">
                                     <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -254,7 +277,12 @@
                                     <span class="block mt-1 text-[10px] text-[#78716C]">انتقال موجودی به حساب شما</span>
                                 </span>
                             </label>
-                            <span class="mt-2 block text-[10px] text-red-500"></span>
+
+                            @unless ($withdrawIsActive)
+                                <span class="mt-2 block text-[10px] text-red-500">
+                                    در حال حاضر امکان برداشت فعال نیست.
+                                </span>
+                            @endunless
                         </div>
 
                     </div>
@@ -310,17 +338,26 @@
     </div>
 
     <script>
-        let setting = null
+        // دریافت تنظیمات به‌صورت امن
+        const setting = @json($setting);
 
-        if ('{!! $setting !!}' != '') {
-            setting = JSON.parse('{!! $setting !!}')
-        }
+        const isDepositActive = !!setting && Number(setting.depositIsActive) === 1;
+        const isWithdrawActive = !!setting && Number(setting.withdrawIsActive) === 1;
 
-        let minDeposit
-        let maxDeposit
-        let minWithdraw
-        let maxWithdraw
+        // وضعیت اعتبار مبالغ
+        let minDeposit = false;
+        let maxDeposit = false;
+        let minWithdraw = false;
+        let maxWithdraw = false;
 
+        const transactionMethodElement = document.getElementById('transactionMethod');
+
+        // فیلد مخفی معادل مبلغ به تومان
+        const textFeeInput = document.createElement('input');
+        textFeeInput.type = 'hidden';
+        textFeeInput.name = 'textFee';
+
+        // تبدیل اعداد فارسی و عربی به انگلیسی و دریافت مقدار عددی
         function getNumericValue(value) {
             return Number(
                 String(value)
@@ -330,6 +367,7 @@
             ) || 0;
         }
 
+        // فرمت سه‌رقمی مبلغ
         function formatNumberInput(input) {
             const value = String(input.value)
                 .replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))
@@ -339,379 +377,410 @@
             input.value = value ? Number(value).toLocaleString('en-US') : '';
         }
 
-        document.getElementById('transactionMethod').addEventListener('input', function(event) {
-            if (event.target.id === 'depositFee' || event.target.id === 'withdrawFee') {
-                formatNumberInput(event.target);
-            }
-        });
-
-        let input = document.createElement('input')
-        input.setAttribute('name', 'textFee')
-        input.setAttribute('type', 'hidden')
-
+        // بررسی مبلغ و نمایش معادل تومان
         function checkFee(state, el) {
-            el.querySelector('div').children[1].innerText = ""
-            el.querySelector('div').children[0].innerText = ""
-            if (el.children[1].value == '') return
-            let inputValue = getNumericValue(el.children[1].value);
+            const feeInput = el.querySelector('input');
+            const helper = el.querySelector('div');
 
-            minDeposit = true
-            maxDeposit = true
-            minWithdraw = true
-            maxWithdraw = true
+            if (!feeInput || !helper) return;
 
-            if (state == 'deposit') {
-                if (inputValue < setting.minDepositAmount) {
-                    el.querySelector('div').children[1].innerText =
-                        `حداقل مبلغ قابل واریز ${Math.floor(setting.minDepositAmount / 10).num2persian()} تومان است.`
-                    minDeposit = false
-                }
+            const equivalent = helper.children[0];
+            const message = helper.children[1];
 
-                if (inputValue > setting.maxDepositAmount) {
-                    el.querySelector('div').children[1].innerText =
-                        `حداکثر مبلغ قابل واریز ${Math.floor(setting.maxDepositAmount / 10).num2persian()} تومان است.`
-                    maxDeposit = false
-                }
+            equivalent.innerText = '';
+            message.innerText = '';
+
+            const inputValue = getNumericValue(feeInput.value);
+
+            // ابتدا وضعیت اعتبار مبلغ را برای همان عملیات بازنشانی می‌کنیم
+            if (state === 'deposit') {
+                minDeposit = false;
+                maxDeposit = false;
+            } else {
+                minWithdraw = false;
+                maxWithdraw = false;
             }
 
-            if (state == 'withdraw') {
-                if (inputValue < setting.minWithdrawAmount) {
-                    el.querySelector('div').children[1].innerText =
-                        `حداقل مبلغ قابل برداشت ${Math.floor(setting.minWithdrawAmount / 10).num2persian()} تومان است.`
-                    minWithdraw = false
-                }
-
-                if (inputValue > setting.maxWithdrawAmount) {
-                    el.querySelector('div').children[1].innerText =
-                        `حداکثر مبلغ قابل برداشت ${Math.floor(setting.maxWithdrawAmount / 10).num2persian()} تومان است.`
-                    maxWithdraw = false
-                }
+            if (!inputValue || !setting) {
+                textFeeInput.value = '';
+                return;
             }
 
-            let tomanPrice = Math.floor(inputValue / 10)
-            el.querySelector('div').children[0].innerText =
-                'معادل ' + tomanPrice.num2persian() + ' تومان'
-            input.value = tomanPrice.num2persian()
+            const minAmount = Number(
+                state === 'deposit' ?
+                setting.minDepositAmount :
+                setting.minWithdrawAmount
+            );
+
+            const maxAmount = Number(
+                state === 'deposit' ?
+                setting.maxDepositAmount :
+                setting.maxWithdrawAmount
+            );
+
+            // در صورت نبودن مقادیر تنظیمات، مبلغ معتبر نیست
+            if (!Number.isFinite(minAmount) || !Number.isFinite(maxAmount)) {
+                message.innerText = 'محدوده مبلغ این عملیات در تنظیمات مشخص نشده است.';
+                textFeeInput.value = '';
+                return;
+            }
+
+            const minValid = inputValue >= minAmount;
+            const maxValid = inputValue <= maxAmount;
+
+            if (state === 'deposit') {
+                minDeposit = minValid;
+                maxDeposit = maxValid;
+            } else {
+                minWithdraw = minValid;
+                maxWithdraw = maxValid;
+            }
+
+            if (!minValid) {
+                message.innerText =
+                    `حداقل مبلغ قابل ${state === 'deposit' ? 'واریز' : 'برداشت'} ${Math.floor(minAmount / 10).num2persian()} تومان است.`;
+            } else if (!maxValid) {
+                message.innerText =
+                    `حداکثر مبلغ قابل ${state === 'deposit' ? 'واریز' : 'برداشت'} ${Math.floor(maxAmount / 10).num2persian()} تومان است.`;
+            }
+
+            const tomanPrice = Math.floor(inputValue / 10);
+
+            equivalent.innerText = 'معادل ' + tomanPrice.num2persian() + ' تومان';
+            textFeeInput.value = tomanPrice.num2persian();
         }
 
+        // انتخاب نوع تراکنش
         function transactionMethod(state, el) {
-            let transactionMethod = document.getElementById('transactionMethod')
+            transactionMethodElement.innerHTML = '';
 
-            if (setting) {
-                if (state == 'deposit') {
-                    if (setting.depositIsActive == 0) {
-                        el.parentElement.nextElementSibling.innerText = 'در حال حاضر امکان واریز کردن غیرفعال است'
-                        el.checked = false
-                    } else {
+            // پاک کردن پیام‌های قبلی
+            document.querySelectorAll('#deposit, #withdraw').forEach(radio => {
+                const message = radio.parentElement.querySelector('label').nextElementSibling;
 
-                        transactionMethod.innerHTML = `
-                            <div class="col-span-6 rounded-2xl border border-[#E7E2D9] bg-[#F8F5EF] p-4 md:p-5 space-y-5">
+                if (message) {
+                    message.innerText = '';
+                }
+            });
+
+            // بررسی فعال بودن عملیات
+            if (!setting) {
+                el.checked = false;
+                return;
+            }
+
+            if (state === 'deposit' && !isDepositActive) {
+                el.checked = false;
+                return;
+            }
+
+            if (state === 'withdraw' && !isWithdrawActive) {
+                el.checked = false;
+                return;
+            }
+
+            // بازنشانی اعتبارسنجی مبالغ
+            minDeposit = false;
+            maxDeposit = false;
+            minWithdraw = false;
+            maxWithdraw = false;
+            textFeeInput.value = '';
+
+            if (state === 'deposit') {
+
+                transactionMethodElement.innerHTML = `
+                    <div class="col-span-6 rounded-2xl border border-[#E7E2D9] bg-[#F8F5EF] p-4 md:p-5 space-y-5">
+
+                        <div class="flex items-center gap-3">
+                            <div class="flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M12 16V4m-5 5 5-5 5 5"/>
+                                    <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-[#29251F]">افزایش موجودی کیف پول</h3>
+                                <p class="mt-1 text-xs text-[#78716C]">مبلغ موردنظر خود را وارد و فیش واریزی را بارگذاری کنید.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                            {{-- حساب‌های بانکی مقصد --}}
+                            <div class="col-span-6 rounded-2xl border border-[#E7E2D9] bg-white p-4 md:p-5 space-y-4">
 
                                 <div class="flex items-center gap-3">
-                                    <div class="flex size-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                            <path d="M12 16V4m-5 5 5-5 5 5"/>
-                                            <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+                                    <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F8F5EF] text-[#B88A3B]">
+                                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                            <rect x="3" y="9" width="18" height="11" rx="2"/>
+                                            <path d="M3 13h18M7 17h2M12 17h2"/>
+                                            <path d="m12 3 9 4H3l9-4Z"/>
                                         </svg>
                                     </div>
                                     <div>
-                                        <h3 class="text-sm font-bold text-[#29251F]">افزایش موجودی کیف پول</h3>
-                                        <p class="mt-1 text-xs text-[#78716C]">مبلغ موردنظر خود را وارد و فیش واریزی را بارگذاری کنید.</p>
+                                        <h3 class="text-sm font-bold text-[#29251F]">حساب‌های بانکی مقصد</h3>
+                                        <p class="mt-1 text-xs text-[#78716C]">یکی از حساب‌های زیر را برای واریز انتخاب کنید.</p>
                                     </div>
                                 </div>
 
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="grid grid-cols-1 gap-3">
 
-                                    {{-- حساب‌های بانکی مقصد --}}
-                                    <div class="col-span-6 rounded-2xl border border-[#E7E2D9] bg-white p-4 md:p-5 space-y-4">
+                                    @forelse ($creditCard as $card)
+                                        <label class="relative block cursor-pointer">
+                                            <input
+                                                type="radio"
+                                                name="creditCardId"
+                                                value="{{ $card->id }}"
+                                                class="peer sr-only"
+                                                @if ($loop->first) checked @endif
+                                                required
+                                            >
 
-                                        <div class="flex items-center gap-3">
-                                            <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F8F5EF] text-[#B88A3B]">
-                                                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                                                    <rect x="3" y="9" width="18" height="11" rx="2"/>
-                                                    <path d="M3 13h18M7 17h2M12 17h2"/>
-                                                    <path d="m12 3 9 4H3l9-4Z"/>
-                                                </svg>
-                                            </div>
-                                            <div>
-                                                <h3 class="text-sm font-bold text-[#29251F]">حساب‌های بانکی مقصد</h3>
-                                                <p class="mt-1 text-xs text-[#78716C]">یکی از حساب‌های زیر را برای واریز انتخاب کنید.</p>
-                                            </div>
-                                        </div>
+                                            <div class="rounded-xl border border-[#E7E2D9] bg-[#FDFCFA] p-4 transition-all peer-checked:border-[#B88A3B] peer-checked:bg-[#F8F5EF] hover:border-[#D6AD60]">
+                                                <div class="flex items-center justify-between gap-2">
+                                                    <div class="flex items-center gap-2">
+                                                        <span class="size-4 rounded-full border border-[#B8B0A4] flex items-center justify-center">
+                                                            <span class="size-2 rounded-full bg-[#B88A3B] opacity-0 peer-checked:opacity-100"></span>
+                                                        </span>
 
-                                        <div class="grid grid-cols-1 gap-3">
-
-                                            @forelse ($creditCard as $card)
-                                                <label class="relative block cursor-pointer">
-
-                                                    <input
-                                                        type="radio"
-                                                        name="creditCardId"
-                                                        value="{{ $card->id }}"
-                                                        class="peer sr-only"
-                                                        @if ($loop->first) checked @endif
-                                                        required
-                                                    >
-
-                                                    <div class="rounded-xl border border-[#E7E2D9] bg-[#FDFCFA] p-4 transition-all peer-checked:border-[#B88A3B] peer-checked:bg-[#F8F5EF] hover:border-[#D6AD60]">
-
-                                                        <div class="flex items-center justify-between gap-2">
-
-                                                            <div class="flex items-center gap-2">
-                                                                <span class="size-4 rounded-full border border-[#B8B0A4] flex items-center justify-center peer-checked:border-[#B88A3B]">
-                                                                    <span class="size-2 rounded-full bg-[#B88A3B] opacity-0 peer-checked:opacity-100"></span>
-                                                                </span>
-
-                                                                <span class="text-sm font-bold text-[#29251F]">
-                                                                    {{ $card->name }}
-                                                                </span>
-                                                            </div>
-
-                                                            @if ($card->default)
-                                                                <span class="rounded-lg bg-[#D6AD60]/15 px-2.5 py-1 text-[10px] font-bold text-[#B88A3B]">
-                                                                    حساب پیش‌فرض
-                                                                </span>
-                                                            @endif
-
-                                                        </div>
-
-                                                        <div class="mt-4 space-y-3">
-
-                                                            <div>
-                                                                <p class="text-[10px] text-[#78716C]">شماره کارت</p>
-                                                                <p dir="ltr" class="mt-1 text-sm font-bold tracking-wider text-[#29251F] text-right">
-                                                                    {{ $card->card_number }}
-                                                                </p>
-                                                            </div>
-
-                                                            <div class="border-t border-[#E7E2D9] pt-3">
-                                                                <p class="text-[10px] text-[#78716C]">شماره حساب</p>
-                                                                <p dir="ltr" class="mt-1 text-sm font-bold tracking-wider text-[#29251F] text-right">
-                                                                    {{ $card->account_number }}
-                                                                </p>
-                                                            </div>
-
-                                                            <div class="border-t border-[#E7E2D9] pt-3">
-                                                                <p class="text-[10px] text-[#78716C]">شماره شبا</p>
-                                                                <p dir="ltr" class="mt-1 break-all text-sm font-bold tracking-wider text-[#29251F] text-right">
-                                                                    {{ $card->shaba_number }}
-                                                                </p>
-                                                            </div>
-
-                                                        </div>
-
+                                                        <span class="text-sm font-bold text-[#29251F]">
+                                                            {{ $card->name }}
+                                                        </span>
                                                     </div>
-                                                </label>
 
-                                            @empty
-                                                <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-center">
-                                                    <p class="text-xs font-bold text-amber-700">
-                                                        در حال حاضر حساب بانکی فعالی برای واریز ثبت نشده است.
-                                                    </p>
+                                                    @if ($card->default)
+                                                        <span class="rounded-lg bg-[#D6AD60]/15 px-2.5 py-1 text-[10px] font-bold text-[#B88A3B]">
+                                                            حساب پیش‌فرض
+                                                        </span>
+                                                    @endif
                                                 </div>
-                                            @endforelse
 
+                                                <div class="mt-4 space-y-3">
+                                                    <div>
+                                                        <p class="text-[10px] text-[#78716C]">شماره کارت</p>
+                                                        <p dir="ltr" class="mt-1 text-sm font-bold tracking-wider text-[#29251F] text-right in-fa">
+                                                            {{ $card->card_number }}
+                                                        </p>
+                                                    </div>
+
+                                                    <div class="border-t border-[#E7E2D9] pt-3">
+                                                        <p class="text-[10px] text-[#78716C]">شماره حساب</p>
+                                                        <p dir="ltr" class="mt-1 text-sm font-bold tracking-wider text-[#29251F] text-right in-fa">
+                                                            {{ $card->account_number }}
+                                                        </p>
+                                                    </div>
+
+                                                    <div class="border-t border-[#E7E2D9] pt-3">
+                                                        <p class="text-[10px] text-[#78716C]">شماره شبا</p>
+                                                        <p dir="ltr" class="mt-1 break-all text-sm font-bold tracking-wider text-[#29251F] text-right in-fa">
+                                                            {{ $card->shaba_number }}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    @empty
+                                        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-center">
+                                            <p class="text-xs font-bold text-amber-700">
+                                                در حال حاضر حساب بانکی فعالی برای واریز ثبت نشده است.
+                                            </p>
                                         </div>
-                                    </div>
-
-                                    {{-- مبلغ واریزی --}}
-                                    <label class="relative block text-sm font-bold text-[#29251F]"
-                                        for="depositFee"
-                                        oninput="checkFee('deposit', this)">
-
-                                        مبلغ واریزی
-                                        <span class="text-red-500 text-xs">(اجباری)</span>
-
-                                        <input
-                                            class="mt-2 w-full rounded-xl border border-[#E7E2D9] bg-white py-3.5 pr-4 pl-14 text-sm text-[#29251F] outline-none transition-all placeholder:text-[#A8A29E] focus:border-[#B88A3B] focus:ring-4 focus:ring-[#D6AD60]/10 in-fa"
-                                            type="text"
-                                            inputmode="numeric"
-                                            name="depositFee"
-                                            id="depositFee"
-                                            placeholder="مبلغ را به ریال وارد کنید"
-                                            value=""
-                                        >
-
-                                        <span class="absolute left-4 top-[43px] text-xs font-normal text-[#78716C]">ریال</span>
-
-                                        <div class="my-2 flex flex-col gap-1">
-                                            <span class="text-xs font-bold text-[#B88A3B]"></span>
-                                            <span class="text-xs text-red-500"></span>
-                                        </div>
-                                    </label>
-
-                                    {{-- تصویر فیش --}}
-                                    <label class="block text-sm font-bold text-[#29251F]" for="receipt">
-                                        تصویر فیش واریزی
-                                        <span class="text-red-500 text-xs">(اجباری)</span>
-
-                                        <div class="mt-2 flex min-h-[112px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#D6AD60]/50 bg-white px-4 py-4 text-center transition-all hover:border-[#B88A3B] hover:bg-[#FFFCF7]">
-                                            <svg class="size-7 text-[#B88A3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                                                <path d="M12 16V4m-5 5 5-5 5 5"/>
-                                                <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
-                                            </svg>
-                                            <span class="mt-2 text-xs font-bold text-[#29251F]">انتخاب تصویر فیش</span>
-                                            <span class="mt-1 text-[10px] text-[#78716C]">برای بارگذاری کلیک کنید</span>
-                                        </div>
-
-                                        <input
-                                            class="w-full mt-2 text-xs text-[#78716C] file:ml-3 file:rounded-lg file:border-0 file:bg-[#F8F5EF] file:px-3 file:py-2 file:text-xs file:font-bold file:text-[#B88A3B] hover:file:bg-[#E7E2D9]"
-                                            type="file"
-                                            name="receipt"
-                                            id="receipt"
-                                            accept="image/*"
-                                        >
-                                    </label>
+                                    @endforelse
 
                                 </div>
+                            </div>
 
-                                {{-- توضیحات --}}
-                                <label class="block text-sm font-bold text-[#29251F]" for="description">
-                                    توضیحات
-                                    <span class="text-xs font-normal text-[#78716C]">(اختیاری)</span>
+                            {{-- مبلغ واریزی --}}
+                            <label class="relative block text-sm font-bold text-[#29251F]" for="depositFee">
+                                مبلغ واریزی
+                                <span class="text-red-500 text-xs">(اجباری)</span>
 
-                                    <textarea
-                                        class="mt-2 min-h-28 w-full resize-y rounded-xl border border-[#E7E2D9] bg-white p-4 text-sm text-[#29251F] outline-none transition-all placeholder:text-[#A8A29E] focus:border-[#B88A3B] focus:ring-4 focus:ring-[#D6AD60]/10"
-                                        name="description"
-                                        id="description"
-                                        placeholder="در صورت نیاز توضیحات خود را وارد کنید..."
-                                    ></textarea>
-                                </label>
+                                <input
+                                    class="mt-2 w-full rounded-xl border border-[#E7E2D9] bg-white py-3.5 pr-4 pl-14 text-sm text-[#29251F] outline-none transition-all placeholder:text-[#A8A29E] focus:border-[#B88A3B] focus:ring-4 focus:ring-[#D6AD60]/10 in-fa"
+                                    type="text"
+                                    inputmode="numeric"
+                                    name="depositFee"
+                                    id="depositFee"
+                                    placeholder="مبلغ را به ریال وارد کنید"
+                                    autocomplete="off"
+                                    required
+                                >
+
+                                <span class="absolute left-4 top-[43px] text-xs font-normal text-[#78716C]">ریال</span>
+
+                                <div class="my-2 flex flex-col gap-1">
+                                    <span class="text-xs font-bold text-[#B88A3B]"></span>
+                                    <span class="text-xs text-red-500"></span>
+                                </div>
+                            </label>
+
+                            {{-- تصویر فیش --}}
+                            <label class="block text-sm font-bold text-[#29251F]" for="receipt">
+                                تصویر فیش واریزی
+                                <span class="text-red-500 text-xs">(اجباری)</span>
+
+                                <div class="mt-2 flex min-h-[112px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#D6AD60]/50 bg-white px-4 py-4 text-center transition-all hover:border-[#B88A3B] hover:bg-[#FFFCF7]">
+                                    <svg class="size-7 text-[#B88A3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                        <path d="M12 16V4m-5 5 5-5 5 5"/>
+                                        <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+                                    </svg>
+                                    <span class="mt-2 text-xs font-bold text-[#29251F]">انتخاب تصویر فیش</span>
+                                    <span class="mt-1 text-[10px] text-[#78716C]">برای بارگذاری کلیک کنید</span>
+                                </div>
+
+                                <input
+                                    class="w-full mt-2 text-xs text-[#78716C] file:ml-3 file:rounded-lg file:border-0 file:bg-[#F8F5EF] file:px-3 file:py-2 file:text-xs file:font-bold file:text-[#B88A3B] hover:file:bg-[#E7E2D9]"
+                                    type="file"
+                                    name="receipt"
+                                    id="receipt"
+                                    accept="image/*"
+                                    required
+                                >
+                            </label>
+
+                        </div>
+
+                        {{-- توضیحات --}}
+                        <label class="block text-sm font-bold text-[#29251F]" for="description">
+                            توضیحات
+                            <span class="text-xs font-normal text-[#78716C]">(اختیاری)</span>
+
+                            <textarea
+                                class="mt-2 min-h-28 w-full resize-y rounded-xl border border-[#E7E2D9] bg-white p-4 text-sm text-[#29251F] outline-none transition-all placeholder:text-[#A8A29E] focus:border-[#B88A3B] focus:ring-4 focus:ring-[#D6AD60]/10"
+                                name="description"
+                                id="description"
+                                placeholder="در صورت نیاز توضیحات خود را وارد کنید..."
+                            ></textarea>
+                        </label>
+
+                    </div>
+                `;
+
+            }
+
+            if (state === 'withdraw') {
+
+                transactionMethodElement.innerHTML = `
+                    <div class="col-span-6 rounded-2xl border border-[#E7E2D9] bg-[#F8F5EF] p-4 md:p-5 space-y-5">
+
+                        <div class="flex items-center gap-3">
+                            <div class="flex size-11 items-center justify-center rounded-xl bg-[#D6AD60]/15 text-[#B88A3B]">
+                                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M12 8v12m-5-5 5 5 5-5"/>
+                                    <path d="M4 8V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-[#29251F]">برداشت از کیف پول</h3>
+                                <p class="mt-1 text-xs text-[#78716C]">میزان موجودی موردنظر برای برداشت را انتخاب کنید.</p>
+                            </div>
+                        </div>
+
+                        {{-- انتخاب درصد برداشت --}}
+                        <div id="percents" class="rounded-xl border border-[#E7E2D9] bg-white p-4">
+
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-sm font-bold text-[#29251F]">میزان برداشت</span>
+                                <span class="text-[10px] text-[#78716C] in-fa">موجودی شما {{ number_format($user->wallet['asset'] ?? 0) }} ریال</span>
+                            </div>
+
+                            <div class="grid grid-cols-5 gap-2">
+
+                                <div>
+                                    <input class="peer hidden" type="radio" name="withdrawPercent" id="withdrawPercent10" value="10">
+                                    <label for="withdrawPercent10" class="flex cursor-pointer items-center justify-center rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] py-3 text-xs font-bold text-[#78716C] transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#B88A3B] peer-checked:text-white in-fa">
+                                        ۱۰٪
+                                    </label>
+                                </div>
+
+                                <div>
+                                    <input class="peer hidden" type="radio" name="withdrawPercent" id="withdrawPercent25" value="25">
+                                    <label for="withdrawPercent25" class="flex cursor-pointer items-center justify-center rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] py-3 text-xs font-bold text-[#78716C] transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#B88A3B] peer-checked:text-white in-fa">
+                                        ۲۵٪
+                                    </label>
+                                </div>
+
+                                <div>
+                                    <input class="peer hidden" type="radio" name="withdrawPercent" id="withdrawPercent50" value="50">
+                                    <label for="withdrawPercent50" class="flex cursor-pointer items-center justify-center rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] py-3 text-xs font-bold text-[#78716C] transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#B88A3B] peer-checked:text-white in-fa">
+                                        ۵۰٪
+                                    </label>
+                                </div>
+
+                                <div>
+                                    <input class="peer hidden" type="radio" name="withdrawPercent" id="withdrawPercent75" value="75">
+                                    <label for="withdrawPercent75" class="flex cursor-pointer items-center justify-center rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] py-3 text-xs font-bold text-[#78716C] transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#B88A3B] peer-checked:text-white in-fa">
+                                        ۷۵٪
+                                    </label>
+                                </div>
+
+                                <div>
+                                    <input class="peer hidden" type="radio" name="withdrawPercent" id="withdrawPercent100" value="100">
+                                    <label for="withdrawPercent100" class="flex cursor-pointer items-center justify-center rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] py-3 text-xs font-bold text-[#78716C] transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#B88A3B] peer-checked:text-white in-fa">
+                                        ۱۰۰٪
+                                    </label>
+                                </div>
 
                             </div>
-                        `
-                    }
-                }
+                        </div>
 
-                if (state == 'withdraw') {
-                    if (setting.withdrawIsActive == 0) {
-                        el.parentElement.nextElementSibling.innerText = 'در حال حاضر امکان برداشت کردن غیرفعال است'
-                        el.checked = false
-                    } else {
+                        {{-- مبلغ برداشت --}}
+                        <label class="relative block text-sm font-bold text-[#29251F]" for="withdrawFee">
+                            مبلغ برداشت
+                            <span class="text-red-500 text-xs">(اجباری)</span>
 
-                        transactionMethod.innerHTML = `
-                            <div class="col-span-6 rounded-2xl border border-[#E7E2D9] bg-[#F8F5EF] p-4 md:p-5 space-y-5">
+                            <input
+                                class="mt-2 w-full rounded-xl border border-[#E7E2D9] bg-white py-3.5 pr-4 pl-14 text-sm text-[#29251F] outline-none transition-all placeholder:text-[#A8A29E] focus:border-[#B88A3B] focus:ring-4 focus:ring-[#D6AD60]/10 in-fa"
+                                type="text"
+                                inputmode="numeric"
+                                name="withdrawFee"
+                                id="withdrawFee"
+                                placeholder="مبلغ را به ریال وارد کنید"
+                                autocomplete="off"
+                                required
+                            >
 
-                                <div class="flex items-center gap-3">
-                                    <div class="flex size-11 items-center justify-center rounded-xl bg-[#D6AD60]/15 text-[#B88A3B]">
-                                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                            <path d="M12 8v12m-5-5 5 5 5-5"/>
-                                            <path d="M4 8V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-sm font-bold text-[#29251F]">برداشت از کیف پول</h3>
-                                        <p class="mt-1 text-xs text-[#78716C]">میزان موجودی موردنظر برای برداشت را انتخاب کنید.</p>
-                                    </div>
-                                </div>
+                            <span class="absolute left-4 top-[43px] text-xs font-normal text-[#78716C]">ریال</span>
 
-                                {{-- انتخاب درصد برداشت --}}
-                                <div id="percents" class="rounded-xl border border-[#E7E2D9] bg-white p-4">
-
-                                    <div class="flex items-center justify-between gap-2 mb-4">
-                                        <span class="text-sm font-bold text-[#29251F]">میزان برداشت</span>
-                                        <span class="text-[10px] text-[#78716C] in-fa">موجودی شما {{ number_format($user->wallet['asset'] ?? 0) }} ریال</span>
-                                    </div>
-
-                                    <div class="grid grid-cols-5 gap-2">
-
-                                        <div>
-                                            <input class="peer hidden" type="radio" name="withdrawPercent" id="withdrawPercent10" value="10">
-                                            <label for="withdrawPercent10" class="flex cursor-pointer items-center justify-center rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] py-3 text-xs font-bold text-[#78716C] transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#B88A3B] peer-checked:text-white in-fa">
-                                                ۱۰٪
-                                            </label>
-                                        </div>
-
-                                        <div>
-                                            <input class="peer hidden" type="radio" name="withdrawPercent" id="withdrawPercent25" value="25">
-                                            <label for="withdrawPercent25" class="flex cursor-pointer items-center justify-center rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] py-3 text-xs font-bold text-[#78716C] transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#B88A3B] peer-checked:text-white in-fa">
-                                                ۲۵٪
-                                            </label>
-                                        </div>
-
-                                        <div>
-                                            <input class="peer hidden" type="radio" name="withdrawPercent" id="withdrawPercent50" value="50">
-                                            <label for="withdrawPercent50" class="flex cursor-pointer items-center justify-center rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] py-3 text-xs font-bold text-[#78716C] transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#B88A3B] peer-checked:text-white in-fa">
-                                                ۵۰٪
-                                            </label>
-                                        </div>
-
-                                        <div>
-                                            <input class="peer hidden" type="radio" name="withdrawPercent" id="withdrawPercent75" value="75">
-                                            <label for="withdrawPercent75" class="flex cursor-pointer items-center justify-center rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] py-3 text-xs font-bold text-[#78716C] transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#B88A3B] peer-checked:text-white in-fa">
-                                                ۷۵٪
-                                            </label>
-                                        </div>
-
-                                        <div>
-                                            <input class="peer hidden" type="radio" name="withdrawPercent" id="withdrawPercent100" value="100">
-                                            <label for="withdrawPercent100" class="flex cursor-pointer items-center justify-center rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] py-3 text-xs font-bold text-[#78716C] transition-all hover:border-[#D6AD60] peer-checked:border-[#B88A3B] peer-checked:bg-[#B88A3B] peer-checked:text-white in-fa">
-                                                ۱۰۰٪
-                                            </label>
-                                        </div>
-
-                                    </div>
-                                </div>
-
-                                {{-- مبلغ برداشت --}}
-                                <label class="relative block text-sm font-bold text-[#29251F]"
-                                    for="withdrawFee"
-                                    oninput="checkFee('withdraw', this)">
-
-                                    مبلغ برداشت
-                                    <span class="text-red-500 text-xs">(اجباری)</span>
-
-                                    <input
-                                        class="mt-2 w-full rounded-xl border border-[#E7E2D9] bg-white py-3.5 pr-4 pl-14 text-sm text-[#29251F] outline-none transition-all placeholder:text-[#A8A29E] focus:border-[#B88A3B] focus:ring-4 focus:ring-[#D6AD60]/10 in-fa"
-                                        type="text"
-                                        inputmode="numeric"
-                                        name="withdrawFee"
-                                        id="withdrawFee"
-                                        placeholder="مبلغ را به ریال وارد کنید"
-                                        value=""
-                                    >
-
-                                    <span class="absolute left-4 top-[43px] text-xs font-normal text-[#78716C]">ریال</span>
-
-                                    <div class="my-2 flex flex-col gap-1">
-                                        <span class="text-xs font-bold text-[#B88A3B]"></span>
-                                        <span class="text-xs text-red-500"></span>
-                                    </div>
-                                </label>
-
-                                {{-- توضیحات --}}
-                                <label class="block text-sm font-bold text-[#29251F]" for="description">
-                                    توضیحات
-                                    <span class="text-xs font-normal text-[#78716C]">(اختیاری)</span>
-
-                                    <textarea
-                                        class="mt-2 min-h-28 w-full resize-y rounded-xl border border-[#E7E2D9] bg-white p-4 text-sm text-[#29251F] outline-none transition-all placeholder:text-[#A8A29E] focus:border-[#B88A3B] focus:ring-4 focus:ring-[#D6AD60]/10"
-                                        name="description"
-                                        id="description"
-                                        placeholder="در صورت نیاز توضیحات خود را وارد کنید..."
-                                    ></textarea>
-                                </label>
-
+                            <div class="my-2 flex flex-col gap-1">
+                                <span class="text-xs font-bold text-[#B88A3B]"></span>
+                                <span class="text-xs text-red-500"></span>
                             </div>
-                        `
+                        </label>
 
-                        percents()
-                    }
-                }
+                        {{-- توضیحات --}}
+                        <label class="block text-sm font-bold text-[#29251F]" for="description">
+                            توضیحات
+                            <span class="text-xs font-normal text-[#78716C]">(اختیاری)</span>
+
+                            <textarea
+                                class="mt-2 min-h-28 w-full resize-y rounded-xl border border-[#E7E2D9] bg-white p-4 text-sm text-[#29251F] outline-none transition-all placeholder:text-[#A8A29E] focus:border-[#B88A3B] focus:ring-4 focus:ring-[#D6AD60]/10"
+                                name="description"
+                                id="description"
+                                placeholder="در صورت نیاز توضیحات خود را وارد کنید..."
+                            ></textarea>
+                        </label>
+
+                    </div>
+                `;
+
+                percents();
             }
         }
 
+        // انتخاب درصد برداشت
         function percents() {
-            let withdrawPercents = document.querySelectorAll('input[name="withdrawPercent"]');
-            let withdrawableBalance = parseInt(document.getElementById('withdrawableBalance').dataset.balance);
-            let feeInput = document.getElementById('withdrawFee');
+            const withdrawPercents = document.querySelectorAll('input[name="withdrawPercent"]');
+            const withdrawableBalance = Number(
+                document.getElementById('withdrawableBalance').dataset.balance
+            );
+            const feeInput = document.getElementById('withdrawFee');
 
             withdrawPercents.forEach(percent => {
                 percent.addEventListener('change', function() {
-                    let result = (parseInt(percent.value) / 100) * withdrawableBalance;
-                    let value = Math.round(result);
+                    const result = (Number(percent.value) / 100) * withdrawableBalance;
 
-                    feeInput.value = value;
+                    feeInput.value = Math.round(result);
 
                     formatNumberInput(feeInput);
                     checkFee('withdraw', feeInput.parentElement);
@@ -719,26 +788,91 @@
             });
         }
 
-        document.getElementById('transactionMethod').addEventListener('input', function(event) {
-            if (event.target.id === 'withdrawFee') {
-                document.querySelectorAll('input[name="withdrawPercent"]').forEach(percent => {
-                    percent.checked = false;
-                });
+        // مدیریت ورود مبلغ
+        transactionMethodElement.addEventListener('input', function(event) {
+            if (event.target.id === 'depositFee' || event.target.id === 'withdrawFee') {
+                formatNumberInput(event.target);
+
+                const state = event.target.id === 'depositFee' ? 'deposit' : 'withdraw';
+
+                checkFee(state, event.target.parentElement);
+
+                // با تغییر دستی مبلغ برداشت، درصد انتخاب‌شده پاک می‌شود
+                if (state === 'withdraw') {
+                    document.querySelectorAll('input[name="withdrawPercent"]').forEach(percent => {
+                        percent.checked = false;
+                    });
+                }
             }
         });
 
+        // ثبت درخواست
         function submitBtn(e) {
             e.preventDefault();
 
-            if (minDeposit && maxDeposit && minWithdraw && maxWithdraw) {
-                document.querySelectorAll('#depositFee, #withdrawFee').forEach(input => {
-                    input.value = input.value.replace(/,/g, '');
-                });
-                document.forms[0].append(input);
-                document.forms[0].submit();
+            const form = document.getElementById('walletTransactionForm');
+            const selectedType = form.querySelector('input[name="transactionType"]:checked');
 
+            if (!selectedType || !setting) {
+                return;
             }
+
+            const state = selectedType.value;
+
+            // بررسی فعال بودن نوع تراکنش
+            if (state === 'deposit' && !isDepositActive) {
+                return;
+            }
+
+            if (state === 'withdraw' && !isWithdrawActive) {
+                return;
+            }
+
+            // دریافت فیلد مبلغ
+            const feeInput = document.getElementById(
+                state === 'deposit' ? 'depositFee' : 'withdrawFee'
+            );
+
+            if (!feeInput || !getNumericValue(feeInput.value)) {
+                feeInput?.focus();
+                return;
+            }
+
+            // بررسی مجدد مبلغ پیش از ارسال
+            checkFee(state, feeInput.parentElement);
+
+            const isValid = state === 'deposit' ?
+                minDeposit && maxDeposit :
+                minWithdraw && maxWithdraw;
+
+            if (!isValid) {
+                feeInput.focus();
+                return;
+            }
+
+            // بررسی فیلدهای اجباری فرم
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            // حذف جداکننده هزارگان از مبلغ اصلی
+            feeInput.value = getNumericValue(feeInput.value);
+
+            // اضافه کردن فیلد مخفی معادل تومان
+            if (!form.querySelector('input[name="textFee"]')) {
+                form.appendChild(textFeeInput);
+            }
+
+            form.submit();
         }
+
+        const modals = document.querySelectorAll('.modal');
+
+        modals.forEach((modal) => {
+            setTimeout(() => {
+                modal.classList.add('opacity-0', 'invisible');
+            }, 5000);
+        });
     </script>
 
 @endsection

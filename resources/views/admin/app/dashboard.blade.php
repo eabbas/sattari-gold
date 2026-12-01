@@ -376,10 +376,10 @@
                 @endif
 
                 {{-- مدیریت کاربران --}}
-                @if (Auth::user()->can('access', ['user_index', 'role_create']))
-                    <details data-submenu class="group" @if (Route::is('user.index', 'role.create')) open @endif>
+                @if (Auth::user()->can('access', ['user_index', 'role_create', 'contactUsList']))
+                    <details data-submenu class="group" @if (Route::is('user.index', 'role.create', 'contactUs.list')) open @endif>
                         <summary
-                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('user.index', 'role.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
+                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('user.index', 'role.create', 'contactUs.list') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
                             <span class="flex items-center gap-3">
                                 <svg class="h-[19px] w-[19px] shrink-0 fill-none stroke-current" viewBox="0 0 24 24"
                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -405,15 +405,33 @@
                                     class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('role.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">تعیین
                                     دسترسی و مجوزها</a>
                             @endcan
+                            @can('access', ['contactUsList'])
+                                <a href="{{ route('contactUs.list') }}"
+                                    class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('contactUs.list') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">درخواست
+                                    های تماس با ما</a>
+                            @endcan
                         </div>
                     </details>
                 @endif
 
                 {{-- مدیریت محتوای سایت --}}
-                @if (Auth::user()->can('access', ['message_create', 'referenceSite_create', 'header', 'logo', 'comment']))
-                    <details data-submenu class="group" @if (Route::is('message.create', 'referenceSite.create', 'header.create', 'logo.create', 'comment.create')) open @endif>
+                @if (Auth::user()->can('access', [
+                        'message_create',
+                        'referenceSite_create',
+                        'header',
+                        'logo',
+                        'comment',
+                        'manageAboutUs',
+                    ]))
+                    <details data-submenu class="group" @if (Route::is(
+                            'message.create',
+                            'referenceSite.create',
+                            'header.create',
+                            'logo.create',
+                            'comment.create',
+                            'aboutUs.create')) open @endif>
                         <summary
-                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('message.create', 'referenceSite.create', 'header.create', 'logo.create', 'comment.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
+                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('message.create', 'referenceSite.create', 'header.create', 'logo.create', 'comment.create', 'aboutUs.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
                             <span class="flex items-center gap-3">
                                 <svg class="h-[19px] w-[19px] shrink-0 fill-none stroke-current" viewBox="0 0 24 24"
                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -452,6 +470,11 @@
                                 <a href="{{ route('comment.create') }}"
                                     class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('comment.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">تنظیمات
                                     نظرات پیش‌فرض</a>
+                            @endcan
+                            @can('access', ['manageAboutUs'])
+                                <a href="{{ route('aboutUs.create') }}"
+                                    class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('aboutUs.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">تنظیمات
+                                    درباره ما</a>
                             @endcan
                         </div>
                     </details>

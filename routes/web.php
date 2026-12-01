@@ -366,10 +366,9 @@ Route::group([
     'as' => 'contactUs.',
     'prefix' => 'contactUs',
     'controller' => ContactUsController::class,
-    // 'middleware' => checkAccess::class
 ], function () {
     Route::post('/store', 'store')->name('store');
-    Route::get('/list', 'list')->name('list')->middleware([checklogin::class]);
+    Route::get('/list', 'list')->middleware(checkAccess::class . ":contactUsList")->name('list');
 });
 
 // about us routes
@@ -377,14 +376,12 @@ Route::group([
     'prefix' => 'aboutUs',
     'as' => 'aboutUs.',
     'controller' => AboutUscontroller::class,
-    // 'middleware' => checkAccess::class . ":transactionConfirmTime"
-    'middleware' => [checklogin::class]
 ], function () {
-    Route::get('/create', 'create')->name('create');
-    Route::post('/store', 'store')->name('store');
-    Route::get('/edit/{id}', 'edit')->name('edit');
-    Route::post('/delete', 'delete')->name('delete');
-    Route::get('/', 'aboutUs')->name('aboutUs')->withoutMiddleware([checklogin::class]);
+    Route::get('/', 'aboutUs')->name('aboutUs');
+    Route::get('/create', 'create')->middleware(checkAccess::class . ":manageAboutUs")->name('create');
+    Route::post('/store', 'store')->middleware(checkAccess::class . ":manageAboutUs")->name('store');
+    Route::get('/edit/{id}', 'edit')->middleware(checkAccess::class . ":manageAboutUs")->name('edit');
+    Route::post('/delete', 'delete')->middleware(checkAccess::class . ":manageAboutUs")->name('delete');
 });
 
 // fallback and missing
