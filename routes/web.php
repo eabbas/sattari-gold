@@ -23,7 +23,7 @@ use App\Http\Controllers\ReferenceSitesController;
 use App\Http\Controllers\TransactionConfirmTimeController;
 use App\Http\Controllers\ContactUsController;
 use App\Http\Controllers\TransactionSettingController;
-use App\Http\Controllers\AboutUscontroller;
+use App\Http\Controllers\AboutUsController;
 use App\Http\Middleware\checkAccess;
 use App\Http\Middleware\checkIsActive;
 use App\Http\Middleware\checkIsApproved;
