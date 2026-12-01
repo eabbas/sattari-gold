@@ -110,7 +110,7 @@
                     <div class="gold-line max-w-20"></div>
                 </div>
 
-                <h1 class="text-md md:text-2xl font-extrabold leading-[1.7] mb-5">
+                <h1 class="text-md md:text-2xl font-bold leading-[1.7] mb-5">
                     {{ $aboutUs->title ?? 'درباره ما' }}
                 </h1>
                 <p class="text-sm w-full text-justify md:text-base leading-5 lg:leading-9 text-[#604b36] mx-auto mb-7">

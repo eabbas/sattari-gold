@@ -44,7 +44,7 @@
         .w-full.flex.flex-col.gap-3>section:first-of-type h2 {
             color: var(--user-text);
             font-size: 19px;
-            font-weight: 800;
+            font-weight: bold;
             position: relative;
             padding-right: 14px;
         }
@@ -67,7 +67,7 @@
             border-radius: 11px;
             padding: 11px 18px;
             gap: 9px;
-            font-weight: 700;
+            font-weight: bold;
             transition: .25s ease;
             box-shadow: 0 4px 12px rgba(184, 138, 59, .18);
         }
@@ -89,7 +89,7 @@
             color: var(--user-muted);
             border-radius: 11px;
             padding: 14px 10px;
-            font-weight: 600;
+            font-weight: bold;
             transition: .25s ease;
         }
 
@@ -97,7 +97,7 @@
             background: #fff;
             color: var(--user-gold-dark);
             box-shadow: 0 2px 9px rgba(60, 45, 20, .08);
-            font-weight: 800;
+            font-weight: bold;
         }
 
         #confirmed_pending>div:first-child>.customers:hover {
@@ -164,7 +164,7 @@
 
         #confirmed_pending fieldset legend {
             color: var(--user-muted);
-            font-weight: 600;
+            font-weight: bold;
             padding: 0 6px;
         }
 
@@ -185,7 +185,7 @@
             border: 1px solid var(--user-gold-dark);
             border-radius: 9px;
             padding: 9px 28px;
-            font-weight: 700;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -229,7 +229,7 @@
             border: 1px solid var(--user-gold-dark);
             border-radius: 9px;
             color: white;
-            font-weight: 700;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -264,7 +264,7 @@
         #confirmed_pending table thead th {
             background: #F3EBDD;
             color: #66512E;
-            font-weight: 800;
+            font-weight: bold;
             font-size: 12px;
             border: none;
             border-bottom: 1px solid #E6D9C2;
@@ -317,7 +317,7 @@
             padding: 6px 12px;
             border-radius: 30px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: bold;
         }
 
         /* دکمه‌های ابزار */
@@ -326,7 +326,7 @@
             min-height: 38px;
             border-radius: 9px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: bold;
             transition: .2s;
             background: #fff;
         }
@@ -343,7 +343,7 @@
             color: #B84F47;
             border: 1px solid #F0D2CE;
             border-radius: 9px;
-            font-weight: 700;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -355,7 +355,7 @@
         #confirmed_pending .open-look-cont {
             background: var(--user-gold-dark);
             border-radius: 9px;
-            font-weight: 700;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -423,14 +423,14 @@
         #confirmed_pending .detailBox .text-start {
             color: var(--user-muted);
             font-size: 12px;
-            font-weight: 600;
+            font-weight: bold;
         }
 
         #userCreatePopup button,
         #confirmed_pending .detailBox button,
         #confirmed_pending .popup-wallet button {
             border-radius: 9px;
-            font-weight: 700;
+            font-weight: bold;
             transition: .2s;
         }
 
@@ -478,7 +478,7 @@
         #confirmed_pending .popup-wallet .goldAsset {
             color: var(--user-gold-dark);
             font-size: 17px;
-            font-weight: 800;
+            font-weight: bold;
         }
 
         /* سوییچ‌ها */

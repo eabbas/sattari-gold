@@ -35,7 +35,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 class="text-base font-black text-[#29251F] sm:text-lg">افزودن شماره کارت جدید</h2>
+                        <h2 class="text-base font-bold text-[#29251F] sm:text-lg">افزودن شماره کارت جدید</h2>
                         <p class="mt-1 text-xs text-[#78716C]">اطلاعات کارت بانکی را وارد کنید</p>
                     </div>
                 </div>
@@ -77,7 +77,7 @@
                         <span id="cardNumberErrorText" class="text-xs text-red-500"></span>
 
                         @error('card_number')
-                            <span class="text-xs font-medium text-red-500">{{ $message }}</span>
+                            <span class="text-xs font-bold text-red-500">{{ $message }}</span>
                         @enderror
                     </div>
 
@@ -179,7 +179,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 class="text-base font-black text-[#29251F]">کارت‌های بانکی</h2>
+                        <h2 class="text-base font-bold text-[#29251F]">کارت‌های بانکی</h2>
                         <p class="mt-1 text-xs text-[#78716C]">مدیریت و تنظیم حساب‌های بانکی ثبت شده</p>
                     </div>
                 </div>
@@ -213,7 +213,7 @@
 
                         @foreach ($creditCards as $card)
                             <tr
-                                class="item whitespace-nowrap font-medium text-[#29251F] transition-colors hover:bg-[#F8F5EF]/70">
+                                class="item whitespace-nowrap font-bold text-[#29251F] transition-colors hover:bg-[#F8F5EF]/70">
 
                                 <td class="px-4 py-4 text-center text-[#78716C]">
                                     {{ $i }}

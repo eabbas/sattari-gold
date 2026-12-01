@@ -67,7 +67,7 @@
                                 class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition-all placeholder:text-slate-400 focus:border-[#425A8B] focus:bg-white focus:ring-2 focus:ring-[#425A8B]/10">
 
                             @error('title')
-                                <span class="text-xs font-medium text-rose-500">{{ $message }}</span>
+                                <span class="text-xs font-bold text-rose-500">{{ $message }}</span>
                             @enderror
                         </div>
 
@@ -82,7 +82,7 @@
                                 class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition-all placeholder:text-slate-400 focus:border-[#425A8B] focus:bg-white focus:ring-2 focus:ring-[#425A8B]/10">{{ old('description') }}</textarea>
 
                             @error('description')
-                                <span class="text-xs font-medium text-rose-500">{{ $message }}</span>
+                                <span class="text-xs font-bold text-rose-500">{{ $message }}</span>
                             @enderror
                         </div>
 
@@ -111,7 +111,7 @@
                             </span>
 
                             @error('parent_id')
-                                <span class="text-xs font-medium text-rose-500">{{ $message }}</span>
+                                <span class="text-xs font-bold text-rose-500">{{ $message }}</span>
                             @enderror
                         </div>
 
@@ -142,7 +142,7 @@
                             </label>
 
                             @error('image')
-                                <span class="text-xs font-medium text-rose-500">{{ $message }}</span>
+                                <span class="text-xs font-bold text-rose-500">{{ $message }}</span>
                             @enderror
                         </div>
 

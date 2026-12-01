@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\deal;
+use App\Models\dealRange;
 use App\Models\logo;
 use App\Models\transaction;
 use App\Models\User;
@@ -51,7 +52,8 @@ class DealController extends Controller
             }
         }
         $deals = deal::where('user_id', $user->id)->orderBy('date', 'desc')->orderBy('time', 'desc')->get();
-        return view('user.deal.create', ['asset' => $asset, 'totalGoldWeight' => $totalGoldWeight, 'logo' => $logo, "messages" => $messages, 'price' => $price, 'deals' => $deals, 'user' => $user]);
+        $range = dealRange::first();
+        return view('user.deal.create', ['asset' => $asset, 'totalGoldWeight' => $totalGoldWeight, 'logo' => $logo, "messages" => $messages, 'price' => $price, 'deals' => $deals, 'user' => $user, 'range' => $range]);
     }
 
 
@@ -198,6 +200,43 @@ class DealController extends Controller
         $transaction->save();
         $deal->save();
         return response()->json($request->all());
+    }
+
+    public function range()
+    {
+        $logo = logo::first();
+        $setting = dealRange::first();
+        return view('admin.deal.range', ['logo' => $logo, 'setting' => $setting]);
+    }
+
+    public function rangeUpdateOrCreate(Request $request)
+    {
+        $validated = $request->validate(
+            [
+                'minBuyAmount' => ['required',],
+                'maxBuyAmount' => ['required',],
+                'minSellAmount' => ['required'],
+                'maxSellAmount' => ['required'],
+            ],
+            [
+                'minBuyAmount.required' => 'پر کردن این فیلد الزامی است.',
+                'maxBuyAmount.required' => 'پر کردن این فیلد الزامی است.',
+                'minSellAmount.required' => 'پر کردن این فیلد الزامی است.',
+                'maxSellAmount.required' => 'پر کردن این فیلد الزامی است.',
+            ]
+        );
+        dealRange::updateOrCreate(
+            ['id' => 1],
+            [
+                'buyIsActive' => $request->buyIsActive ?? 0,
+                'sellIsActive' => $request->sellIsActive ?? 0,
+                'minBuyAmount' => $request->minBuyAmount,
+                'maxBuyAmount' => $request->maxBuyAmount,
+                'minSellAmount' => $request->minSellAmount,
+                'maxSellAmount' => $request->maxSellAmount,
+            ]
+        );
+        return redirect()->back()->with('success', 'تغییرات با موفقیت ذخیره شدند.');
     }
 
     public function confirm(deal $deal)

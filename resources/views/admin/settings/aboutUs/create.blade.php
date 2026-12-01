@@ -31,7 +31,7 @@
 
                     <div class="space-y-5">
                         <div>
-                            <label class="block text-sm font-medium mb-2">
+                            <label class="block text-sm font-bold mb-2">
                                 عنوان صفحه
                                 <span class="text-red-500">*</span>
                             </label>
@@ -44,7 +44,7 @@
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium mb-2">توضیحات</label>
+                            <label class="block text-sm font-bold mb-2">توضیحات</label>
                             <textarea rows="4" name="description" placeholder="توضیحات صفحه را وارد کنید..."
                                 class="w-full border rounded-xl p-3 outline-none focus:border-amber-500">{{ old('description', isset($aboutUs) ? $aboutUs->description : '') }}</textarea>
 
@@ -56,7 +56,7 @@
                 <section class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                     <h2 class="font-bold text-lg mb-5">ویدیوی معرفی</h2>
 
-                    <label class="block text-sm font-medium mb-2">آپلود ویدیو</label>
+                    <label class="block text-sm font-bold mb-2">آپلود ویدیو</label>
                     <input type="file" name="video" accept="video/*"
                         class="w-full border border-dashed rounded-xl p-4 bg-gray-50">
 
@@ -68,14 +68,14 @@
                     <div class="grid md:grid-cols-2 gap-5">
                         @for ($k = 0; $k < 2; $k++)
                             <div>
-                                <label class="block text-sm font-medium mb-3">تصویر اصلی اول</label>
+                                <label class="block text-sm font-bold mb-3">تصویر اصلی اول</label>
                                 <input type="file" name="banners[{{ $k }}]" accept="image/*"
                                     class="w-full border border-dashed rounded-xl p-4 bg-gray-50">
                             </div>
                         @endfor
 
                         {{-- <div>
-                            <label class="block text-sm font-medium mb-3">تصویر اصلی دوم</label>
+                            <label class="block text-sm font-bold mb-3">تصویر اصلی دوم</label>
                             <input type="file" name="image2" accept="image/*"
                                 class="w-full border border-dashed rounded-xl p-4 bg-gray-50">
 
@@ -89,7 +89,7 @@
                     <div class="space-y-2">
 
                         <div>
-                            <label class="block text-sm font-medium mb-2">متن داستان ما</label>
+                            <label class="block text-sm font-bold mb-2">متن داستان ما</label>
                             <textarea rows="6" name="ourStory" placeholder="داستان برند خود را بنویسید..."
                                 class="w-full border rounded-xl p-3 outline-none focus:border-amber-500">{{ old('ourStory', isset($aboutUs) ? $aboutUs->ourStory : '') }}</textarea>
 

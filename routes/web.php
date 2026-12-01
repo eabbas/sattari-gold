@@ -225,6 +225,8 @@ Route::group([
     Route::get('/list/{user?}', 'list')->middleware(checkIsApproved::class)->name('list');
     Route::get('/adminIndex', 'adminIndex')->middleware(checkAccess::class . ":deal_index")->name('adminIndex');
     Route::post('/reject', 'reject')->name('reject');
+    Route::get('/range', 'range')->middleware(checkAccess::class . ":dealRange")->name('range');
+    Route::post('/range/updateOrCreate', 'rangeUpdateOrCreate')->middleware(checkAccess::class . ":dealRange")->name('range.updateOrCreate');
 });
 
 // creditCard routes

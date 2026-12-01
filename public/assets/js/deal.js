@@ -16,11 +16,11 @@ const balanceValue = document.getElementById('balanceValue');
 const tomanEquivalent = document.getElementById('tomanEquivalent');
 const inputError = document.getElementById('inputError');
 const submitBtn = document.getElementById('submitBtn');
+const dealRangeText = document.getElementById('dealRangeText');
 
 const percentButtons = document.querySelectorAll('.percent-btn');
 
-const MIN_WEIGHT = 0.0001;
-const MAX_WEIGHT = 200;
+const currentRange = window.dealRange;
 
 let currentAction = 'buy';
 let selectedPercent = null;
@@ -82,6 +82,24 @@ function getCurrentBalance() {
         : userGoldBalance;
 }
 
+function getCurrentRange() {
+    return currentAction === 'buy'
+        ? {
+            min: Number(currentRange.minBuyAmount),
+            max: Number(currentRange.maxBuyAmount)
+        }
+        : {
+            min: Number(currentRange.minSellAmount),
+            max: Number(currentRange.maxSellAmount)
+        };
+}
+
+function isActionActive(action) {
+    return action === 'buy'
+        ? currentRange.buyIsActive
+        : currentRange.sellIsActive;
+}
+
 function updateBalance() {
     if (currentAction === 'buy') {
         balanceTitle.textContent = 'موجودی کیف پول شما';
@@ -92,11 +110,32 @@ function updateBalance() {
     }
 }
 
+function updateRangeInfo() {
+    if (!dealRangeText) return;
+
+    const range = getCurrentRange();
+    const price = getCurrentPrice();
+
+    if (!price || price <= 0) {
+        dealRangeText.textContent = '';
+        return;
+    }
+
+    const minWeight = range.min / price;
+    const maxWeight = range.max / price;
+
+    dealRangeText.textContent =
+        `محدوده مجاز معامله: از ${formatAmount(range.min)} تا ${formatAmount(range.max)} ریال` +
+        ` (معادل ${formatWeight(minWeight)} تا ${formatWeight(maxWeight)} گرم)`;
+}
+
 function updatePrice() {
     pricePerGram = getCurrentPrice();
 
     popupPricePerGram.textContent = formatAmount(pricePerGram);
     goldPrice.value = pricePerGram;
+
+    updateRangeInfo();
 }
 
 function clearPercentSelection() {
@@ -173,14 +212,20 @@ function validateDeal(amount, weight) {
         return false;
     }
 
-    if (weight < MIN_WEIGHT) {
-        showError('حداقل وزن معامله باید ۰.۰۰۰۱ گرم باشد.');
+    const range = getCurrentRange();
+
+    if (amount < range.min) {
+        showError(
+            `حداقل مبلغ این معامله ${formatAmount(range.min)} ریال است.`
+        );
         updateSubmitButton(false);
         return false;
     }
 
-    if (weight > MAX_WEIGHT) {
-        showError('حداکثر وزن مجاز برای معامله ۲۰۰ گرم است.');
+    if (amount > range.max) {
+        showError(
+            `حداکثر مبلغ این معامله ${formatAmount(range.max)} ریال است.`
+        );
         updateSubmitButton(false);
         return false;
     }
@@ -260,7 +305,13 @@ function calculateByWeight() {
 function openBlock(element) {
     currentAction = element.dataset.state;
 
-    if (currentAction !== 'buy' && currentAction !== 'sell') return;
+    if (
+        (currentAction !== 'buy' && currentAction !== 'sell') ||
+        !isActionActive(currentAction) ||
+        element.disabled
+    ) {
+        return;
+    }
 
     mainBlock.reset();
 
@@ -395,7 +446,7 @@ mainBlock.addEventListener('submit', event => {
     const weight = calcBy.value === 'price' ? result : amount;
     const finalAmount = calcBy.value === 'price' ? amount : result;
 
-    if (!validateDeal(finalAmount, weight)) {
+    if (!isActionActive(currentAction) || !validateDeal(finalAmount, weight)) {
         event.preventDefault();
         return;
     }

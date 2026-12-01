@@ -16,7 +16,7 @@
                     <div class="flex items-center gap-4">
 
                         <div>
-                            <h1 class="sm:text-xl font-extrabold tracking-tight">تیکت‌های پشتیبانی</h1>
+                            <h1 class="sm:text-xl font-bold tracking-tight">تیکت‌های پشتیبانی</h1>
                         </div>
                     </div>
                 </div>
@@ -45,7 +45,7 @@
 
                                         <td class="px-5 py-4">
                                             <div class="flex items-center gap-3">
-                                               
+
                                                 <div>
                                                     <p class="font-bold text-[#29251F]">{{ $message->fullName }}</p>
                                                     <p class="text-xs text-[#9B8E7E] mt-1">{{ $message->phoneNumber }}</p>
@@ -59,7 +59,7 @@
 
                                         <td class="px-5 py-4">
                                             <p class="text-[#786B5A] max-w-[100px] truncate">
-                                               {{ $message->message }}
+                                                {{ $message->message }}
                                             </p>
                                         </td>
 
@@ -96,7 +96,7 @@
 
                             <div class="flex items-start justify-between gap-3">
                                 <div class="flex items-center gap-3">
-                                   
+
                                     <div>
 
                                         <p class="font-bold text-[#29251F]">{{ $message->fullName }}</p>

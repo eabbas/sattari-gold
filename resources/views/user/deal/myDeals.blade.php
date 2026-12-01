@@ -33,7 +33,7 @@
             padding: 16px 14px;
             color: #8c7b61;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: bold;
             white-space: nowrap;
         }
 
@@ -59,7 +59,7 @@
             padding: 7px 11px;
             border-radius: 9px;
             font-size: 11px;
-            font-weight: 600;
+            font-weight: bold;
             white-space: nowrap;
         }
 

@@ -237,10 +237,10 @@
                 <div class="shrink-0 px-[13px] pb-2 pt-1 text-[10px] font-bold text-[#a0aab3]">مدیریت سیستم</div>
 
                 {{-- مدیریت معاملات --}}
-                @if (Auth::user()->can('access', ['deal_index', 'order_show']))
-                    <details data-submenu class="group" @if (Route::is('deal.adminIndex', 'order.index')) open @endif>
+                @if (Auth::user()->can('access', ['deal_index', 'order_show', 'dealRange']))
+                    <details data-submenu class="group" @if (Route::is('deal.adminIndex', 'order.index', 'deal.range')) open @endif>
                         <summary
-                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('deal.adminIndex', 'order.index') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
+                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('deal.adminIndex', 'order.index', 'deal.range') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
                             <span class="flex items-center gap-3">
                                 <svg class="h-[19px] w-[19px] shrink-0 fill-none stroke-current" viewBox="0 0 24 24"
                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -264,6 +264,12 @@
                                 <a href="{{ route('order.index') }}"
                                     class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('order.index') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">لیست
                                     سفارشات</a>
+                            @endcan
+                            @can('access', ['dealRange'])
+                                <a href="{{ route('deal.range') }}"
+                                    class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('deal.range') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">محدوده
+                                    خرید و فروش
+                                </a>
                             @endcan
                         </div>
                     </details>
