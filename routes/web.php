@@ -376,6 +376,7 @@ Route::group([
 ], function () {
     Route::post('/store', 'store')->name('store');
     Route::get('/list', 'list')->middleware(checkAccess::class . ":contactUsList")->name('list');
+    Route::get('/delete/{message}', 'delete')->middleware(checkAccess::class . ":contactUsList")->name('delete');
 });
 
 // about us routes

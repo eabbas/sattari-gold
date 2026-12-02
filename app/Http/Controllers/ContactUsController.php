@@ -88,4 +88,9 @@ class ContactUsController extends Controller
         }
         return response()->json($flag);
     }
+
+    public function delete(contactUs $message){
+        $message->delete();
+        return redirect()->back()->with('success', 'پیام با موفقیت حذف شد');
+    }
 }

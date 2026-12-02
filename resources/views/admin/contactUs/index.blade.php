@@ -3,6 +3,15 @@
     ستاری گلد | لیست تیکت ها
 @endsection
 @section('content')
+    @if (session('success'))
+        <div
+            class="modal fixed top-10 right-0 sm:right-5 z-[9999999999] flex items-center justify-center rounded-xl border border-green-200 bg-green-50 px-8 py-5 shadow-lg transition-all duration-300">
+            <span class="text-sm font-bold text-green-700">
+                {{ session('success') }}
+            </span>
+        </div>
+    @endif
+
     <div class="min-h-screen flex">
         <!-- Sidebar -->
 
@@ -33,7 +42,7 @@
                                     <th class="px-5 py-4 font-bold text-right">موضوع</th>
                                     <th class="px-5 py-4 font-bold text-right">آخرین پیام</th>
                                     <th class="px-5 py-4 font-bold text-right">تاریخ</th>
-                                    <th class="px-5 py-4 font-bold text-right">عملیات</th>
+                                    <th class="px-5 py-4 font-bold text-center">عملیات</th>
                                 </tr>
                             </thead>
                             <tbody id="ticketTable" class="divide-y divide-[#F0E9DF]">
@@ -72,20 +81,35 @@
 
 
 
-                                        <td class="px-5 py-4">
+                                        <td class="px-5 py-4 flex justify-center items-center gap-5">
                                             <button onclick="showTicket('{{ $message->message }}')"
-                                                class="inline-flex cursor-pointer items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#29251F] text-white hover:bg-[#42372C] transition-colors whitespace-nowrap text-xs font-bold">
-                                                مشاهده تیکت
-
+                                                class="inline-flex cursor-pointer items-center justify-center gap-2 px-1.5 py-1 rounded-xl bg-[#29251F] text-white hover:bg-[#42372C] transition-colors whitespace-nowrap text-xs font-bold">
+                                                <svg class="size-6 text-white" aria-hidden="true"
+                                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                    fill="none" viewBox="0 0 24 24">
+                                                    <path stroke="currentColor" stroke-width="2"
+                                                        d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z" />
+                                                    <path stroke="currentColor" stroke-width="2"
+                                                        d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                                </svg>
                                             </button>
+                                            <a onclick="confirm('آیا از حذف این پیام اطمینان دارید؟')"
+                                                href="{{ route('contactUs.delete', $message->id) }}"
+                                                class="inline-flex cursor-pointer items-center justify-center gap-2 px-1.5 py-1 rounded-xl bg-[#622020] text-white hover:bg-[#892020] transition-colors whitespace-nowrap text-xs font-bold">
+                                                <svg class="size-6 text-white" aria-hidden="true"
+                                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                    fill="none" viewBox="0 0 24 24">
+                                                    <path stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" stroke-width="2"
+                                                        d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                                                </svg>
+                                            </a>
                                         </td>
                                     </tr>
                                 @endforeach
-
                             </tbody>
                         </table>
                     </div>
-
                 </section>
 
                 <!-- Mobile cards -->
@@ -126,11 +150,30 @@
                                     class="in-fa">{{ implode('/', explode('-', explode(' ', verta($message->created_at))[0])) }}</span>
 
                             </div>
+                            <div class="w-full flex items-center justify-center gap-3">
+                                <button onclick="showTicket('{{ $message->message }}')"
+                                    class="flex items-center justify-center gap-2 cursor-pointer w-full px-2 py-1.5 rounded-xl bg-[#29251F] text-white text-sm font-bold">
+                                    <svg class="size-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-width="2"
+                                            d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z" />
+                                        <path stroke="currentColor" stroke-width="2"
+                                            d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    </svg>
+                                </button>
+                                <a onclick="confirm('آیا از حذف این پیام اطمینان دارید؟')"
+                                    href="{{ route('contactUs.delete', $message->id) }}"
+                                    class="flex items-center justify-center gap-2 cursor-pointer w-full px-2 py-1.5 rounded-xl bg-[#622020] text-white text-sm font-bold">
+                                    <svg class="size-5 text-white" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round"
+                                            stroke-linejoin="round" stroke-width="2"
+                                            d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                                    </svg>
+                                </a>
 
-                            <button onclick="showTicket('{{ $message->message }}')"
-                                class="flex items-center justify-center gap-2 cursor-pointer w-full px-4 py-3 rounded-xl bg-[#29251F] text-white text-sm font-bold">
-                                مشاهده تیکت
-                            </button>
+                            </div>
                         </div>
                     @endforeach
 
@@ -150,7 +193,8 @@
 
     <div class="fixed w-full h-dvh bg-black/50 z-999 top-0 right-0 backdrop-blur transition-all duration-300 flex items-center justify-center invisible opacity-0"
         id="ticketPopup">
-        <div class="w-11/12 lg:w-2/3 bg-white p-5 rounded-lg max-h-[calc(100vh-100px)] overflow-y-auto relative whiteBlock">
+        <div
+            class="w-11/12 lg:w-2/3 bg-white p-5 rounded-lg max-h-[calc(100vh-100px)] overflow-y-auto relative whiteBlock">
             <div class="absolute right-0 top-0 bg-white pr-3 pt-2">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 cursor-pointer" onclick="closePopup()"
                     viewBox="0 0 384 512">
