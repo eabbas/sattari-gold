@@ -1149,16 +1149,16 @@
                                                 {{ count($user->roles) ? $user->roles[0]->name : 'بدون نقش' }}
                                             </td>
                                             <td
-                                                class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center">
-                                                -
+                                                class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa">
+                                                {{ $user->lastDeal ?? '-' }}
                                             </td>
                                             <td
                                                 class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa nationalCodeList">
                                                 {{ $user->nationalCode }}
                                             </td>
                                             <td
-                                                class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center">
-                                                -
+                                                class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa">
+                                                {{ $user->accountingCode ?? '-' }}
                                             </td>
                                             <td
                                                 class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center isActiveList">

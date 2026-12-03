@@ -355,6 +355,12 @@ class UserController extends Controller
         $logo = logo::first();
         $roles = role::all();
         $setting = transactionSetting::first();
+        foreach($users as $user){
+            $user->lastDeal = null;
+            if(count($user->deals)){
+                $user->lastDeal = $user->deals()->latest()->first()->date;
+            }
+        }
         return view('admin.user.index', [
             'users' => $users,
             'logo' => $logo,
