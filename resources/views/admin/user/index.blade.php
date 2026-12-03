@@ -910,7 +910,16 @@
                                 <span class="text-xs text-red-500">{{ $message }}</span>
                             @enderror
                         </label>
-                        <label class="col-span-3 text-xs md:text-sm lg:text-base" for="roles">
+                        <label class="col-span-3 text-xs md:text-sm lg:text-base" for="password">
+                            کد حسابداری :
+                            <input
+                                class="w-full hover:shadow-sm transition-all mt-2 bg-zinc-50 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard)"
+                                type="text" name="accountingCode" id="accountingCode" value="{{ old('accountingCode') }}">
+                            @error('accountingCode')
+                                <span class="text-xs text-red-500">{{ $message }}</span>
+                            @enderror
+                        </label>
+                        <label class="col-span-6 text-xs md:text-sm lg:text-base" for="roles">
                             تعیین نقش :
                             <select name="roles[]" id="roles"
                                 class="w-full hover:shadow-sm transition-all mt-2 bg-zinc-50 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard)">
@@ -1238,15 +1247,22 @@
                                                                 <div class="col-span-1 md:col-span-3 text-start">
                                                                     کد ملی
                                                                     <input
-                                                                        class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa nationalCode"
-                                                                        type="text" name="" dir="ltr"
+                                                                        class="w-full in-fa hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa nationalCode"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
                                                                         id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-3 text-start">
                                                                     شماره تلفن
                                                                     <input
-                                                                        class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa phoneNumberEd"
-                                                                        type="text" name="" dir="ltr"
+                                                                        class="w-full in-fa hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa phoneNumberEd"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
+                                                                        id="">
+                                                                </div>
+                                                                <div class="col-span-1 md:col-span-3 text-start">
+                                                                    کد حسابداری
+                                                                    <input
+                                                                        class="w-full in-fa hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa accountingCodeEd"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
                                                                         id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-2 text-start">
@@ -1508,14 +1524,21 @@
                                                                     کد ملی
                                                                     <input
                                                                         class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa nationalCode"
-                                                                        type="text" name="" dir="ltr"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
                                                                         id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-3 text-start">
                                                                     شماره تلفن
                                                                     <input
                                                                         class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa phoneNumber"
-                                                                        type="text" name="" dir="ltr"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
+                                                                        id="">
+                                                                </div>
+                                                                <div class="col-span-1 md:col-span-3 text-start">
+                                                                   کد حسابداری
+                                                                    <input
+                                                                        class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa accountingCode"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
                                                                         id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-2 text-start">
