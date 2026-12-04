@@ -795,7 +795,6 @@
         }
     </style>
 
-
     <div class="absolute z-999 top-0 opacity-0 invisible right-1/2 translate-x-1/2 w-11/12 sm:w-2/3 lg:w-1/3 bg-white rounded-lg shadow-md transition-all duration-500"
         id="message">
         <div class="relative">
@@ -998,6 +997,14 @@
                                 <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
                                     type="text" name="nationalCode" id="filter-nationalCode"
                                     placeholder="168*****31">
+                            </fieldset>
+                            <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
+                                <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
+                                   کد حسابداری
+                                </legend>
+                                <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
+                                    type="text" name="accountingCode" id="filter-accountingCode"
+                                    placeholder="123456">
                             </fieldset>
                             <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
                                 <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">

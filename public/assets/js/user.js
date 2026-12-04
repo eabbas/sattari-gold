@@ -139,7 +139,7 @@ function openEditPopup(el) {
         success: function (data) {
             console.log(data)
             loader('close')
-
+            console.log(data)
             el.closest('tr').querySelector('.popup-edit').classList.remove("invisible")
             el.closest('tr').querySelector('.popup-edit').classList.remove("opacity-0")
             el.closest('.approvedUsers').querySelector('.detailBox').classList.remove("invisible", 'opacity-0')
