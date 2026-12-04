@@ -165,6 +165,28 @@
             </form>
         </div>
 
+        {{-- جستجوی حساب بانکی --}}
+        <div class="w-full overflow-hidden rounded-2xl border border-[#E7E2D9] bg-white shadow-sm">
+           
+
+            <div class="p-5 sm:p-7">
+                <div class="flex w-full items-center rounded-xl border border-[#E7E2D9] bg-white transition-all focus-within:border-[#D6AD60] focus-within:ring-2 focus-within:ring-[#D6AD60]/15">
+                    <span class="flex items-center justify-center border-l border-[#E7E2D9] px-4 text-[#B88A3B]">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" class="size-5">
+                            <circle cx="10.5" cy="10.5" r="6.5" />
+                            <path d="m16 16 5 5" />
+                        </svg>
+                    </span>
+                    <input type="text" id="creditCardSearch"
+                        placeholder="بخشی از شماره کارت، حساب یا شبا را وارد کنید..."
+                        autocomplete="off"
+                        class="w-full rounded-xl bg-transparent px-4 py-3 text-sm font-bold text-[#29251F] outline-none placeholder:font-normal placeholder:text-[#A8A29E]">
+                </div>
+                <p id="creditCardSearchCount" class="mt-3 text-xs text-[#78716C]"></p>
+            </div>
+        </div>
+
         {{-- لیست کارت‌ها --}}
         <div class="w-full overflow-hidden rounded-2xl border border-[#E7E2D9] bg-white shadow-sm">
 
@@ -326,6 +348,50 @@
                     }, 5000)
                 }
             })
+        }
+
+        // جستجوی بخشی از شماره کارت، حساب یا شبا
+        const creditCardSearch = document.getElementById('creditCardSearch');
+        const creditCardSearchCount = document.getElementById('creditCardSearchCount');
+
+        if (creditCardSearch) {
+            const normalizeBankNumber = (value) => {
+                return String(value ?? '')
+                    .replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))
+                    .replace(/[٠-٩]/g, digit => '٠١٢٣٤٥٦٧٨٩'.indexOf(digit))
+                    .replace(/\\s|-/g, '')
+                    .toLowerCase();
+            };
+
+            const cardRows = Array.from(document.querySelectorAll('tbody .item'));
+
+            const filterCreditCards = () => {
+                const searchValue = normalizeBankNumber(creditCardSearch.value.trim());
+                let visibleCount = 0;
+
+                cardRows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    const searchableValues = [
+                        cells[2]?.textContent,
+                        cells[3]?.textContent,
+                        cells[4]?.textContent
+                    ].map(normalizeBankNumber);
+
+                    const matched = !searchValue || searchableValues.some(value => value.includes(searchValue));
+
+                    row.classList.toggle('hidden', !matched);
+                    if (matched) visibleCount++;
+                });
+
+                if (creditCardSearchCount) {
+                    creditCardSearchCount.textContent = searchValue
+                        ? `${visibleCount} حساب پیدا شد`
+                        : `${visibleCount} حساب ثبت شده`;
+                }
+            };
+
+            creditCardSearch.addEventListener('input', filterCreditCards);
+            filterCreditCards();
         }
 
         const modals = document.querySelectorAll('.modal');

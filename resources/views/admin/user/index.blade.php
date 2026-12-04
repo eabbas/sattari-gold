@@ -795,7 +795,6 @@
         }
     </style>
 
-
     <div class="absolute z-999 top-0 opacity-0 invisible right-1/2 translate-x-1/2 w-11/12 sm:w-2/3 lg:w-1/3 bg-white rounded-lg shadow-md transition-all duration-500"
         id="message">
         <div class="relative">
@@ -910,7 +909,16 @@
                                 <span class="text-xs text-red-500">{{ $message }}</span>
                             @enderror
                         </label>
-                        <label class="col-span-3 text-xs md:text-sm lg:text-base" for="roles">
+                        <label class="col-span-3 text-xs md:text-sm lg:text-base" for="password">
+                            کد حسابداری :
+                            <input
+                                class="w-full hover:shadow-sm transition-all mt-2 bg-zinc-50 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard)"
+                                type="text" name="accountingCode" id="accountingCode" value="{{ old('accountingCode') }}">
+                            @error('accountingCode')
+                                <span class="text-xs text-red-500">{{ $message }}</span>
+                            @enderror
+                        </label>
+                        <label class="col-span-6 text-xs md:text-sm lg:text-base" for="roles">
                             تعیین نقش :
                             <select name="roles[]" id="roles"
                                 class="w-full hover:shadow-sm transition-all mt-2 bg-zinc-50 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard)">
@@ -989,6 +997,14 @@
                                 <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
                                     type="text" name="nationalCode" id="filter-nationalCode"
                                     placeholder="168*****31">
+                            </fieldset>
+                            <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
+                                <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
+                                   کد حسابداری
+                                </legend>
+                                <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
+                                    type="text" name="accountingCode" id="filter-accountingCode"
+                                    placeholder="123456">
                             </fieldset>
                             <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
                                 <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
@@ -1149,16 +1165,16 @@
                                                 {{ count($user->roles) ? $user->roles[0]->name : 'بدون نقش' }}
                                             </td>
                                             <td
-                                                class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center">
-                                                -
+                                                class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa">
+                                                {{ $user->lastDeal ?? '-' }}
                                             </td>
                                             <td
                                                 class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa nationalCodeList">
                                                 {{ $user->nationalCode }}
                                             </td>
                                             <td
-                                                class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center">
-                                                -
+                                                class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa">
+                                                {{ $user->accountingCode ?? '-' }}
                                             </td>
                                             <td
                                                 class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center isActiveList">
@@ -1238,15 +1254,22 @@
                                                                 <div class="col-span-1 md:col-span-3 text-start">
                                                                     کد ملی
                                                                     <input
-                                                                        class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa nationalCode"
-                                                                        type="text" name="" dir="ltr"
+                                                                        class="w-full in-fa hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa nationalCode"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
                                                                         id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-3 text-start">
                                                                     شماره تلفن
                                                                     <input
-                                                                        class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa phoneNumberEd"
-                                                                        type="text" name="" dir="ltr"
+                                                                        class="w-full in-fa hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa phoneNumberEd"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
+                                                                        id="">
+                                                                </div>
+                                                                <div class="col-span-1 md:col-span-3 text-start">
+                                                                    کد حسابداری
+                                                                    <input
+                                                                        class="w-full in-fa hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa accountingCodeEd"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
                                                                         id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-2 text-start">
@@ -1508,14 +1531,21 @@
                                                                     کد ملی
                                                                     <input
                                                                         class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa nationalCode"
-                                                                        type="text" name="" dir="ltr"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
                                                                         id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-3 text-start">
                                                                     شماره تلفن
                                                                     <input
                                                                         class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa phoneNumber"
-                                                                        type="text" name="" dir="ltr"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
+                                                                        id="">
+                                                                </div>
+                                                                <div class="col-span-1 md:col-span-3 text-start">
+                                                                   کد حسابداری
+                                                                    <input
+                                                                        class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa accountingCode"
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
                                                                         id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-2 text-start">

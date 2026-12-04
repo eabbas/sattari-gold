@@ -538,6 +538,7 @@ class SearchController extends Controller
         $family = $filters['family'] ?? null;
         $phoneNumber = $filters['phoneNumber'] ?? null;
         $nationalCode = $filters['nationalCode'] ?? null;
+        $accountingCode = $filters['accountingCode'] ?? null;
         $activity = $filters['activity'] ?? ['all'];
         $approve = $filters['approve'] ?? ['all'];
         $sortType = $filters['sortType'] ?? 'desc';
@@ -555,7 +556,7 @@ class SearchController extends Controller
             $approve[] = '1';
         }
 
-        $users = User::where(function ($query) use ($name, $family, $phoneNumber, $nationalCode, $activity, $approve) {
+        $users = User::where(function ($query) use ($name, $family, $phoneNumber, $nationalCode, $activity, $approve, $accountingCode) {
             if ($name) {
                 $query->where('users.name', 'like', '%'.$name.'%');
             }
@@ -568,13 +569,16 @@ class SearchController extends Controller
             if ($nationalCode) {
                 $query->where('users.nationalCode', 'like', '%'.$nationalCode.'%');
             }
+            if ($accountingCode) {
+                $query->where('users.accountingCode', 'like', '%'.$accountingCode.'%');
+            }
             if ($activity) {
                 $query->whereIn('users.isActive', $activity);
             }
             if ($approve) {
                 $query->whereIn('users.isApproved', $approve);
             }
-        })->with(['wallet', 'roles']);
+        })->with(['wallet', 'roles', 'deals']);
 
         $users = $users->orderBy('created_at', $sortType)->get();
         foreach($users as $user){

@@ -34,30 +34,14 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 Route::get('/xyz', function () {
-    // Schema::table('deals', function (Blueprint $table) {
-    //     $table->string('message')->nullable()->after('isApproved');
+    // Schema::table('about_us_values', function (Blueprint $table) {
+    //     $table->renameColumn('aboutUs_id', 'about_us_id');
     // });
-    // Schema::table('headers', function (Blueprint $table) {
-    //     $table->string('header_bg')->nullable()->change();
-    //     $table->string('header_img')->nullable()->change();
+    // Schema::table('about_us_galleries', function (Blueprint $table) {
+    //     $table->renameColumn('aboutUs_id', 'about_us_id');
     // });
-    // Schema::table('logos', function (Blueprint $table) {
-    //     $table->string('logo')->nullable()->change();
-    // });
-
-    // Schema::table('about_us', function (Blueprint $table) {
-    //     $table->longText("ourStory")->nullable()->change();
-    //     $table->longText("description")->nullable()->change();
-    // });
-    // Schema::table('transaction_confirm_times', function (Blueprint $table) {
-    //     $table->string("unit")->after('time');
-    // });
-
-    Schema::table('about_us_values', function (Blueprint $table) {
-        $table->renameColumn('aboutUs_id', 'about_us_id');
-    });
-    Schema::table('about_us_galleries', function (Blueprint $table) {
-        $table->renameColumn('aboutUs_id', 'about_us_id');
+    Schema::table('users', function(Blueprint $table){
+        $table->string('accountingCode')->nullable()->after('mainImage');
     });
 });
 

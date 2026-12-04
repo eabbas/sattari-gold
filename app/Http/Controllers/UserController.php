@@ -290,6 +290,7 @@ class UserController extends Controller
                 'phoneNumber' => ['required', 'min:11', 'max:11'],
                 'nationalCode' => ['required', 'min:10', 'max:10'],
                 'password' => ['required', 'min:8'],
+                'accountingCode' => ['nullable'],
                 'roles' => ['required'],
             ],
             [
@@ -321,6 +322,7 @@ class UserController extends Controller
             'phoneNumber' => $request->phoneNumber,
             'nationalCode' => $request->nationalCode,
             'password' => $request->password,
+            'accountingCode' => $request->accountingCode,
             'referral_code' => $code,
         ]);
         foreach ($request->roles as $role) {
@@ -355,6 +357,12 @@ class UserController extends Controller
         $logo = logo::first();
         $roles = role::all();
         $setting = transactionSetting::first();
+        foreach($users as $user){
+            $user->lastDeal = null;
+            if(count($user->deals)){
+                $user->lastDeal = $user->deals()->latest()->first()->date;
+            }
+        }
         return view('admin.user.index', [
             'users' => $users,
             'logo' => $logo,
@@ -388,24 +396,6 @@ class UserController extends Controller
 
     public function update(Request $request)
     {
-        // $validated = $request->validate(
-        //     [
-        //         'popupName' => ['required'],
-        //         'popupFamily' => ['required'],
-        //         'popupPhoneNumber' => ['required', 'min:11', 'max:11'],
-        //         'popupNationalCode' => ['required', 'min:10', 'max:10'],
-        //     ],
-        //     [
-        //         'popupName.required' => 'پر کردن این فیلد الزامی است.',
-        //         'popupFamily.required' => 'پر کردن این فیلد الزامی است.',
-        //         'popupPhoneNumber.required' => 'پر کردن این فیلد الزامی است.',
-        //         'popupPhoneNumber.max' => 'شماره تلفن باید 11 رقمی باشد.',
-        //         'popupPhoneNumber.min' => 'شماره تلفن باید 11 رقمی باشد.',
-        //         'popupNationalCode.max' => 'کد ملی باید 10 رقمی باشد.',
-        //         'popupNationalCode.min' => 'کد ملی باید 10 رقمی باشد.',
-        //         'popupNationalCode.required' => 'پر کردن این فیلد الزامی است.',
-        //     ]
-        // );
         $user = User::find($request->user_id);
 
         // $name = $user->name;
@@ -414,6 +404,7 @@ class UserController extends Controller
         $user->family = $request->popupFamily;
         $user->phoneNumber = $request->popupPhoneNumber;
         $user->nationalCode = $request->popupNationalCode;
+        $user->accountingCode = $request->accountingCode;
         $user->isActive = $request->isActive ?? 0;
         $user->sendNotif = $request->sendNotif ?? 0;
         $user->isApproved = $request->approvingStatus;
