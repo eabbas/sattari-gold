@@ -79,7 +79,7 @@
 
                 </div>
 
-                <div class="dashboard-user-dropdown invisible absolute left-0 top-full z-[60] mt-2 max-h-0 w-[230px] origin-top-left overflow-hidden rounded-[14px] border border-transparent bg-white px-2 opacity-0 shadow-lg transition-all duration-200"
+                <div class="dashboard-user-dropdown invisible absolute left-0 top-full z-[60] mt-2 max-h-0 w-[230px] origin-top-left overflow-hidden rounded-[14px] border border-transparent bg-white p-2 opacity-0 shadow-lg transition-all duration-200"
                     id="user_pup_up_item">
 
                     <a href="{{ route('user.profile') }}"
@@ -237,10 +237,10 @@
                 <div class="shrink-0 px-[13px] pb-2 pt-1 text-[10px] font-bold text-[#a0aab3]">مدیریت سیستم</div>
 
                 {{-- مدیریت معاملات --}}
-                @if (Auth::user()->can('access', ['deal_index', 'order_show', 'dealRange']))
-                    <details data-submenu class="group" @if (Route::is('deal.adminIndex', 'order.index', 'deal.range')) open @endif>
+                @if (Auth::user()->can('access', ['deal_index', 'order_show', 'dealRange', 'balance']))
+                    <details data-submenu class="group" @if (Route::is('deal.adminIndex', 'order.index', 'deal.range', 'deal.balance')) open @endif>
                         <summary
-                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('deal.adminIndex', 'order.index', 'deal.range') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
+                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('deal.adminIndex', 'order.index', 'deal.range', 'deal.balance') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
                             <span class="flex items-center gap-3">
                                 <svg class="h-[19px] w-[19px] shrink-0 fill-none stroke-current" viewBox="0 0 24 24"
                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -269,6 +269,12 @@
                                 <a href="{{ route('deal.range') }}"
                                     class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('deal.range') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">محدوده
                                     خرید و فروش
+                                </a>
+                            @endcan
+                            @can('access', ['balance'])
+                                <a href="{{ route('deal.balance') }}"
+                                    class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('deal.balance') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">
+                                    تراز معاملاتی
                                 </a>
                             @endcan
                         </div>

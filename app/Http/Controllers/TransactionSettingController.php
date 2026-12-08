@@ -16,20 +16,6 @@ class TransactionSettingController extends Controller
     }
     public function updateOrCreate(Request $request)
     {
-        $validated = $request->validate(
-            [
-                'minDepositAmount' => ['required',],
-                'maxDepositAmount' => ['required',],
-                'minWithdrawAmount' => ['required'],
-                'maxWithdrawAmount' => ['required'],
-            ],
-            [
-                'minDepositAmount.required' => 'پر کردن این فیلد الزامی است.',
-                'maxDepositAmount.required' => 'پر کردن این فیلد الزامی است.',
-                'minWithdrawAmount.required' => 'پر کردن این فیلد الزامی است.',
-                'maxWithdrawAmount.required' => 'پر کردن این فیلد الزامی است.',
-            ]
-        );
         transactionSetting::updateOrCreate(
             ['id' => 1],
             [

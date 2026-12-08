@@ -83,15 +83,28 @@ function getCurrentBalance() {
 }
 
 function getCurrentRange() {
-    return currentAction === 'buy'
-        ? {
-            min: Number(currentRange.minBuyAmount),
-            max: Number(currentRange.maxBuyAmount)
+    const minValue = currentAction === 'buy'
+        ? currentRange.minBuyAmount
+        : currentRange.minSellAmount;
+
+    const maxValue = currentAction === 'buy'
+        ? currentRange.maxBuyAmount
+        : currentRange.maxSellAmount;
+
+    function parseLimit(value) {
+        if (value === null || value === undefined || String(value).trim() === '') {
+            return null;
         }
-        : {
-            min: Number(currentRange.minSellAmount),
-            max: Number(currentRange.maxSellAmount)
-        };
+
+        const number = Number(value);
+
+        return Number.isFinite(number) ? number : null;
+    }
+
+    return {
+        min: parseLimit(minValue),
+        max: parseLimit(maxValue)
+    };
 }
 
 function isActionActive(action) {
@@ -121,12 +134,32 @@ function updateRangeInfo() {
         return;
     }
 
-    const minWeight = range.min / price;
-    const maxWeight = range.max / price;
+    if (range.min === null && range.max === null) {
+        dealRangeText.textContent = 'برای این معامله محدودیت مبلغی تعیین نشده است.';
+        return;
+    }
 
-    dealRangeText.textContent =
-        `محدوده مجاز معامله: از ${formatAmount(range.min)} تا ${formatAmount(range.max)} ریال` +
-        ` (معادل ${formatWeight(minWeight)} تا ${formatWeight(maxWeight)} گرم)`;
+    const minWeight = range.min !== null
+        ? formatWeight(range.min / price)
+        : null;
+
+    const maxWeight = range.max !== null
+        ? formatWeight(range.max / price)
+        : null;
+
+    if (range.min !== null && range.max !== null) {
+        dealRangeText.textContent =
+            `محدوده مجاز معامله: از ${formatAmount(range.min)} تا ${formatAmount(range.max)} ریال` +
+            ` (معادل ${minWeight} تا ${maxWeight} گرم)`;
+    } else if (range.min !== null) {
+        dealRangeText.textContent =
+            `حداقل مبلغ معامله: ${formatAmount(range.min)} ریال` +
+            ` (معادل ${minWeight} گرم)`;
+    } else {
+        dealRangeText.textContent =
+            `حداکثر مبلغ معامله: ${formatAmount(range.max)} ریال` +
+            ` (معادل ${maxWeight} گرم)`;
+    }
 }
 
 function updatePrice() {
@@ -214,7 +247,7 @@ function validateDeal(amount, weight) {
 
     const range = getCurrentRange();
 
-    if (amount < range.min) {
+    if (range.min !== null && amount < range.min) {
         showError(
             `حداقل مبلغ این معامله ${formatAmount(range.min)} ریال است.`
         );
@@ -222,7 +255,7 @@ function validateDeal(amount, weight) {
         return false;
     }
 
-    if (amount > range.max) {
+    if (range.max !== null && amount > range.max) {
         showError(
             `حداکثر مبلغ این معامله ${formatAmount(range.max)} ریال است.`
         );

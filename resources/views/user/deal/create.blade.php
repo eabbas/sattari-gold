@@ -9,10 +9,10 @@
             (object) [
                 'buyIsActive' => false,
                 'sellIsActive' => false,
-                'minBuyAmount' => 0,
-                'maxBuyAmount' => 0,
-                'minSellAmount' => 0,
-                'maxSellAmount' => 0,
+                'minBuyAmount' => null,
+                'maxBuyAmount' => null,
+                'minSellAmount' => null,
+                'maxSellAmount' => null,
             ];
     @endphp
     <style>
@@ -99,7 +99,7 @@
 
             @if (session('success'))
                 <div
-                    class="mb-5 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700 shadow-sm">
+                    class="modal fixed top-6 right-4 sm:right-6 z-[9999999999] mb-5 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700 shadow-sm">
 
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
@@ -116,7 +116,7 @@
 
             @if (session('failure'))
                 <div
-                    class="mb-5 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 shadow-sm">
+                    class="modal fixed top-6 right-4 sm:right-6 z-[9999999999] mb-5 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 shadow-sm">
 
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
@@ -237,7 +237,7 @@
 
                             </div>
 
-                            @if (Auth::user()->isActive)
+                            @if ($user->isActive)
                                 <button type="button" id="buyBox" data-state="buy" onclick="openBlock(this)"
                                     @disabled(!$range->buyIsActive)
                                     class="w-full flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-xs font-bold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50">
@@ -287,7 +287,7 @@
 
                             </div>
 
-                            @if (Auth::user()->isActive)
+                            @if ($user->isActive)
                                 <button type="button" id="sellBox" data-state="sell" onclick="openBlock(this)"
                                     @disabled(!$range->sellIsActive)
                                     class="w-full flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-xs font-bold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50">
@@ -417,24 +417,14 @@
 
                         </div>
 
-                        <div class="w-9 h-9 rounded-xl bg-[#F8F1E3] text-[#B88A3B] flex items-center justify-center">
-
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                                    d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
-
-                            </svg>
-
-                        </div>
-
                     </div>
 
-                    @if (count(Auth::user()->deals))
+                    @if (count($user->deals))
+
 
                         <div class="w-full overflow-x-auto border border-gray-100 rounded-xl">
 
-                            <table class="w-full min-w-[650px] text-xs text-center">
+                            <table class="w-full min-w-[850px] text-xs text-center">
 
                                 <thead class="bg-[#F8F5EF]">
 
@@ -443,6 +433,10 @@
                                         <th class="py-4 px-3 font-bold">نوع / زمان</th>
 
                                         <th class="py-4 px-3 font-bold">وضعیت</th>
+
+                                        <th class="py-4 px-3 font-bold whitespace-nowrap">علت رد</th>
+
+                                        <th class="py-4 px-3 font-bold whitespace-nowrap">توضیحات</th>
 
                                         <th class="py-4 px-3 font-bold">قیمت طلا</th>
 
@@ -456,7 +450,7 @@
 
                                 <tbody>
 
-                                    @foreach (Auth::user()->deals as $deal)
+                                    @foreach ($deals as $deal)
                                         <tr class="border-b border-gray-100 last:border-0 hover:bg-[#FCFBF8] transition">
 
                                             {{-- نوع و تاریخ --}}
@@ -508,6 +502,30 @@
                                                     </span>
                                                 @endif
 
+                                            </td>
+
+                                            {{-- علت رد --}}
+                                            <td class="py-4 px-3">
+                                                @if ($deal->message)
+                                                    <span class="text-xs text-red-500">
+                                                        {{ $deal->message }}
+                                                    </span>
+                                                @else
+                                                    <span class="text-gray-300">-</span>
+                                                @endif
+                                            </td>
+
+                                            {{-- توضیحات --}}
+                                            <td class="py-4 px-3">
+                                                @if ($deal->description)
+                                                    <button type="button"
+                                                        onclick="openDescription({{ Js::from($deal->description) }})"
+                                                        class="font-bold text-[#B88A3B] transition hover:text-[#9F742F] hover:underline">
+                                                        مشاهده
+                                                    </button>
+                                                @else
+                                                    <span class="text-gray-300">-</span>
+                                                @endif
                                             </td>
 
                                             {{-- قیمت طلا --}}
@@ -589,6 +607,30 @@
 
     </div>
 
+    {{-- پاپ‌آپ توضیحات معامله --}}
+    <div id="descriptionPopup" class="fixed inset-0 z-[999999] hidden items-center justify-center bg-black/50 p-4"
+        onclick="closeDescription()">
+
+        <div class="w-full max-w-lg rounded-2xl border border-[#eae3d5] bg-white p-5 shadow-2xl sm:p-6"
+            onclick="event.stopPropagation()">
+
+            <div class="mb-4 flex items-center justify-between gap-3 border-b border-[#eee8dc] pb-3">
+                <h3 class="text-sm font-bold text-[#34302a]">
+                    توضیحات معامله
+                </h3>
+
+                <button type="button" onclick="closeDescription()"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg text-xl text-[#978b78] transition hover:bg-[#faf8f3] hover:text-[#34302a]"
+                    aria-label="بستن">
+                    &times;
+                </button>
+            </div>
+
+            <p id="descriptionPopupText"
+                class="max-h-[60vh] overflow-y-auto whitespace-pre-wrap break-words text-sm leading-7 text-[#34302a]"></p>
+        </div>
+    </div>
+
     {{-- پنجره ثبت معامله --}}
 
     <div id="dealBlock"
@@ -603,7 +645,7 @@
 
                 {{-- فیلدهای مخفی فرم --}}
 
-                <input type="hidden" name="userId" value="{{ Auth::id() }}">
+                <input type="hidden" name="userId" value="{{ $user->id }}">
 
                 <input type="hidden" name="goldPrice" id="goldPrice">
 
@@ -882,6 +924,22 @@
     {{-- اطلاعات مورد نیاز جاوااسکریپت --}}
 
     <script>
+        function openDescription(description) {
+            const popup = document.getElementById('descriptionPopup');
+            const text = document.getElementById('descriptionPopupText');
+
+            text.textContent = description;
+            popup.classList.remove('hidden');
+            popup.classList.add('flex');
+        }
+
+        function closeDescription() {
+            const popup = document.getElementById('descriptionPopup');
+
+            popup.classList.add('hidden');
+            popup.classList.remove('flex');
+        }
+
         let buyPricePerGram = @json((float) ($price?->sell_price ?? 0));
 
         let sellPricePerGram = @json((float) ($price?->buy_price ?? 0));
@@ -898,13 +956,13 @@
 
             sellIsActive: @json((bool) $range->sellIsActive),
 
-            minBuyAmount: @json((float) $range->minBuyAmount),
+            minBuyAmount: @json($range->minBuyAmount),
 
-            maxBuyAmount: @json((float) $range->maxBuyAmount),
+            maxBuyAmount: @json($range->maxBuyAmount),
 
-            minSellAmount: @json((float) $range->minSellAmount),
+            minSellAmount: @json($range->minSellAmount),
 
-            maxSellAmount: @json((float) $range->maxSellAmount)
+            maxSellAmount: @json($range->maxSellAmount)
 
         };
     </script>

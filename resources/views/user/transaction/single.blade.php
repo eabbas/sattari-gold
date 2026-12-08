@@ -243,7 +243,7 @@
                                     <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
 
                                         <button
-                                            onclick="showTransaction('{{ $transaction->wallet->user->name . ' ' . $transaction->wallet->user->family }}', '{{ $transaction->wallet->user->phoneNumber }}', '{{ $transaction->time . ' | ' . $transaction->date }}', '{{ $transaction->stateColor }}', '{{ $transaction->stateTitle }}', '{{ $transaction->type }}', '{{ $transaction->amount }}', '{{ $transaction->isApproved }}', '{{ $transaction->id }}', '{{ $transaction->card }}', '{{ $transaction->shaba }}', '{{ $transaction->receipt }}')"
+                                            onclick="showTransaction('{{ $transaction->wallet->user->name . ' ' . $transaction->wallet->user->family }}', '{{ $transaction->wallet->user->phoneNumber }}', '{{ $transaction->time . ' | ' . $transaction->date }}', '{{ $transaction->stateColor }}', '{{ $transaction->stateTitle }}', '{{ $transaction->type }}', '{{ $transaction->amount }}', '{{ $transaction->isApproved }}', '{{ $transaction->id }}', '{{ $transaction->card }}', '{{ $transaction->shaba }}', '{{ $transaction->receipt }}', '{{ $transaction->description }}')"
                                             class="w-full min-w-20 px-3 py-2 rounded-lg border border-[#D6AD60] bg-[#F8F5EF] text-[#B88A3B] font-bold hover:bg-[#B88A3B] hover:text-white transition-all duration-200 cursor-pointer">
 
                                             مشاهده
@@ -370,6 +370,15 @@
                         onclick="showImage(this)" src="" alt="تصویر رسید">
                 </div>
 
+            </div>
+
+            {{-- توضیحات تراکنش --}}
+            <div class="mt-4 rounded-xl border border-[#E7E2D9] bg-white p-3">
+                <div class="rounded-lg bg-[#F8F5EF] p-3">
+                    <span class="block text-xs text-[#78716C] mb-2">توضیحات تراکنش</span>
+                    <span class="text-xs md:text-sm font-bold text-[#29251F] in-fa break-all" dir="ltr"
+                        id="transactionPopupDescription"></span>
+                </div>
             </div>
 
             {{-- عملیات تراکنش --}}

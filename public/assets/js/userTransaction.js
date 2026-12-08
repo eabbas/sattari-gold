@@ -113,7 +113,7 @@ function applyuserDealFilters() {
 
                     <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
                         <button
-                            onclick="showTransaction('${row.wallet.user.name + ' ' + row.wallet.user.family}', '${row.wallet.user.phoneNumber}', '${row.time + ' | ' + row.date}', '${row.stateColor}', '${row.stateTitle}', '${row.type}', '${row.amount}', '${row.isApproved}', '${row.id}', '${row.card == undefined ? 'هنوز شماره کارت وارد نشده' : row.card}', '${row.shaba == undefined ? 'هنوز شماره شبا وارد نشده' : row.shaba}', '${row.receipt}')"
+                            onclick="showTransaction('${row.wallet.user.name + ' ' + row.wallet.user.family}', '${row.wallet.user.phoneNumber}', '${row.time + ' | ' + row.date}', '${row.stateColor}', '${row.stateTitle}', '${row.type}', '${row.amount}', '${row.isApproved}', '${row.id}', '${row.card == undefined ? 'هنوز شماره کارت وارد نشده' : row.card}', '${row.shaba == undefined ? 'هنوز شماره شبا وارد نشده' : row.shaba}', '${row.receipt}', '${row.description}')"
                             class="w-full min-w-20 px-3 py-2 rounded-lg border border-[#D6AD60] bg-[#F8F5EF] text-[#B88A3B] font-bold hover:bg-[#B88A3B] hover:text-white transition-all duration-200 cursor-pointer"
                         >
                             مشاهده
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
 })
 
 
-function showTransaction(user, phoneNumber, dateTime, stateColor, stateTitle, type, amount, isApproved, transactionId, card, shaba, receipt = null) {
+function showTransaction(user, phoneNumber, dateTime, stateColor, stateTitle, type, amount, isApproved, transactionId, card, shaba, receipt = null, description) {
     transactionPopup.classList.remove('invisible', 'opacity-0');
     transactionControl.classList.remove('hidden');
 
@@ -177,6 +177,7 @@ function showTransaction(user, phoneNumber, dateTime, stateColor, stateTitle, ty
     document.getElementById('transactionPopupName').innerText = user;
     document.getElementById('transactionPopupPhoneNumber').innerText = phoneNumber;
     document.getElementById('transactionPopupDate').innerText = dateTime;
+    document.getElementById('transactionPopupDescription').innerText = description;
 
     const statusElement = document.getElementById('transactionPopupStatus');
     statusElement.innerText = stateTitle;
@@ -283,7 +284,7 @@ function transactionAct(isApproved) {
 
                         <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
                             <button
-                                onclick="showTransaction('${response.fullName}', '${response.wallet.user.phoneNumber}', '${response.time + ' | ' + response.date}', '${response.stateColor}', '${response.stateTitle}', '${response.type}', '${response.amount}', '${response.isApproved}', '${response.id}', '${response.card == undefined ? 'هنوز شماره کارت وارد نشده' : response.card}', '${response.shaba == undefined ? 'هنوز شماره شبا وارد نشده' : response.shaba}', '${response.receipt}')"
+                                onclick="showTransaction('${response.fullName}', '${response.wallet.user.phoneNumber}', '${response.time + ' | ' + response.date}', '${response.stateColor}', '${response.stateTitle}', '${response.type}', '${response.amount}', '${response.isApproved}', '${response.id}', '${response.card == undefined ? 'هنوز شماره کارت وارد نشده' : response.card}', '${response.shaba == undefined ? 'هنوز شماره شبا وارد نشده' : response.shaba}', '${response.receipt}', '${row.description}')"
                                 class="w-full min-w-20 px-3 py-2 rounded-lg border border-[#D6AD60] bg-[#F8F5EF] text-[#B88A3B] font-bold hover:bg-[#B88A3B] hover:text-white transition-all duration-200 cursor-pointer"
                             >
                                 مشاهده

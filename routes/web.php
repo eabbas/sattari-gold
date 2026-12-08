@@ -24,6 +24,7 @@ use App\Http\Controllers\TransactionConfirmTimeController;
 use App\Http\Controllers\ContactUsController;
 use App\Http\Controllers\TransactionSettingController;
 use App\Http\Controllers\AboutUsController;
+use App\Http\Controllers\BalanceController;
 use App\Http\Middleware\checkAccess;
 use App\Http\Middleware\checkIsActive;
 use App\Http\Middleware\checkIsApproved;
@@ -40,8 +41,18 @@ Route::get('/xyz', function () {
     // Schema::table('about_us_galleries', function (Blueprint $table) {
     //     $table->renameColumn('aboutUs_id', 'about_us_id');
     // });
-    Schema::table('users', function(Blueprint $table){
-        $table->string('accountingCode')->nullable()->after('mainImage');
+    Schema::table('deal_ranges', function (Blueprint $table) {
+        $table->integer('minBuyAmount')->nullable()->change();
+        $table->integer('maxBuyAmount')->nullable()->change();
+        $table->integer('minSellAmount')->nullable()->change();
+        $table->integer('maxSellAmount')->nullable()->change();
+    });
+
+    Schema::table('transaction_settings', function (Blueprint $table) {
+        $table->integer('minDepositAmount')->nullable()->change();
+        $table->integer('maxDepositAmount')->nullable()->change();
+        $table->integer('minWithdrawAmount')->nullable()->change();
+        $table->integer('maxWithdrawAmount')->nullable()->change();
     });
 });
 
@@ -218,6 +229,7 @@ Route::group([
     Route::post('/reject', 'reject')->name('reject');
     Route::get('/range', 'range')->middleware(checkAccess::class . ":dealRange")->name('range');
     Route::post('/range/updateOrCreate', 'rangeUpdateOrCreate')->middleware(checkAccess::class . ":dealRange")->name('range.updateOrCreate');
+    Route::get('/balance', 'balance')->middleware(checkAccess::class . ":balance")->name('balance');
 });
 
 // creditCard routes

@@ -16,12 +16,15 @@ class deal extends Model
         'time',
         'isApproved',
         'message',
+        'description'
     ];
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
-    public function transaction(){
+    public function transaction()
+    {
         return $this->belongsTo(transaction::class);
     }
 }

@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->tinyInteger('depositIsActive');
             $table->tinyInteger('withdrawIsActive');
-            $table->integer('minDepositAmount');
-            $table->integer('maxDepositAmount');
-            $table->integer('minWithdrawAmount');
-            $table->integer('maxWithdrawAmount');
+            $table->integer('minDepositAmount')->nullable();
+            $table->integer('maxDepositAmount')->nullable();
+            $table->integer('minWithdrawAmount')->nullable();
+            $table->integer('maxWithdrawAmount')->nullable();
             $table->timestamps();
         });
     }

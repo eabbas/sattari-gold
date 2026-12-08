@@ -310,7 +310,7 @@
 
                                     <input type="text" id="sellDifference"
                                         class="h-10 w-full min-w-0 border-0 bg-transparent text-center text-sm font-bold text-[#858078] outline-none [direction:ltr]"
-                                        value="0" readonly>
+                                        value="0" inputmode="decimal" autocomplete="off">
 
                                 </div>
 
@@ -389,7 +389,7 @@
 
                                     <input type="text" id="buyDifference"
                                         class="h-10 w-full min-w-0 border-0 bg-transparent text-center text-sm font-bold text-[#858078] outline-none [direction:ltr]"
-                                        value="0" readonly>
+                                        value="0" inputmode="decimal" autocomplete="off">
 
                                 </div>
 
@@ -735,47 +735,32 @@
             }
 
             function updateDifferenceDisplay() {
-
                 const buy = getBuyDifference();
-
                 const sell = getSellDifference();
 
-                buyDifference.value = getDifferenceText(buy);
-
-                sellDifference.value = getDifferenceText(sell);
+                buyDifference.value = buy;
+                sellDifference.value = sell;
 
                 buyDifferenceValue.value = buy;
-
                 sellDifferenceValue.value = sell;
 
                 [buyDifference, sellDifference].forEach((input, index) => {
-
                     const value = index === 0 ? buy : sell;
 
                     input.classList.remove(
-
                         'text-[#26834A]',
-
                         'text-[#DC5555]',
-
                         'text-[#78716C]'
-
                     );
 
                     input.classList.add(
-
                         value > 0 ? 'text-[#26834A]' :
-
                         value < 0 ? 'text-[#DC5555]' :
-
                         'text-[#78716C]'
-
                     );
-
                 });
 
                 updateFinalPrices();
-
             }
 
             function updateHiddenPrice() {
@@ -1038,6 +1023,83 @@
 
                 });
 
+            });
+
+            // Direct input for differences
+            function handleDifferenceInput(input, type) {
+                let value = toEnglishNumber(input.value);
+
+                // حذف کاراکترهای غیرمجاز
+                value = value.replace(/[^\d.-]/g, '');
+
+                // مدیریت علامت منفی
+                const isNegative = value.startsWith('-');
+                value = value.replace(/-/g, '');
+
+                // مدیریت اعشار
+                const parts = value.split('.');
+                value = parts[0] + (parts.length > 1 ? '.' + parts.slice(1).join('') : '');
+
+                if (isNegative) {
+                    value = '-' + value;
+                }
+
+                input.value = value;
+
+                // امکان تایپ علامت منفی قبل از عدد
+                const number = value === '-' || value === '' || value === '.' || value === '-.' ?
+                    0 :
+                    Number(value);
+
+                if (!Number.isFinite(number)) return;
+
+                if (type === 'buy') {
+                    if (differenceType === 'line') {
+                        buyLineDifference = number;
+                    } else {
+                        buyPercentDifference = number;
+                    }
+                } else {
+                    if (differenceType === 'line') {
+                        sellLineDifference = number;
+                    } else {
+                        sellPercentDifference = number;
+                    }
+                }
+
+                // بروزرسانی مقادیر ارسالی به بک‌اند
+                buyDifferenceValue.value = getBuyDifference();
+                sellDifferenceValue.value = getSellDifference();
+
+                // بروزرسانی رنگ اعداد
+                [buyDifference, sellDifference].forEach((element, index) => {
+                    const currentValue = index === 0 ?
+                        getBuyDifference() :
+                        getSellDifference();
+
+                    element.classList.remove(
+                        'text-[#26834A]',
+                        'text-[#DC5555]',
+                        'text-[#78716C]'
+                    );
+
+                    element.classList.add(
+                        currentValue > 0 ? 'text-[#26834A]' :
+                        currentValue < 0 ? 'text-[#DC5555]' :
+                        'text-[#78716C]'
+                    );
+                });
+
+                updateFinalPrices();
+                hideMessage(saveMessage);
+            }
+
+            buyDifference.addEventListener('input', function() {
+                handleDifferenceInput(this, 'buy');
+            });
+
+            sellDifference.addEventListener('input', function() {
+                handleDifferenceInput(this, 'sell');
             });
 
             // Submit form

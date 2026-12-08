@@ -100,8 +100,6 @@
 
             {{-- موجودی ریالی --}}
             <div class="relative overflow-hidden rounded-2xl border border-[#E7E2D9] bg-white p-5 md:p-6 shadow-sm">
-                <div class="absolute -left-10 -top-10 size-36 rounded-full bg-[#F8F5EF]"></div>
-
                 <div class="relative">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
@@ -118,7 +116,7 @@
                             </div>
                         </div>
 
-                        <span class="rounded-lg bg-[#F8F5EF] px-3 py-1.5 text-[10px] font-bold text-[#B88A3B]">
+                        <span class="rounded-lg bg-[#D6AD60]/15 px-3 py-1.5 text-[10px] font-bold text-[#D6AD60]">
                             ریال
                         </span>
                     </div>
@@ -203,6 +201,90 @@
                 </div>
             </div>
 
+        </div>
+
+        {{-- محدودیت‌های واریز و برداشت --}}
+        <div class="rounded-2xl border border-[#E7E2D9] bg-white p-4 sm:p-5">
+            <div class="mb-4">
+                <h3 class="text-sm font-bold text-[#29251F]">محدودیت‌های واریز و برداشت</h3>
+                <p class="mt-1 text-[11px] text-[#78716C]">حداقل و حداکثر مبالغ مجاز برای تراکنش‌ها</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {{-- محدودیت‌های واریز --}}
+                <div class="rounded-xl bg-[#F8F5EF] p-4">
+                    <h4 class="mb-3 text-xs font-bold text-[#B88A3B]">واریز وجه</h4>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-xs text-[#78716C]">حداقل مبلغ</span>
+
+                            @if (data_get($setting, 'minDepositAmount'))
+                                <div class="flex flex-col items-end">
+                                    <span class="text-xs font-bold text-[#29251F] in-fa">
+                                        {{ number_format(data_get($setting, 'minDepositAmount')) }} ریال
+                                    </span>
+                                    <span class="deposit-min-toman mt-1 text-[10px] text-[#B88A3B] in-fa"></span>
+                                </div>
+                            @else
+                                <span class="text-xs font-bold text-emerald-600">بدون محدودیت</span>
+                            @endif
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-xs text-[#78716C]">حداکثر مبلغ</span>
+
+                            @if (data_get($setting, 'maxDepositAmount'))
+                                <div class="flex flex-col items-end">
+                                    <span class="text-xs font-bold text-[#29251F] in-fa">
+                                        {{ number_format(data_get($setting, 'maxDepositAmount')) }} ریال
+                                    </span>
+                                    <span class="deposit-max-toman mt-1 text-[10px] text-[#B88A3B] in-fa"></span>
+                                </div>
+                            @else
+                                <span class="text-xs font-bold text-emerald-600">بدون محدودیت</span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+
+                {{-- محدودیت‌های برداشت --}}
+                <div class="rounded-xl bg-[#F8F5EF] p-4">
+                    <h4 class="mb-3 text-xs font-bold text-[#B88A3B]">برداشت وجه</h4>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-xs text-[#78716C]">حداقل مبلغ</span>
+
+                            @if (data_get($setting, 'minWithdrawAmount'))
+                                <div class="flex flex-col items-end">
+                                    <span class="text-xs font-bold text-[#29251F] in-fa">
+                                        {{ number_format(data_get($setting, 'minWithdrawAmount')) }} ریال
+                                    </span>
+                                    <span class="withdraw-min-toman mt-1 text-[10px] text-[#B88A3B] in-fa"></span>
+                                </div>
+                            @else
+                                <span class="text-xs font-bold text-emerald-600">بدون محدودیت</span>
+                            @endif
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-xs text-[#78716C]">حداکثر مبلغ</span>
+
+                            @if (data_get($setting, 'maxWithdrawAmount'))
+                                <div class="flex flex-col items-end">
+                                    <span class="text-xs font-bold text-[#29251F] in-fa">
+                                        {{ number_format(data_get($setting, 'maxWithdrawAmount')) }} ریال
+                                    </span>
+                                    <span class="withdraw-max-toman mt-1 text-[10px] text-[#B88A3B] in-fa"></span>
+                                </div>
+                            @else
+                                <span class="text-xs font-bold text-emerald-600">بدون محدودیت</span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         {{-- فرم تراکنش --}}
@@ -392,7 +474,7 @@
 
             const inputValue = getNumericValue(feeInput.value);
 
-            // ابتدا وضعیت اعتبار مبلغ را برای همان عملیات بازنشانی می‌کنیم
+            // بازنشانی وضعیت اعتبار مبلغ
             if (state === 'deposit') {
                 minDeposit = false;
                 maxDeposit = false;
@@ -406,27 +488,23 @@
                 return;
             }
 
-            const minAmount = Number(
-                state === 'deposit' ?
+            const minValue = state === 'deposit' ?
                 setting.minDepositAmount :
-                setting.minWithdrawAmount
-            );
+                setting.minWithdrawAmount;
 
-            const maxAmount = Number(
-                state === 'deposit' ?
+            const maxValue = state === 'deposit' ?
                 setting.maxDepositAmount :
-                setting.maxWithdrawAmount
-            );
+                setting.maxWithdrawAmount;
 
-            // در صورت نبودن مقادیر تنظیمات، مبلغ معتبر نیست
-            if (!Number.isFinite(minAmount) || !Number.isFinite(maxAmount)) {
-                message.innerText = 'محدوده مبلغ این عملیات در تنظیمات مشخص نشده است.';
-                textFeeInput.value = '';
-                return;
-            }
+            // بررسی وجود محدودیت‌ها
+            const hasMinLimit = minValue !== null && minValue !== undefined && minValue !== '' && Number(minValue) > 0;
+            const hasMaxLimit = maxValue !== null && maxValue !== undefined && maxValue !== '' && Number(maxValue) > 0;
 
-            const minValid = inputValue >= minAmount;
-            const maxValid = inputValue <= maxAmount;
+            const minAmount = hasMinLimit ? Number(minValue) : null;
+            const maxAmount = hasMaxLimit ? Number(maxValue) : null;
+
+            const minValid = !hasMinLimit || inputValue >= minAmount;
+            const maxValid = !hasMaxLimit || inputValue <= maxAmount;
 
             if (state === 'deposit') {
                 minDeposit = minValid;
@@ -866,12 +944,35 @@
             form.submit();
         }
 
-        const modals = document.querySelectorAll('.modal');
+        // نمایش معادل تومانی محدودیت‌ها
+        const limits = [{
+                selector: '.deposit-min-toman',
+                amount: @json(data_get($setting, 'minDepositAmount', 0))
+            },
+            {
+                selector: '.deposit-max-toman',
+                amount: @json(data_get($setting, 'maxDepositAmount', 0))
+            },
+            {
+                selector: '.withdraw-min-toman',
+                amount: @json(data_get($setting, 'minWithdrawAmount', 0))
+            },
+            {
+                selector: '.withdraw-max-toman',
+                amount: @json(data_get($setting, 'maxWithdrawAmount', 0))
+            }
+        ];
 
-        modals.forEach((modal) => {
-            setTimeout(() => {
-                modal.classList.add('opacity-0', 'invisible');
-            }, 5000);
+        limits.forEach(item => {
+            const element = document.querySelector(item.selector);
+
+            if (!element) return;
+
+            const toman = Math.floor(Number(item.amount) / 10);
+
+            if (toman > 0) {
+                element.innerText = `معادل ${toman.num2persian()} تومان`;
+            }
         });
     </script>
 

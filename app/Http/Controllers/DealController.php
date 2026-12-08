@@ -10,13 +10,11 @@ use App\Models\User;
 use App\Models\wallet;
 use Illuminate\Http\Request;
 use App\Models\Message;
-use App\Models\dealTemporary;
 use App\Models\livePrice;
 use App\Models\priceLine;
 use App\Models\segment;
 use App\Models\transactionConfirmTime;
 use Illuminate\Support\Facades\Auth;
-use Log;
 
 class DealController extends Controller
 {
@@ -56,7 +54,6 @@ class DealController extends Controller
         return view('user.deal.create', ['asset' => $asset, 'totalGoldWeight' => $totalGoldWeight, 'logo' => $logo, "messages" => $messages, 'price' => $price, 'deals' => $deals, 'user' => $user, 'range' => $range]);
     }
 
-
     public function store(Request $request)
     {
         $dateTime = explode(' ', now());
@@ -70,7 +67,7 @@ class DealController extends Controller
         $output = $request->resultOutput;
         $description = $request->description;
         $goldPrice = $request->goldPrice;
-        $userId = $request->input('userId', Auth::id());
+        $userId = $request->input('userId', $request->userId);
 
         $wallet = Wallet::where('user_id', $userId)->first();
 
@@ -211,20 +208,6 @@ class DealController extends Controller
 
     public function rangeUpdateOrCreate(Request $request)
     {
-        $validated = $request->validate(
-            [
-                'minBuyAmount' => ['required',],
-                'maxBuyAmount' => ['required',],
-                'minSellAmount' => ['required'],
-                'maxSellAmount' => ['required'],
-            ],
-            [
-                'minBuyAmount.required' => 'پر کردن این فیلد الزامی است.',
-                'maxBuyAmount.required' => 'پر کردن این فیلد الزامی است.',
-                'minSellAmount.required' => 'پر کردن این فیلد الزامی است.',
-                'maxSellAmount.required' => 'پر کردن این فیلد الزامی است.',
-            ]
-        );
         dealRange::updateOrCreate(
             ['id' => 1],
             [
@@ -279,5 +262,62 @@ class DealController extends Controller
         $transaction->save();
         $deal->save();
         return to_route('deal.adminIndex');
+    }
+    
+    public function balance()
+    {
+        $logo = logo::first();
+        $dateTime = explode(' ', now());
+        $dateJalali = verta($dateTime[0]);
+        $date = explode(' ', $dateJalali);
+        $date = implode('/', explode('-', $date[0]));
+        $time = $dateTime[1];
+        $deals = deal::with('transaction')->where('isApproved', 1)->where('date', $date)->where('time', '<=', $time)->get();
+        $bedTala = 0;
+        $besTala = 0;
+        $bedRial = 0;
+        $besRial = 0;
+        foreach ($deals as $deal) {
+            if (!$deal->transaction) {
+                continue;
+            }
+            if ($deal->transaction->type == "buy") {
+                $bedTala += $deal->goldWeight;
+                $besRial += $deal->buyPrice;
+            }
+            if ($deal->transaction->type == "sell") {
+                $besTala += $deal->goldWeight;
+                $bedRial += $deal->buyPrice;
+            }
+        }
+        $greaterTala = null;
+        $lesserTala = null;
+        $typeTala = null;
+        if ($bedTala > $besTala) {
+            $greaterTala = $bedTala;
+            $lesserTala = $besTala;
+            $typeTala = 'bedehkar';
+        }
+        if ($bedTala < $besTala) {
+            $greaterTala = $besTala;
+            $lesserTala = $bedTala;
+            $typeTala = 'bestankar';
+        }
+        $differenceTala = $greaterTala - $lesserTala;
+        $greaterRial = null;
+        $lesserRial = null;
+        $typeRial = null;
+        if ($bedRial > $besRial) {
+            $greaterRial = $bedRial;
+            $lesserRial = $besRial;
+            $typeRial = 'bedehkar';
+        }
+        if ($bedRial < $besRial) {
+            $greaterRial = $besRial;
+            $lesserRial = $bedRial;
+            $typeRial = 'bestankar';
+        }
+        $differenceRial = $greaterRial - $lesserRial;
+        return view('admin.balance.index', ['logo' => $logo, 'deals' => $deals, 'differenceTala' => $differenceTala, 'typeTala' => $typeTala, 'differenceRial' => $differenceRial, 'typeRial' => $typeRial]);
     }
 }

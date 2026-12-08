@@ -23,32 +23,6 @@
                     <p class="mt-1 text-xs text-[#78716C]">مدیریت و بررسی تراکنش‌های مالی کاربران</p>
                 </div>
             </div>
-
-            {{-- خروجی اکسل --}}
-            <div id="popup-deposit"
-                class="fixed inset-0 z-999999 bg-black/50 flex items-center justify-center p-4 invisible opacity-0 transition-all duration-300">
-
-                <div id="closePopup-deposit2" class="absolute inset-0"></div>
-
-                <div class="relative z-10 w-full max-w-2xl rounded-2xl border border-[#E7E2D9] bg-white p-4 shadow-2xl">
-
-                    <div class="flex items-center justify-between border-b border-[#E7E2D9] pb-3">
-                        <div>
-                            <h3 class="font-bold text-[#29251F]">خروجی اکسل</h3>
-                            <p class="mt-1 text-xs text-[#78716C]">دریافت گزارش تراکنش‌ها</p>
-                        </div>
-
-                        <button type="button" id="closePopup-deposit"
-                            class="w-9 h-9 flex items-center justify-center rounded-lg bg-[#F8F5EF] text-[#78716C] hover:bg-red-50 hover:text-red-600 transition">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 384 512">
-                                <path
-                                    d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
-                            </svg>
-                        </button>
-                    </div>
-
-                </div>
-            </div>
         </section>
 
         {{-- بخش لیست تراکنش‌ها --}}
@@ -264,7 +238,7 @@
                                     <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
 
                                         <button
-                                            onclick="showTransaction('{{ $transaction->wallet->user->name . ' ' . $transaction->wallet->user->family }}', '{{ $transaction->wallet->user->phoneNumber }}', '{{ $transaction->time . ' | ' . $transaction->date }}', '{{ $transaction->stateColor }}', '{{ $transaction->stateTitle }}', '{{ $transaction->type }}', '{{ $transaction->amount }}', '{{ $transaction->isApproved }}', '{{ $transaction->id }}', '{{ $transaction->card }}', '{{ $transaction->shaba }}', '{{ $transaction->receipt }}')"
+                                            onclick="showTransaction('{{ $transaction->wallet->user->name . ' ' . $transaction->wallet->user->family }}', '{{ $transaction->wallet->user->phoneNumber }}', '{{ $transaction->time . ' | ' . $transaction->date }}', '{{ $transaction->stateColor }}', '{{ $transaction->stateTitle }}', '{{ $transaction->type }}', '{{ $transaction->amount }}', '{{ $transaction->isApproved }}', '{{ $transaction->id }}', '{{ $transaction->card }}', '{{ $transaction->shaba }}', '{{ $transaction->receipt }}', '{{ $transaction->description }}')"
                                             class="w-full min-w-20 px-3 py-2 rounded-lg border border-[#D6AD60] bg-[#F8F5EF] text-[#B88A3B] font-bold hover:bg-[#B88A3B] hover:text-white transition-all duration-200 cursor-pointer">
 
                                             مشاهده
@@ -391,6 +365,15 @@
                         onclick="showImage(this)" src="" alt="تصویر رسید">
                 </div>
 
+            </div>
+
+            {{-- توضیحات تراکنش --}}
+            <div class="mt-4 rounded-xl border border-[#E7E2D9] bg-white p-3">
+                <div class="rounded-lg bg-[#F8F5EF] p-3">
+                    <span class="block text-xs text-[#78716C] mb-2">توضیحات تراکنش</span>
+                    <span class="text-xs md:text-sm font-bold text-[#29251F] in-fa break-all" dir="ltr"
+                        id="transactionPopupDescription"></span>
+                </div>
             </div>
 
             {{-- عملیات تراکنش --}}

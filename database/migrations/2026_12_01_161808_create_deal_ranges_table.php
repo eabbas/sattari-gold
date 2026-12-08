@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->tinyInteger('buyIsActive');
             $table->tinyInteger('sellIsActive');
-            $table->integer('minBuyAmount');
-            $table->integer('maxBuyAmount');
-            $table->integer('minSellAmount');
-            $table->integer('maxSellAmount');
+            $table->integer('minBuyAmount')->nullable();
+            $table->integer('maxBuyAmount')->nullable();
+            $table->integer('minSellAmount')->nullable();
+            $table->integer('maxSellAmount')->nullable();
             $table->timestamps();
         });
     }
