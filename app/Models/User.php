@@ -71,12 +71,9 @@ class User extends Authenticatable
         return $this->hasManyThrough(transaction::class, wallet::class);
     }
 
-    public function hasAccess($permission)
+    public function hasAccess($permissions)
     {
-        // return $this->roles()->whereIn('name', $roles)->exists();
-        foreach ($this->roles as $role) {
-            return $role->permissions()->whereIn('en_title', $permission)->exists();
-        }
+        return  $this->roles()->first()->permissions()->whereIn('en_title', $permissions)->exists();
     }
 
     public function deals()

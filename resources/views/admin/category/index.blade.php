@@ -30,7 +30,7 @@
                 </div>
             </div>
 
-            @can('access', 'category_create')
+            @can('access', [['category_create']])
                 <a href="{{ route('category.create') }}"
                     class="w-full sm:w-fit flex items-center justify-center gap-2 rounded-lg bg-(--info-dashboard) px-4 py-2.5 text-sm font-bold text-(--color-surface-dashboard) transition-all hover:opacity-90">
                     <svg class="size-4" fill="currentColor" viewBox="0 0 448 512">
@@ -48,7 +48,7 @@
             <form action="{{ route('category.deleteAll') }}" method="post">
                 @csrf
 
-                @can('access', 'category_delete')
+                @can('access', [['category_delete']])
                     <div
                         class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-(--border-dashboard) px-4 py-4">
                         <label for="all"
@@ -91,7 +91,7 @@
 
                                     <td class="px-4 py-3 text-center">
                                         <div class="flex items-center justify-center gap-3">
-                                            @can('access', 'category_delete')
+                                            @can('access', [['category_delete']])
                                                 <input type="checkbox" name="categories[]" value="{{ $category->id }}"
                                                     class="check size-4 cursor-pointer accent-(--primary-dashboard)">
                                             @endcan
@@ -152,21 +152,21 @@
                                     <td class="px-4 py-3">
                                         <div class="flex items-center justify-center gap-2">
 
-                                            @can('access', 'category_show')
+                                            @can('access', [['category_show']])
                                                 <button type="button" onclick="show('open', {{ $category->id }})"
                                                     class="rounded-lg border border-(--primary-dashboard)/30 bg-(--primary-dashboard)/5 px-3 py-2 text-xs font-bold text-(--primary-dashboard) transition-all hover:bg-(--primary-dashboard)/10">
                                                     مشاهده
                                                 </button>
                                             @endcan
 
-                                            @can('access', 'category_edit')
+                                            @can('access', [['category_edit']])
                                                 <button type="button" onclick="editForm('open', {{ $category->id }})"
                                                     class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 transition-all hover:bg-blue-100">
                                                     ویرایش
                                                 </button>
                                             @endcan
 
-                                            @can('access', 'category_delete')
+                                            @can('access', [['category_delete']])
                                                 <button type="button"
                                                     onclick="deleteCat('open', {{ $category->id }}, {{ Js::from($category->title) }})"
                                                     class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-500 transition-all hover:bg-red-100">

@@ -15,11 +15,11 @@ class checkAccess
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next, $permission = null): Response
+    public function handle(Request $request, Closure $next, $permissions = null): Response
     {
         if (Auth::check()) {
-            if ($permission) {
-                if (!Gate::allows('access', [$permission])) {
+            if ($permissions) {
+                if (!Gate::allows('access', [[$permissions]])) {
                     return redirect()->back()->with('failure', 'شما به این صفحه دسترسی ندارید.');
                 }
             } else {

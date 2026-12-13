@@ -73,7 +73,7 @@
                         <div class="bg-slate-100 p-3 rounded-xl flex justify-between">
                             <div class="flex items-center cursor-pointer"
                                 @if ($role->id != 1) onclick="addRoles({{ $role->id }}, this)" @endif>
-                                @can('access', ['setPermissions'])
+                                @can('access', [['setPermissions']])
                                     @if ($role->id != 1)
                                         <input type="radio" name="role" value="1"
                                             class="w-4 h-4 text-primary bg-gray-100 border-gray-300 cursor-pointer ml-3">
@@ -82,7 +82,7 @@
                                 <span class="text-sm text-slate-700">{{ $role->name }}</span>
                             </div>
                             @if ($role->name != 'مالک')
-                                @can('access', ['role_delete'])
+                                @can('access', [['role_delete']])
                                     <a href="{{ route('role.roleDelete', [$role]) }}"
                                         class="w-5 h-5 flex flex-row items-center justify-center bg-red-400 hover:bg-red-600 p-1 rounded-sm cursor-pointer"
                                         title="حذف">
@@ -100,7 +100,7 @@
             </div>
         </div>
         <!-- لیست دسترسی‌ها (Permissions) -->
-        @can('access', ['setPermissions'])
+        @can('access', [['setPermissions']])
             <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
                 <div class="flex justify-between items-center mb-4 border-b border-slate-100 pb-3">
                     <h2 class="text-lg font-bold text-slate-800">مجوزها </h2>

@@ -5,8 +5,8 @@
 
     <style>
         /* =========================================
-                                           SATTARI GOLD - CUSTOMERS PAGE REDESIGN
-                                        ========================================= */
+                                               SATTARI GOLD - CUSTOMERS PAGE REDESIGN
+                                            ========================================= */
 
         :root {
             --user-bg: #F8F5EF;
@@ -642,9 +642,9 @@
 
 
         /* =========================================
-                                           USERS LIST - TABLE & MOBILE REFINEMENT
-                                           Keep native table-cell layout for stable columns.
-                                        ========================================= */
+                                               USERS LIST - TABLE & MOBILE REFINEMENT
+                                               Keep native table-cell layout for stable columns.
+                                            ========================================= */
         #confirmed_pending #confirmed,
         #confirmed_pending #pending {
             min-width: 0;
@@ -913,7 +913,8 @@
                             کد حسابداری :
                             <input
                                 class="w-full hover:shadow-sm transition-all mt-2 bg-zinc-50 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard)"
-                                type="text" name="accountingCode" id="accountingCode" value="{{ old('accountingCode') }}">
+                                type="text" name="accountingCode" id="accountingCode"
+                                value="{{ old('accountingCode') }}">
                             @error('accountingCode')
                                 <span class="text-xs text-red-500">{{ $message }}</span>
                             @enderror
@@ -1000,7 +1001,7 @@
                             </fieldset>
                             <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
                                 <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
-                                   کد حسابداری
+                                    کد حسابداری
                                 </legend>
                                 <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
                                     type="text" name="accountingCode" id="filter-accountingCode"
@@ -1192,7 +1193,7 @@
                                             </td>
                                             <td
                                                 class="relative p-1 md:px-3 md:py-2 text-center user-tools-cell w-full grid grid-cols-2 gap-2">
-                                                @can('access', 'user_profile')
+                                                @can('access', [['user_profile']])
                                                     <a href="{{ route('user.profile', $user->id) }}"
                                                         class="w-full text-(--primary-dashboard) border-1 border-(--primary-dashboard) rounded-md px-3 py-2 cursor-pointer flex justify-center items-center walletBtn">
                                                         <svg class="w-[29px] h-[29px]" aria-hidden="true"
@@ -1205,7 +1206,7 @@
                                                     </a>
                                                 @endcan
 
-                                                @can('access', 'user_edit')
+                                                @can('access', [['user_edit']])
                                                     <button
                                                         class="open-popup-edited w-full text-(--primary-dashboard) border-1 border-(--primary-dashboard) rounded-md px-1 py-2 cursor-pointer flex items-center justify-center"
                                                         onclick="openEditPopup(this)" style="margin: 0 !important;">
@@ -1255,22 +1256,22 @@
                                                                     کد ملی
                                                                     <input
                                                                         class="w-full in-fa hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa nationalCode"
-                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
-                                                                        id="">
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';"
+                                                                        name="" dir="ltr" id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-3 text-start">
                                                                     شماره تلفن
                                                                     <input
                                                                         class="w-full in-fa hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa phoneNumberEd"
-                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
-                                                                        id="">
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';"
+                                                                        name="" dir="ltr" id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-3 text-start">
                                                                     کد حسابداری
                                                                     <input
                                                                         class="w-full in-fa hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa accountingCodeEd"
-                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
-                                                                        id="">
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';"
+                                                                        name="" dir="ltr" id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-2 text-start">
                                                                     وضعیت تایید
@@ -1482,7 +1483,7 @@
                                                 class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center text-nowrap in-fa">
                                                 {{ verta($user->created_at) }}
                                             </td>
-                                            @can('access', 'user_edit')
+                                            @can('access', [['user_edit']])
                                                 <td
                                                     class="relative border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center user-tools-cell">
                                                     <button type="button" onclick="popupLookCont(this)"
@@ -1531,22 +1532,22 @@
                                                                     کد ملی
                                                                     <input
                                                                         class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa nationalCode"
-                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
-                                                                        id="">
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';"
+                                                                        name="" dir="ltr" id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-3 text-start">
                                                                     شماره تلفن
                                                                     <input
                                                                         class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa phoneNumber"
-                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
-                                                                        id="">
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';"
+                                                                        name="" dir="ltr" id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-3 text-start">
-                                                                   کد حسابداری
+                                                                    کد حسابداری
                                                                     <input
                                                                         class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) in-fa accountingCode"
-                                                                        type="text" style="font-family: 'IRANSansXFaNum';" name="" dir="ltr"
-                                                                        id="">
+                                                                        type="text" style="font-family: 'IRANSansXFaNum';"
+                                                                        name="" dir="ltr" id="">
                                                                 </div>
                                                                 <div class="col-span-1 md:col-span-2 text-start">
                                                                     وضعیت تایید

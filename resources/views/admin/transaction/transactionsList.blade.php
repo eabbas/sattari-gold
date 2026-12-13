@@ -164,7 +164,7 @@
                             <th class="min-w-28 border border-[#E7E2D9] px-3 py-3">شماره سند</th>
                             <th class="min-w-36 border border-[#E7E2D9] px-3 py-3">وضعیت</th>
 
-                            @can('access', 'transactionDetail')
+                            @can('access', [['transactionDetail']])
                                 <th class="min-w-24 border border-[#E7E2D9] px-3 py-3">ابزار</th>
                             @endcan
 
@@ -234,7 +234,7 @@
                                     </div>
                                 </td>
 
-                                @can('access', 'transactionDetail')
+                                @can('access', [['transactionDetail']])
                                     <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
 
                                         <button

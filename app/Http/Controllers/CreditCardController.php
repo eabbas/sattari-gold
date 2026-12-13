@@ -20,7 +20,7 @@ class CreditCardController extends Controller
         }
         $logo = logo::first();
         $users = null;
-        if (Gate::allows('access', ['create_creditCard'])) {
+        if (Gate::allows('access', [['create_creditCard']])) {
             $creditCards = creditCard::all();
             $users = User::select('id', 'name', 'family')->where('isApproved', 1)->get();
         } else {

@@ -29,7 +29,7 @@
                 </div>
             </div>
 
-            @can('access', 'product_create')
+            @can('access', [['product_create']])
                 <a href="{{ route('product.create') }}"
                     class="w-full sm:w-fit flex items-center justify-center gap-2 rounded-lg bg-(--info-dashboard) px-4 py-2.5 text-sm font-bold text-(--color-surface-dashboard) transition-all hover:opacity-90">
                     <svg class="size-4" fill="currentColor" viewBox="0 0 448 512">
@@ -45,7 +45,7 @@
             <form action="{{ route('product.deleteAll') }}" method="post">
                 @csrf
 
-                @can('access', 'product_delete')
+                @can('access', [['product_delete']])
                     <div
                         class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-(--border-dashboard) px-4 py-4">
                         <label for="all"
@@ -88,7 +88,7 @@
                                 <tr class="text-xs lg:text-sm transition-colors hover:bg-(--primary-dashboard)/5">
                                     <td class="px-4 py-3 text-center">
                                         <div class="flex items-center justify-center gap-3">
-                                            @can('access', 'product_delete')
+                                            @can('access', [['product_delete']])
                                                 <input type="checkbox" name="products[]" value="{{ $product->id }}"
                                                     class="check size-4 cursor-pointer accent-(--primary-dashboard)">
                                             @endcan
@@ -137,14 +137,14 @@
 
                                     <td class="px-4 py-3">
                                         <div class="flex items-center justify-center gap-2">
-                                            @can('access', 'product_edit')
+                                            @can('access', [['product_edit']])
                                                 <button type="button" onclick="editForm('open', {{ $product->id }})"
                                                     class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 transition-all hover:bg-blue-100">
                                                     ویرایش
                                                 </button>
                                             @endcan
 
-                                            @can('access', 'product_delete')
+                                            @can('access', [['product_delete']])
                                                 <button type="button"
                                                     onclick="deleteProduct('open', {{ $product->id }}, {{ Js::from($product->title) }})"
                                                     class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-500 transition-all hover:bg-red-100">
