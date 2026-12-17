@@ -73,7 +73,8 @@
                         {{ Auth::user()['name'] }} {{ Auth::user()['family'] }}
                     </span>
 
-                    <svg class="h-3.5 w-3.5 fill-[#87929e]" viewBox="0 0 24 24">
+                    <svg id="user_pop_up_arrow" class="h-3.5 w-3.5 fill-[#87929e] transition-all duration-300"
+                        viewBox="0 0 24 24">
                         <path d="m6 9 6 6 6-6z" />
                     </svg>
 
@@ -94,6 +95,10 @@
                         @if (count(Auth::user()->roles) > 0)
                             <span class="mr-auto whitespace-nowrap text-[10px] text-[#a0aab3]">
                                 {{ Auth::user()->roles[0]['name'] }}
+                            </span>
+                        @else
+                            <span class="mr-auto whitespace-nowrap text-[10px] text-[#a0aab3]">
+                                کاربر عمومی
                             </span>
                         @endif
                     </a>
@@ -237,10 +242,10 @@
                 <div class="shrink-0 px-[13px] pb-2 pt-1 text-[10px] font-bold text-[#a0aab3]">مدیریت سیستم</div>
 
                 {{-- مدیریت معاملات --}}
-                @can('access', [['deal_index', 'order_show', 'dealRange', 'balance']])
-                    <details data-submenu class="group" @if (Route::is('deal.adminIndex', 'order.index', 'deal.range', 'deal.balance')) open @endif>
+                @can('access', [['deal_index', 'order_show', 'dealRange', 'balance', 'transactionConfirmTime']])
+                    <details data-submenu class="group" @if (Route::is('deal.adminIndex', 'order.index', 'deal.range', 'deal.balance', 'transactionConfirmTime.create')) open @endif>
                         <summary
-                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('deal.adminIndex', 'order.index', 'deal.range', 'deal.balance') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
+                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('deal.adminIndex', 'order.index', 'deal.range', 'deal.balance', 'transactionConfirmTime.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
                             <span class="flex items-center gap-3">
                                 <svg class="h-[19px] w-[19px] shrink-0 fill-none stroke-current" viewBox="0 0 24 24"
                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -277,22 +282,25 @@
                                     تراز معاملاتی
                                 </a>
                             @endcan
+                            @can('access', [['transactionConfirmTime']])
+                                <a href="{{ route('transactionConfirmTime.create') }}"
+                                    class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('transactionConfirmTime.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">زمان
+                                    تأیید معامله</a>
+                            @endcan
                         </div>
                     </details>
                 @endcan
 
                 {{-- مدیریت مالی --}}
-                @can('access', [['livePrice', 'transactionConfirmTime', 'currency', 'priceLine', 'transactionsList',
-                    'transactionSetting']])
+                @can('access', [['livePrice', 'currency', 'priceLine', 'transactionsList', 'transactionSetting']])
                     <details data-submenu class="group" @if (Route::is(
                             'price.create',
-                            'transactionConfirmTime.create',
                             'currencyUnit.create',
                             'line.create',
                             'wallet.transactionsList',
                             'transactionSetting.create')) open @endif>
                         <summary
-                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('price.create', 'transactionConfirmTime.create', 'currencyUnit.create', 'line.create', 'wallet.transactionsList', 'transactionSetting.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
+                            class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[11px] px-3 py-2.5 text-xs font-bold text-[#687681] transition hover:bg-[#f6f9f8] hover:text-[#16a37a] [&::-webkit-details-marker]:hidden {{ Route::is('price.create', 'currencyUnit.create', 'line.create', 'wallet.transactionsList', 'transactionSetting.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : '' }}">
                             <span class="flex items-center gap-3">
                                 <svg class="h-[19px] w-[19px] shrink-0 fill-none stroke-current" viewBox="0 0 24 24"
                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -311,11 +319,6 @@
                                 <a href="{{ route('price.create') }}"
                                     class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('price.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">تنظیمات
                                     قیمت</a>
-                            @endcan
-                            @can('access', [['transactionConfirmTime']])
-                                <a href="{{ route('transactionConfirmTime.create') }}"
-                                    class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('transactionConfirmTime.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">زمان
-                                    تأیید معامله</a>
                             @endcan
                             @can('access', [['currency']])
                                 <a href="{{ route('currencyUnit.create') }}"
@@ -483,7 +486,7 @@
 
 
         {{-- Content --}}
-        <section class="dashboard-content min-w-0 flex-1 overflow-y-auto overflow-x-hidden pb-5">
+        <section class="dashboard-content min-w-0 flex-1 overflow-y-auto overflow-x-hidden pb-5 max-lg:pb-20">
             <div class="dashboard-content-inner w-full min-w-0">
                 @yield('content')
             </div>

@@ -5,8 +5,8 @@
 
     <style>
         /* =========================================
-                                               SATTARI GOLD - CUSTOMERS PAGE REDESIGN
-                                            ========================================= */
+                                                       SATTARI GOLD - CUSTOMERS PAGE REDESIGN
+                                                    ========================================= */
 
         :root {
             --user-bg: #F8F5EF;
@@ -642,9 +642,9 @@
 
 
         /* =========================================
-                                               USERS LIST - TABLE & MOBILE REFINEMENT
-                                               Keep native table-cell layout for stable columns.
-                                            ========================================= */
+                                                       USERS LIST - TABLE & MOBILE REFINEMENT
+                                                       Keep native table-cell layout for stable columns.
+                                                    ========================================= */
         #confirmed_pending #confirmed,
         #confirmed_pending #pending {
             min-width: 0;
@@ -807,19 +807,19 @@
     </div>
     @if (session('success'))
         <div
-            class="modal py-5 px-8 rounded-lg shadow-lg bg-green-300 fixed top-10 right-0 z-5 flex justify-center items-center transition-all duration-300">
+            class="modal py-5 px-8 rounded-lg shadow-lg bg-green-300 fixed top-10 right-0 z-[9999999999] flex justify-center items-center transition-all duration-300">
             <span class="text-sm text-[var(--light-theme-text-color)]"> {{ session('success') }} </span>
         </div>
     @endif
     @if (session('failure'))
         <div
-            class="modal py-5 px-8 rounded-lg shadow-lg bg-red-300 fixed top-10 right-0 z-5 flex justify-center items-center transition-all duration-300">
+            class="modal py-5 px-8 rounded-lg shadow-lg bg-red-300 fixed top-10 right-0 z-[9999999999] flex justify-center items-center transition-all duration-300">
             <span class="text-sm text-[var(--light-theme-text-color)]"> {{ session('failure') }} </span>
         </div>
     @endif
     @if (session('message'))
         <div
-            class="modal py-5 px-8 rounded-lg shadow-lg bg-slate-100 fixed top-10 right-10 z-5 flex justify-center items-center transition-all duration-300">
+            class="modal py-5 px-8 rounded-lg shadow-lg bg-slate-100 fixed top-10 right-10 z-[9999999999] flex justify-center items-center transition-all duration-300">
             <span class="font-bold text-sm text-slate-500"> {{ session('message') }} </span>
         </div>
     @endif
@@ -923,7 +923,7 @@
                             تعیین نقش :
                             <select name="roles[]" id="roles"
                                 class="w-full hover:shadow-sm transition-all mt-2 bg-zinc-50 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard)">
-                                <option value="0">بدون نقش</option>
+                                <option value="0">کاربر عمومی</option>
                                 @foreach ($roles as $role)
                                     <option value="{{ $role['id'] }}">
                                         {{ $role['name'] }}</option>
@@ -1073,7 +1073,7 @@
                                     <label for="confirmedUserRoles" class="text-xs text-gray-500">تعیین نقش</label>
                                     <select id="confirmedUserRoles"
                                         class="w-full h-10 px-3 rounded-lg border-1 border-gray-300 bg-white text-sm cursor-pointer transition-all hover:border-gray-400 focus:outline-none focus:border-(--primary-dashboard) focus:ring-2 focus:ring-(--primary-dashboard)/20">
-                                        <option value="0">بدون نقش</option>
+                                        <option value="0">کاربر عمومی</option>
                                         @foreach ($roles as $role)
                                             <option value="{{ $role->id }}">{{ $role->name }}</option>
                                         @endforeach
@@ -1163,7 +1163,7 @@
                                             </td>
                                             <td
                                                 class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa roleList">
-                                                {{ count($user->roles) ? $user->roles[0]->name : 'بدون نقش' }}
+                                                {{ count($user->roles) ? $user->roles[0]->name : 'کاربر عمومی' }}
                                             </td>
                                             <td
                                                 class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa">
@@ -1288,7 +1288,7 @@
                                                                     <select
                                                                         class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) roles"
                                                                         name="" id="">
-                                                                        <option value="0">بدون نقش</option>
+                                                                        <option value="0">کاربر عمومی</option>
                                                                         @foreach ($roles as $role)
                                                                             <option value="{{ $role->id }}"
                                                                                 @if ($role->id == $user->roleId) selected @endif>
@@ -1394,7 +1394,7 @@
                                     <label for="pendingUserRoles" class="text-xs text-gray-500">تعیین نقش</label>
                                     <select id="pendingUserRoles"
                                         class="w-full h-10 px-3 rounded-lg border-1 border-gray-300 bg-white text-sm cursor-pointer transition-all hover:border-gray-400 focus:outline-none focus:border-(--primary-dashboard) focus:ring-2 focus:ring-(--primary-dashboard)/20">
-                                        <option value="0">بدون نقش</option>
+                                        <option value="0">کاربر عمومی</option>
                                         @foreach ($roles as $role)
                                             <option value="{{ $role->id }}">{{ $role->name }}</option>
                                         @endforeach
@@ -1564,7 +1564,7 @@
                                                                     <select
                                                                         class="w-full hover:shadow-sm transition-all mt-2 border-1 border-(--border-dashboard) rounded-md p-2 outline-(--border-dashboard) roles"
                                                                         name="" id="">
-                                                                        <option value="0">بدون نقش</option>
+                                                                        <option value="0">کاربر عمومی</option>
                                                                         @foreach ($roles as $role)
                                                                             <option value="{{ $role->id }}"
                                                                                 @if ($role->id == $user->roleId) selected @endif>

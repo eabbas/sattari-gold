@@ -129,12 +129,13 @@
                     <table class="w-full text-right whitespace-nowrap">
                         <thead>
                             <tr class="bg-gray-50 text-[11px] text-gray-500">
-                                <th class="px-5 py-4 font-semibold">ردیف</th>
-                                <th class="px-5 py-4 font-semibold">نام مشتری</th>
-                                <th class="px-5 py-4 font-semibold">مبلغ کل (ریال)</th>
-                                <th class="px-5 py-4 font-semibold">قیمت طلا (ریال)</th>
-                                <th class="px-5 py-4 font-semibold">وزن (گرم)</th>
-                                <th class="px-5 py-4 font-semibold">نوع معامله</th>
+                                <th class="px-5 py-4 font-bold text-center">ردیف</th>
+                                <th class="px-5 py-4 font-bold text-center">نام مشتری</th>
+                                <th class="px-5 py-4 font-bold text-center">مبلغ کل (ریال)</th>
+                                <th class="px-5 py-4 font-bold text-center">قیمت طلا (ریال)</th>
+                                <th class="px-5 py-4 font-bold text-center">وزن (گرم)</th>
+                                <th class="px-5 py-4 font-bold text-center">تاریخ و زمان</th>
+                                <th class="px-5 py-4 font-bold text-center">نوع معامله</th>
                             </tr>
                         </thead>
 
@@ -142,37 +143,45 @@
                             @foreach ($deals as $deal)
                                 <tr class="text-xs text-gray-600 hover:bg-gray-50/70 transition-colors">
 
-                                    <td class="px-5 py-4 text-gray-400 in-fa">
+                                    <td class="px-5 py-4 text-center text-gray-400 in-fa">
                                         {{ $loop->iteration }}
                                     </td>
 
-                                    <td class="px-5 py-4 font-semibold text-gray-800">
+                                    <td class="px-5 py-4 text-center font-bold text-gray-800">
                                         {{ $deal->user?->name ?? '---' }}
                                         {{ $deal->user?->family ?? '' }}
                                     </td>
 
-                                    <td class="px-5 py-4 font-medium in-fa">
+                                    <td class="px-5 py-4 text-center font-bold in-fa">
                                         {{ number_format($deal->buyPrice) }}
                                     </td>
 
-                                    <td class="px-5 py-4 in-fa">
+                                    <td class="px-5 py-4 text-center in-fa">
                                         {{ $formatDecimal($deal->goldPrice, 2) }}
                                     </td>
 
-                                    <td class="px-5 py-4 font-semibold text-gray-800 in-fa">
+                                    <td class="px-5 py-4 text-center font-bold text-gray-800 in-fa">
                                         {{ $formatDecimal($deal->goldWeight, 5) }}
                                     </td>
 
-                                    <td class="px-5 py-4">
+                                    <td class="px-5 py-4 text-center font-bold text-gray-800 in-fa">
+                                        <span class="in-fa">{{ $deal->time }}</span>
+
+                                        <span class="mx-2 text-[#D6AD60]">|</span>
+
+                                        <span class="in-fa">{{ $deal->date }}</span>
+                                    </td>
+
+                                    <td class="px-5 py-4 text-center">
                                         @if ($deal->transaction?->type == 'buy')
                                             <span
-                                                class="inline-flex items-center gap-1.5 rounded-lg bg-green-50 text-green-700 px-3 py-1.5 font-semibold">
+                                                class="inline-flex items-center gap-1.5 rounded-lg bg-green-50 text-green-700 px-3 py-1.5 font-bold">
                                                 <span class="size-1.5 rounded-full bg-green-500"></span>
                                                 خرید
                                             </span>
                                         @elseif ($deal->transaction?->type == 'sell')
                                             <span
-                                                class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 text-red-600 px-3 py-1.5 font-semibold">
+                                                class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 text-red-600 px-3 py-1.5 font-bold">
                                                 <span class="size-1.5 rounded-full bg-red-500"></span>
                                                 فروش
                                             </span>

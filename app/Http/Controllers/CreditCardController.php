@@ -88,7 +88,7 @@ class CreditCardController extends Controller
                 return redirect()->back()->with('failure', 'شماره کارت وارد شده به نام صاحب حساب نیست.');
             }
         } else {
-            return redirect()->back()->with('failure', 'شماره کارت وارد شده صحیح نمیباشد.');
+            return redirect()->back()->with('failure', 'شماره کارت وارد شده صحیح نمیباشد یا به شماره تلفن دیگری ثبت شده است.');
         }
     }
     public function update(Request $request)

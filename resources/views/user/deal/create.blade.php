@@ -179,142 +179,59 @@
 
                 </div>
 
-                {{-- کارت خرید و فروش --}}
-
-                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden mb-5">
-
-                    <div class="px-4 sm:px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+                {{-- اطلاعات کاربر --}}
+                <div class="bg-white border border-[#E7E2D9] rounded-2xl p-4 md:p-5 shadow-sm mb-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
                         <div class="flex items-center gap-3">
-
-                            <div class="w-10 h-10 bg-[#F8F1E3] rounded-xl flex items-center justify-center text-xl">
-
-                                🪙
-
+                            <div class="size-11 rounded-xl bg-[#F8F5EF] flex items-center justify-center text-[#B88A3B]">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7">
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 21a8 8 0 0 1 16 0" />
+                                </svg>
                             </div>
-
                             <div>
-
-                                <h2 class="font-bold text-sm text-gray-800">آبشده نقدی</h2>
-
-                                <p class="text-[11px] text-gray-400 mt-1">معاملات آنلاین طلا</p>
-
+                                <p class="text-xs text-[#78716C]">نام و نام خانوادگی</p>
+                                <p class="mt-1 text-sm font-bold text-[#29251F]">
+                                    {{ $user['name'] }} {{ $user['family'] }}
+                                </p>
                             </div>
-
                         </div>
 
-                        <span class="text-[10px] text-gray-400 bg-[#F8F5EF] rounded-lg px-3 py-2">
-
-                            قیمت لحظه‌ای
-
-                        </span>
-
-                    </div>
-
-                    <div class="grid grid-cols-2 divide-x divide-x-reverse divide-gray-100">
-
-                        {{-- خرید --}}
-
-                        <div class="p-4 sm:p-5 flex flex-col gap-4">
-
-                            <div>
-
-                                <div class="flex items-center gap-2 mb-2">
-
-                                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
-
-                                    <span class="text-xs text-gray-500">قیمت خرید</span>
-
-                                </div>
-
-                                <div class="in-fa font-bold text-lg sm:text-xl text-gray-800">
-
-                                    {{ number_format($price?->sell_price ?? 0) }}
-
-                                </div>
-
-                                <span class="text-[10px] text-gray-400">ریال</span>
-
+                        <div class="flex items-center gap-3 md:border-r md:border-[#E7E2D9] md:pr-5">
+                            <div class="size-11 rounded-xl bg-[#F8F5EF] flex items-center justify-center text-[#B88A3B]">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7">
+                                    <path d="M5 4h14v16H5z" />
+                                    <path d="M9 8h6M9 12h6M9 16h3" />
+                                </svg>
                             </div>
-
-                            @if ($user->isActive)
-                                <button type="button" id="buyBox" data-state="buy" onclick="openBlock(this)"
-                                    @disabled(!$range->buyIsActive)
-                                    class="w-full flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-xs font-bold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50">
-
-                                    {{ $range->buyIsActive ? 'خرید طلا' : 'خرید غیرفعال' }}
-
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 19V5m-7 7l7-7 7 7" />
-
-                                    </svg>
-
-                                </button>
-                            @else
-                                <button type="button" disabled
-                                    class="w-full rounded-xl bg-gray-100 text-gray-400 py-3 text-xs cursor-not-allowed">
-
-                                    حساب غیرفعال
-
-                                </button>
-                            @endif
-
+                            <div>
+                                <p class="text-xs text-[#78716C]">شماره همراه</p>
+                                <p class="mt-1 text-sm font-bold text-[#29251F] in-fa">
+                                    {{ $user['phoneNumber'] }}
+                                </p>
+                            </div>
                         </div>
 
-                        {{-- فروش --}}
-
-                        <div class="p-4 sm:p-5 flex flex-col gap-4">
-
-                            <div>
-
-                                <div class="flex items-center gap-2 mb-2">
-
-                                    <span class="w-2 h-2 rounded-full bg-[#B88A3B]"></span>
-
-                                    <span class="text-xs text-gray-500">قیمت فروش</span>
-
-                                </div>
-
-                                <div class="in-fa font-bold text-lg sm:text-xl text-gray-800">
-
-                                    {{ number_format($price?->buy_price ?? 0) }}
-
-                                </div>
-
-                                <span class="text-[10px] text-gray-400">ریال</span>
-
+                        <div class="flex items-center gap-3 md:border-r md:border-[#E7E2D9] md:pr-5">
+                            <div class="size-11 rounded-xl bg-[#F8F5EF] flex items-center justify-center text-[#B88A3B]">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                    <path d="M3 9h18M7 14h4"></path>
+                                </svg>
                             </div>
-
-                            @if ($user->isActive)
-                                <button type="button" id="sellBox" data-state="sell" onclick="openBlock(this)"
-                                    @disabled(!$range->sellIsActive)
-                                    class="w-full flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-xs font-bold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50">
-
-                                    {{ $range->sellIsActive ? 'فروش طلا' : 'فروش غیرفعال' }}
-
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 5v14m7-7l-7 7-7-7" />
-
-                                    </svg>
-
-                                </button>
-                            @else
-                                <button type="button" disabled
-                                    class="w-full rounded-xl bg-gray-100 text-gray-400 py-3 text-xs cursor-not-allowed">
-
-                                    حساب غیرفعال
-
-                                </button>
-                            @endif
-
+                            <div>
+                                <p class="text-xs text-[#78716C]">کد ملی</p>
+                                <p class="mt-1 text-sm font-bold text-[#29251F] in-fa">
+                                    {{ $user['nationalCode'] }}
+                                </p>
+                            </div>
                         </div>
 
                     </div>
-
                 </div>
 
                 {{-- دارایی‌های من --}}
@@ -344,8 +261,7 @@
 
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
-                                        <rect x="2" y="5" width="20" height="14" rx="2"
-                                            stroke-width="1.8" />
+                                        <rect x="2" y="5" width="20" height="14" rx="2" stroke-width="1.8" />
 
                                         <path stroke-width="1.8" stroke-linecap="round" d="M2 10h20m-15 5h4" />
 
@@ -401,6 +317,114 @@
 
                     </div>
 
+                </div>
+
+                {{-- کارت خرید و فروش --}}
+
+                <div class="bg-[#29251F] rounded-2xl border border-[#39342B] shadow-md overflow-hidden mb-5">
+
+                    {{-- Header --}}
+                    <div class="px-4 sm:px-5 py-4 border-b border-[#49443B] flex items-center justify-between">
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-10 h-10 rounded-xl bg-[#3B3427] flex items-center justify-center text-[#D6AD60]">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                                        d="M3 19L9 5l6 14M9 5l6 14 6-14M3 19h18M9 5h6" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h2 class="font-bold text-sm text-[#F8F5EF]">آبشده نقدی</h2>
+                                <p class="text-[11px] text-[#D6AD60] mt-1">معاملات آنلاین طلا</p>
+                            </div>
+
+                        </div>
+
+                        <span class="text-[10px] font-bold text-[#D6AD60] bg-[#3B3427] rounded-full px-4 py-2">
+                            GOLD
+                        </span>
+
+                    </div>
+
+                    <div class="grid grid-cols-2 divide-x divide-x-reverse divide-[#49443B]">
+
+                        {{-- خرید --}}
+                        <div class="p-4 sm:p-5 flex flex-col justify-between gap-5">
+
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                    <span class="text-xs text-[#A8A29A]">قیمت خرید</span>
+                                </div>
+
+                                <div class="in-fa font-bold text-lg sm:text-xl text-[#D6AD60]">
+                                    {{ number_format($price?->sell_price ?? 0) }}
+                                </div>
+
+                                <span class="text-[10px] text-[#A8A29A]">ریال</span>
+                            </div>
+
+                            @if ($user->isActive)
+                                <button type="button" id="buyBox" data-state="buy" onclick="openBlock(this)"
+                                    @disabled(!$range->buyIsActive)
+                                    class="w-full flex items-center justify-center gap-2 rounded-xl bg-[#36322B] border border-[#49443B] text-[#D6AD60] px-3 py-3 text-xs font-bold transition-all duration-200 hover:bg-[#413B32] disabled:cursor-not-allowed disabled:opacity-40">
+
+                                    {{ $range->buyIsActive ? 'خرید طلا' : 'خرید غیرفعال' }}
+
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 19V5m-7 7l7-7 7 7" />
+                                    </svg>
+                                </button>
+                            @else
+                                <button type="button" disabled
+                                    class="w-full rounded-xl bg-[#36322B] text-[#817B70] py-3 text-xs cursor-not-allowed">
+                                    حساب غیرفعال
+                                </button>
+                            @endif
+
+                        </div>
+
+                        {{-- فروش --}}
+                        <div class="p-4 sm:p-5 flex flex-col justify-between gap-5">
+
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="w-2 h-2 rounded-full bg-[#D6AD60]"></span>
+                                    <span class="text-xs text-[#A8A29A]">قیمت فروش</span>
+                                </div>
+
+                                <div class="in-fa font-bold text-lg sm:text-xl text-[#D6AD60]">
+                                    {{ number_format($price?->buy_price ?? 0) }}
+                                </div>
+
+                                <span class="text-[10px] text-[#A8A29A]">ریال</span>
+                            </div>
+
+                            @if ($user->isActive)
+                                <button type="button" id="sellBox" data-state="sell" onclick="openBlock(this)"
+                                    @disabled(!$range->sellIsActive)
+                                    class="w-full flex items-center justify-center gap-2 rounded-xl bg-[#36322B] border border-[#49443B] text-[#D6AD60] px-3 py-3 text-xs font-bold transition-all duration-200 hover:bg-[#413B32] disabled:cursor-not-allowed disabled:opacity-40">
+
+                                    {{ $range->sellIsActive ? 'فروش طلا' : 'فروش غیرفعال' }}
+
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 5v14m7-7l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                            @else
+                                <button type="button" disabled
+                                    class="w-full rounded-xl bg-[#36322B] text-[#817B70] py-3 text-xs cursor-not-allowed">
+                                    حساب غیرفعال
+                                </button>
+                            @endif
+
+                        </div>
+
+                    </div>
                 </div>
 
                 {{-- معاملات من --}}

@@ -59,8 +59,8 @@
         </div>
 
         {{-- اطلاعات کاربر --}}
-        <div class="bg-white border border-[#E7E2D9] rounded-2xl p-4 md:p-5 shadow-sm">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white border border-[#E7E2D9] rounded-2xl p-4 md:p-5 shadow-sm mb-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
                 <div class="flex items-center gap-3">
                     <div class="size-11 rounded-xl bg-[#F8F5EF] flex items-center justify-center text-[#B88A3B]">
@@ -88,6 +88,21 @@
                         <p class="text-xs text-[#78716C]">شماره همراه</p>
                         <p class="mt-1 text-sm font-bold text-[#29251F] in-fa">
                             {{ $user['phoneNumber'] }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 md:border-r md:border-[#E7E2D9] md:pr-5">
+                    <div class="size-11 rounded-xl bg-[#F8F5EF] flex items-center justify-center text-[#B88A3B]">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                            <path d="M3 9h18M7 14h4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-[#78716C]">کد ملی</p>
+                        <p class="mt-1 text-sm font-bold text-[#29251F] in-fa">
+                            {{ $user['nationalCode'] }}
                         </p>
                     </div>
                 </div>
@@ -189,13 +204,23 @@
                         </div>
                     </div>
 
-                    <div class="mt-4 rounded-xl bg-white/5 px-4 py-3 flex items-center justify-between">
-                        <span class="text-xs text-white/70">ارزش تقریبی دارایی</span>
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-sm font-bold text-[#D6AD60] in-fa">
-                                {{ number_format($goldValue) }}
-                            </span>
-                            <span class="text-[10px] text-white/60">ریال</span>
+                    <div class="mt-4 rounded-xl bg-white/5 px-4 py-3 flex flex-col gap-5">
+                        <div class="flex justify-between">
+                            <span class="text-xs text-white/70">ارزش تقریبی دارایی</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-bold text-[#D6AD60] in-fa">
+                                    {{ number_format($goldValue) }}
+                                </span>
+                                <span class="text-[10px] text-white/60">ریال</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-xs text-white/70">معادل</span>
+                            <div class="flex items-baseline gap-1">
+                                <span id="gold_value_toman" data-gold-value-toman="{{ $goldValue }}"
+                                    class="text-sm font-bold text-[#D6AD60] in-fa"></span>
+                                <span class="text-[10px] text-white/60">تومان</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -420,6 +445,13 @@
     </div>
 
     <script>
+        // معادل تومانی ارزش موجودی طلا
+        document.addEventListener('DOMContentLoaded', function() {
+            const gold_value_toman = document.getElementById('gold_value_toman')
+            let = digitToman = Math.floor(Number(gold_value_toman.dataset.goldValueToman) / 10).toLocaleString();
+            gold_value_toman.innerText = digitToman
+        })
+
         // دریافت تنظیمات به‌صورت امن
         const setting = @json($setting);
 

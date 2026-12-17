@@ -393,14 +393,6 @@
             creditCardSearch.addEventListener('input', filterCreditCards);
             filterCreditCards();
         }
-
-        const modals = document.querySelectorAll('.modal');
-
-        modals.forEach((modal) => {
-            setTimeout(() => {
-                modal.classList.add('opacity-0', 'invisible');
-            }, 5000);
-        });
     </script>
 
 @endsection

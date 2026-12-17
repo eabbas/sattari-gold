@@ -73,7 +73,7 @@ class User extends Authenticatable
 
     public function hasAccess($permissions)
     {
-        return  $this->roles()->first()->permissions()->whereIn('en_title', $permissions)->exists();
+        return  $this->roles()->first()?->permissions()->whereIn('en_title', $permissions)->exists();
     }
 
     public function deals()

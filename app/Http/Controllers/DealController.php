@@ -161,7 +161,7 @@ class DealController extends Controller
     {
         $logo = logo::first();
         $deals = deal::where('user_id', $user->id ?? Auth::id())->orderBy('date', 'desc')->orderBy('time', 'desc')->get();
-        return view('user.deal.myDeals', ['logo' => $logo, 'deals' => $deals]);
+        return view('user.deal.myDeals', ['logo' => $logo, 'deals' => $deals, 'user' => $user]);
     }
 
     public function adminIndex()
@@ -263,7 +263,7 @@ class DealController extends Controller
         $deal->save();
         return to_route('deal.adminIndex');
     }
-    
+
     public function balance()
     {
         $logo = logo::first();
