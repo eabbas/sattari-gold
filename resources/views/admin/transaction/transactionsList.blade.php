@@ -49,211 +49,230 @@
             </div>
 
             {{-- فیلترها --}}
-            <div class="m-3 md:m-4 rounded-xl border border-[#E7E2D9] bg-[#F8F5EF] p-3 md:p-4">
+            <div class="m-3 md:m-4 overflow-hidden rounded-xl border border-[#E7E2D9] bg-[#F8F5EF]">
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <button type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel"
+                    class="flex w-full cursor-pointer items-center justify-between px-4 py-3 md:px-5 transition hover:bg-[#F2EDE3]">
+                    <span class="text-xs md:text-sm font-bold text-[#29251F]">فیلترهای جستجو</span>
+                    <svg id="filterArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        class="size-5 text-[#B88A3B] transition-transform duration-300">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
-                            نام و نام خانوادگی
-                        </legend>
-                        <input
-                            class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
-                            type="text" name="fullName" id="fullName" placeholder="نام مشتری">
-                    </fieldset>
+                <div id="filterPanel" inert class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
+                    <div class="min-h-0 overflow-hidden">
+                        <div class="border-t border-[#E7E2D9] p-3 md:p-4">
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
-                            نوع تراکنش
-                        </legend>
-                        <select id="type" name="type[]" data-placeholder="انتخاب کنید" data-multi-select
-                            data-select-all-default="true" multiple>
-                            <option value="deposit">واریز</option>
-                            <option value="withdraw">برداشت</option>
-                            <option value="buy">خرید</option>
-                            <option value="sell">فروش</option>
-                        </select>
-                    </fieldset>
+                            <!-- ⬇️ همون grid فیلترها، دقیقاً بدون تغییر -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
-                            وضعیت
-                        </legend>
-                        <select id="status" name="status[]" data-placeholder="انتخاب کنید" data-multi-select
-                            data-select-all-default="true" multiple>
-                            <option value="0">در انتظار</option>
-                            <option value="1">تایید شده</option>
-                            <option value="-1">رد شده</option>
-                        </select>
-                    </fieldset>
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                        نام و نام خانوادگی
+                                    </legend>
+                                    <input
+                                        class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
+                                        type="text" name="fullName" id="fullName" placeholder="نام مشتری">
+                                </fieldset>
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
-                            از تاریخ
-                        </legend>
-                        <input class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none" dir="ltr"
-                            type="text" name="fromDate" id="fromDate" placeholder="از تاریخ">
-                    </fieldset>
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                        نوع تراکنش
+                                    </legend>
+                                    <select id="type" name="type[]" data-placeholder="انتخاب کنید" data-multi-select
+                                        data-select-all-default="true" multiple>
+                                        <option value="deposit">واریز</option>
+                                        <option value="withdraw">برداشت</option>
+                                        <option value="buy">خرید</option>
+                                        <option value="sell">فروش</option>
+                                    </select>
+                                </fieldset>
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
-                            تا تاریخ
-                        </legend>
-                        <input class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none" dir="ltr"
-                            type="text" name="toDate" id="toDate" placeholder="تا تاریخ">
-                    </fieldset>
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                        وضعیت
+                                    </legend>
+                                    <select id="status" name="status[]" data-placeholder="انتخاب کنید" data-multi-select
+                                        data-select-all-default="true" multiple>
+                                        <option value="0">در انتظار</option>
+                                        <option value="1">تایید شده</option>
+                                        <option value="-1">رد شده</option>
+                                    </select>
+                                </fieldset>
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
-                            مبلغ
-                        </legend>
-                        <input
-                            class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
-                            type="number" dir="ltr" id="price" placeholder="مبلغ">
-                    </fieldset>
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                        از تاریخ
+                                    </legend>
+                                    <input class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none"
+                                        dir="ltr" type="text" name="fromDate" id="fromDate" placeholder="از تاریخ">
+                                </fieldset>
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
-                            شماره سند
-                        </legend>
-                        <input
-                            class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
-                            type="number" dir="ltr" id="transactionId" placeholder="شماره سند">
-                    </fieldset>
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                        تا تاریخ
+                                    </legend>
+                                    <input class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none"
+                                        dir="ltr" type="text" name="toDate" id="toDate" placeholder="تا تاریخ">
+                                </fieldset>
 
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                        مبلغ
+                                    </legend>
+                                    <input
+                                        class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
+                                        type="number" dir="ltr" id="price" placeholder="مبلغ">
+                                </fieldset>
+
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                        شماره سند
+                                    </legend>
+                                    <input
+                                        class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
+                                        type="number" dir="ltr" id="transactionId" placeholder="شماره سند">
+                                </fieldset>
+
+                            </div>
+
+                            <div class="flex justify-end mt-4">
+                                <button onclick="setDatas()"
+                                    class="flex items-center justify-center gap-2 rounded-lg bg-[#B88A3B] px-7 py-2.5 text-xs md:text-sm font-bold text-white transition-all duration-200 hover:bg-[#9F742F]">
+
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 4h18M6 9h12m-9 5h6m-3 0v6" />
+                                    </svg>
+
+                                    اعمال فیلترها
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="flex justify-end mt-4">
-                    <button onclick="setDatas()"
-                        class="flex items-center justify-center gap-2 rounded-lg bg-[#B88A3B] px-7 py-2.5 text-xs md:text-sm font-bold text-white transition-all duration-200 hover:bg-[#9F742F]">
+                {{-- جدول --}}
+                <div class="w-full overflow-x-auto px-3 md:px-4 pb-5">
 
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 4h18M6 9h12m-9 5h6m-3 0v6" />
-                        </svg>
+                    <table class="w-full min-w-[1100px] border-collapse text-xs md:text-sm">
 
-                        اعمال فیلترها
-                    </button>
-                </div>
-            </div>
+                        <thead>
+                            <tr class="bg-[#F8F5EF] text-[#78716C]">
 
-            {{-- جدول --}}
-            <div class="w-full overflow-x-auto px-3 md:px-4 pb-5">
-
-                <table class="w-full min-w-[1100px] border-collapse text-xs md:text-sm">
-
-                    <thead>
-                        <tr class="bg-[#F8F5EF] text-[#78716C]">
-
-                            <th class="border border-[#E7E2D9] px-3 py-3">ردیف</th>
-                            <th class="min-w-40 border border-[#E7E2D9] px-3 py-3">نام و نام خانوادگی</th>
-                            <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">شماره موبایل</th>
-                            <th class="min-w-32 border border-[#E7E2D9] px-3 py-3">نوع تراکنش</th>
-                            <th class="min-w-28 border border-[#E7E2D9] px-3 py-3">مبلغ
-                                <span class="text-[10px] text-gray-400">(ریال)</span>
-                            </th>
-                            <th class="min-w-20 border border-[#E7E2D9] px-3 py-3">وزن</th>
-                            <th class="min-w-48 border border-[#E7E2D9] px-3 py-3">زمان | تاریخ</th>
-                            <th class="min-w-28 border border-[#E7E2D9] px-3 py-3">شماره سند</th>
-                            <th class="min-w-36 border border-[#E7E2D9] px-3 py-3">وضعیت</th>
-
-                            @can('access', [['transactionDetail']])
-                                <th class="min-w-24 border border-[#E7E2D9] px-3 py-3">ابزار</th>
-                            @endcan
-
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        @php
-                            $i = 0;
-                        @endphp
-
-                        @foreach ($transactions as $transaction)
-                            @php
-                                $i++;
-                            @endphp
-
-                            <tr class="item_fayle text-xs lg:text-sm bg-white text-[#29251F] text-center transition-colors duration-200 hover:bg-[#FAF7F1]"
-                                data-transaction-id="{{ $transaction->id }}">
-
-                                <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center text-[#78716C] in-fa">
-                                    {{ $i }}
-                                </td>
-
-                                <td
-                                    class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center font-bold text-[#29251F]">
-                                    {{ $transaction->wallet->user['name'] }}
-                                    {{ $transaction->wallet->user['family'] }}
-                                </td>
-
-                                <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center text-[#78716C] in-fa">
-                                    {{ $transaction->wallet->user['phoneNumber'] }}
-                                </td>
-
-                                <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
-                                    <div style="color: {{ $transaction->typeColor }}; border-color: {{ $transaction->typeColor }}; background-color: {{ $transaction->typeColor }}12;"
-                                        class="w-20 mx-auto px-2 py-1.5 rounded-lg border text-center text-xs font-bold">
-                                        {{ $transaction->type }}
-                                    </div>
-                                </td>
-
-                                <td
-                                    class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center font-bold text-[#29251F] in-fa">
-                                    {{ number_format($transaction->amount) }}
-                                </td>
-
-                                <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center text-[#78716C] in-fa">
-                                    {{ $transaction->deal ? $transaction->deal->goldWeight : '-' }}
-                                </td>
-
-                                <td
-                                    class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center text-[#78716C] whitespace-nowrap in-fa">
-                                    {{ $transaction->time . ' | ' . $transaction->date }}
-                                </td>
-
-                                <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
-                                    <span
-                                        class="inline-block px-3 py-1.5 rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] text-[#B88A3B] font-bold text-xs in-fa">
-                                        {{ '100' . $transaction->id }}
-                                    </span>
-                                </td>
-
-                                <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
-                                    <div style="border-color: {{ $transaction->stateColor }}; color: {{ $transaction->stateColor }}; background-color: #F8F5EF;"
-                                        class="min-w-20 mx-auto px-2 py-1.5 rounded-lg border text-center text-xs font-bold">
-                                        {{ $transaction->stateTitle }}
-                                    </div>
-                                </td>
+                                <th class="border border-[#E7E2D9] px-3 py-3">ردیف</th>
+                                <th class="min-w-40 border border-[#E7E2D9] px-3 py-3">نام و نام خانوادگی</th>
+                                <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">شماره موبایل</th>
+                                <th class="min-w-32 border border-[#E7E2D9] px-3 py-3">نوع تراکنش</th>
+                                <th class="min-w-28 border border-[#E7E2D9] px-3 py-3">مبلغ
+                                    <span class="text-[10px] text-gray-400">(ریال)</span>
+                                </th>
+                                <th class="min-w-20 border border-[#E7E2D9] px-3 py-3">وزن</th>
+                                <th class="min-w-48 border border-[#E7E2D9] px-3 py-3">زمان | تاریخ</th>
+                                <th class="min-w-28 border border-[#E7E2D9] px-3 py-3">شماره سند</th>
+                                <th class="min-w-36 border border-[#E7E2D9] px-3 py-3">وضعیت</th>
 
                                 @can('access', [['transactionDetail']])
-                                    <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
-
-                                        <button
-                                            onclick="showTransaction('{{ $transaction->wallet->user->name . ' ' . $transaction->wallet->user->family }}', '{{ $transaction->wallet->user->phoneNumber }}', '{{ $transaction->time . ' | ' . $transaction->date }}', '{{ $transaction->stateColor }}', '{{ $transaction->stateTitle }}', '{{ $transaction->type }}', '{{ $transaction->amount }}', '{{ $transaction->isApproved }}', '{{ $transaction->id }}', '{{ $transaction->card }}', '{{ $transaction->shaba }}', '{{ $transaction->receipt }}', '{{ $transaction->description }}')"
-                                            class="w-full min-w-20 px-3 py-2 rounded-lg border border-[#D6AD60] bg-[#F8F5EF] text-[#B88A3B] font-bold hover:bg-[#B88A3B] hover:text-white transition-all duration-200 cursor-pointer">
-
-                                            مشاهده
-
-                                        </button>
-
-                                    </td>
+                                    <th class="min-w-24 border border-[#E7E2D9] px-3 py-3">ابزار</th>
                                 @endcan
 
                             </tr>
-                        @endforeach
+                        </thead>
 
-                    </tbody>
-                </table>
-            </div>
+                        <tbody>
+
+                            @php
+                                $i = 0;
+                            @endphp
+
+                            @foreach ($transactions as $transaction)
+                                @php
+                                    $i++;
+                                @endphp
+
+                                <tr class="item_fayle text-xs lg:text-sm bg-white text-[#29251F] text-center transition-colors duration-200 hover:bg-[#FAF7F1]"
+                                    data-transaction-id="{{ $transaction->id }}">
+
+                                    <td
+                                        class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center text-[#78716C] in-fa">
+                                        {{ $i }}
+                                    </td>
+
+                                    <td
+                                        class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center font-bold text-[#29251F]">
+                                        {{ $transaction->wallet->user['name'] }}
+                                        {{ $transaction->wallet->user['family'] }}
+                                    </td>
+
+                                    <td
+                                        class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center text-[#78716C] in-fa">
+                                        {{ $transaction->wallet->user['phoneNumber'] }}
+                                    </td>
+
+                                    <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
+                                        <div style="color: {{ $transaction->typeColor }}; border-color: {{ $transaction->typeColor }}; background-color: {{ $transaction->typeColor }}12;"
+                                            class="w-20 mx-auto px-2 py-1.5 rounded-lg border text-center text-xs font-bold">
+                                            {{ $transaction->type }}
+                                        </div>
+                                    </td>
+
+                                    <td
+                                        class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center font-bold text-[#29251F] in-fa">
+                                        {{ number_format($transaction->amount) }}
+                                    </td>
+
+                                    <td
+                                        class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center text-[#78716C] in-fa">
+                                        {{ $transaction->deal ? $transaction->deal->goldWeight : '-' }}
+                                    </td>
+
+                                    <td
+                                        class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center text-[#78716C] whitespace-nowrap in-fa">
+                                        {{ $transaction->time . ' | ' . $transaction->date }}
+                                    </td>
+
+                                    <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
+                                        <span
+                                            class="inline-block px-3 py-1.5 rounded-lg border border-[#E7E2D9] bg-[#F8F5EF] text-[#B88A3B] font-bold text-xs in-fa">
+                                            {{ '100' . $transaction->id }}
+                                        </span>
+                                    </td>
+
+                                    <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
+                                        <div style="border-color: {{ $transaction->stateColor }}; color: {{ $transaction->stateColor }}; background-color: #F8F5EF;"
+                                            class="min-w-20 mx-auto px-2 py-1.5 rounded-lg border text-center text-xs font-bold">
+                                            {{ $transaction->stateTitle }}
+                                        </div>
+                                    </td>
+
+                                    @can('access', [['transactionDetail']])
+                                        <td class="border-b border-[#E7E2D9] p-2 md:px-3 md:py-3 text-center">
+
+                                            <button
+                                                onclick="showTransaction('{{ $transaction->wallet->user->name . ' ' . $transaction->wallet->user->family }}', '{{ $transaction->wallet->user->phoneNumber }}', '{{ $transaction->time . ' | ' . $transaction->date }}', '{{ $transaction->stateColor }}', '{{ $transaction->stateTitle }}', '{{ $transaction->type }}', '{{ $transaction->amount }}', '{{ $transaction->isApproved }}', '{{ $transaction->id }}', '{{ $transaction->card }}', '{{ $transaction->shaba }}', '{{ $transaction->receipt }}', '{{ $transaction->description }}')"
+                                                class="w-full min-w-20 px-3 py-2 rounded-lg border border-[#D6AD60] bg-[#F8F5EF] text-[#B88A3B] font-bold hover:bg-[#B88A3B] hover:text-white transition-all duration-200 cursor-pointer">
+
+                                                مشاهده
+
+                                            </button>
+
+                                        </td>
+                                    @endcan
+
+                                </tr>
+                            @endforeach
+
+                        </tbody>
+                    </table>
+                </div>
         </section>
 
         {{-- {{ $transactions->links() }} --}}
@@ -442,5 +461,6 @@
     </div>
 
     <script src="{{ asset('assets/js/transaction.js') }}"></script>
+    <script src="{{ asset('assets/js/dropdownFilters.js') }}"></script>
 
 @endsection

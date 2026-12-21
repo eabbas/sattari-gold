@@ -26,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Route::model("user", User::class);
         Gate::define("access", function (User $user, $permissions) {
+            Log::info($permissions);
             return $user->hasAccess($permissions);
         });
     }
