@@ -9,6 +9,7 @@ use App\Models\product;
 use App\Models\transaction;
 use App\Models\role;
 use App\Models\User;
+use App\Models\creditCard;
 use Illuminate\Http\Request;
 use Log;
 
@@ -604,5 +605,29 @@ class SearchController extends Controller
         
 
         return response()->json(['users'=>$users, 'roles'=>$roles]);
+    }
+
+    public function getCreditCardFilter(Request $request){
+        $filters = $request->input('filters', []);
+        $datas = creditCard::query()
+        ->with('user:id,name,family')
+        ->when($filters['accountName'] ?? null, function ($query, $value) {
+            $query->whereHas('user', function ($q) use ($value) {
+                $q->where(function ($q) use ($value) {
+                    $q->where('name', 'like', "%{$value}%")
+                    ->orWhere('family', 'like', "%{$value}%")
+                    ->orWhereRaw("CONCAT(name, ' ', family) like ?", ["%{$value}%"]);
+                });
+            });
+        })
+        ->when($filters['cardNumber'] ?? null, fn($query, $value) => $query->where('card_number', 'like', "%{$value}%"))
+        ->when($filters['shabaNumber'] ?? null, fn($query, $value) => $query->where('shaba_number', 'like', "%{$value}%"))
+        ->when($filters['accountNumber'] ?? null, fn($query, $value) => $query->where('account_number', 'like', "%{$value}%"))
+        ->when(isset($filters['destination']), fn($query, $value) => $query->where('active', $value))
+        ->when(isset($filters['isDefault']), fn($query, $value) => $query->where('default', $value))
+        ->orderByDesc('created_at')
+        ->get();
+
+        return response()->json($datas);
     }
 }

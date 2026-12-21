@@ -166,8 +166,8 @@
         </div>
 
         {{-- جستجوی حساب بانکی --}}
-        <div class="w-full overflow-hidden rounded-2xl border border-[#E7E2D9] bg-white shadow-sm">
-
+        {{-- <div class="w-full overflow-hidden rounded-2xl border border-[#E7E2D9] bg-white shadow-sm">
+           
 
             <div class="p-5 sm:p-7">
                 <div
@@ -184,6 +184,136 @@
                         class="w-full rounded-xl bg-transparent px-4 py-3 text-sm font-bold text-[#29251F] outline-none placeholder:font-normal placeholder:text-[#A8A29E]">
                 </div>
                 <p id="creditCardSearchCount" class="mt-3 text-xs text-[#78716C]"></p>
+            </div>
+        </div> --}}
+
+        <div class="w-full overflow-hidden rounded-2xl border border-[#E7E2D9] bg-white shadow-sm">
+
+            <div class="p-5 sm:p-7 space-y-5">
+
+                <!-- Search Filters -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <!-- Card Number -->
+                    <div>
+                        <label for="creditCardSearch" class="block mb-2 text-xs font-bold text-[#29251F]">
+                            شماره کارت
+                        </label>
+                        <div class="flex items-center rounded-xl border-1 border-[#E7E2D9] bg-white transition-all focus-within:border-[#D6AD60] focus-within:ring-2 focus-within:ring-[#D6AD60]/15">
+                            <span class="flex items-center justify-center border-l border-[#E7E2D9] px-3 text-[#B88A3B]">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-5">
+                                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                    <path d="M2 10h20M6 15h3"/>
+                                </svg>
+                            </span>
+                            <input type="text" id="creditCardSearch"
+                                placeholder="شماره کارت را وارد کنید ..."
+                                autocomplete="off"
+                                class="w-full rounded-xl in-fa bg-transparent px-3 py-3 text-sm font-bold text-[#29251F] outline-none placeholder:font-normal placeholder:text-[#A8A29E]">
+                        </div>
+                    </div>
+
+                    <!-- Sheba Number -->
+                    <div>
+                        <label for="accountSearch" class="block mb-2 text-xs font-bold text-[#29251F]">
+                            شماره حساب
+                        </label>
+                        <div class="flex items-center rounded-xl border-1 border-[#E7E2D9] bg-white transition-all focus-within:border-[#D6AD60] focus-within:ring-2 focus-within:ring-[#D6AD60]/15">
+                            <span class="flex items-center justify-center border-l border-[#E7E2D9] px-3 text-[#B88A3B]">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-5">
+                                    <path d="M3 10h18M5 10v9m5-9v9m4-9v9m5-9v9M2 21h20M12 3 2 8h20L12 3Z"/>
+                                </svg>
+                            </span>
+                            <input type="text" id="accountSearch"
+                                placeholder="شماره حساب را وارد کنید ..."
+                                autocomplete="off"
+                                class="w-full rounded-xl in-fa bg-transparent px-3 py-3 text-sm font-bold text-[#29251F] outline-none placeholder:font-normal placeholder:text-[#A8A29E]">
+                        </div>
+                    </div>
+                    <!-- Sheba Number -->
+                    <div>
+                        <label for="shebaSearch" class="block mb-2 text-xs font-bold text-[#29251F]">
+                            شماره شبا
+                        </label>
+                        <div class="flex items-center rounded-xl border-1 border-[#E7E2D9] bg-white transition-all focus-within:border-[#D6AD60] focus-within:ring-2 focus-within:ring-[#D6AD60]/15">
+                            <span class="flex items-center justify-center border-l border-[#E7E2D9] px-3 text-[#B88A3B]">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-5">
+                                    <path d="M3 10h18M5 10v9m5-9v9m4-9v9m5-9v9M2 21h20M12 3 2 8h20L12 3Z"/>
+                                </svg>
+                            </span>
+                            <input type="text" id="shebaSearch"
+                                placeholder="IR..."
+                                autocomplete="off"
+                                class="w-full rounded-xl in-fa bg-transparent px-3 py-3 text-sm font-bold text-[#29251F] outline-none placeholder:font-normal placeholder:text-[#A8A29E]">
+                        </div>
+                    </div>
+
+                    <!-- Account Holder -->
+                    <div>
+                        <label for="accountNameSearch" class="block mb-2 text-xs font-bold text-[#29251F]">
+                            نام صاحب حساب
+                        </label>
+                        <div class="flex items-center rounded-xl border-1 border-[#E7E2D9] bg-white transition-all focus-within:border-[#D6AD60] focus-within:ring-2 focus-within:ring-[#D6AD60]/15">
+                            <span class="flex items-center justify-center border-l border-[#E7E2D9] px-3 text-[#B88A3B]">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-5">
+                                    <circle cx="12" cy="8" r="4"/>
+                                    <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                                </svg>
+                            </span>
+                            <input type="text" id="accountNameSearch"
+                                placeholder="نام یا نام خانوادگی صاحب حساب..."
+                                autocomplete="off"
+                                class="w-full in-fa rounded-xl bg-transparent px-3 py-3 text-sm font-bold text-[#29251F] outline-none placeholder:font-normal placeholder:text-[#A8A29E]">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Account Type -->
+                <div class="border-t border-[#F0ECE5] pt-5">
+
+                    <p class="mb-3 text-xs font-bold text-[#29251F]">
+                        نوع حساب
+                    </p>
+
+                    <div class="flex flex-wrap gap-3">
+
+                        <!-- Default -->
+                        <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#E7E2D9] bg-[#FCFAF6] px-4 py-3 transition-all hover:border-[#D6AD60]">
+                            <input type="checkbox" id="defaultAccount"
+                                class="size-4 cursor-pointer rounded border-[#D6AD60] text-[#B88A3B] accent-[#B88A3B] focus:ring-[#D6AD60]">
+                            <span class="text-sm font-semibold text-[#29251F]">
+                                حساب پیش‌فرض
+                            </span>
+                            <span class="rounded-md bg-[#F5EBD7] px-2 py-1 text-[10px] font-bold text-[#9A712D]">
+                                پیش‌فرض
+                            </span>
+                        </label>
+
+                        <!-- Destination -->
+                        <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#E7E2D9] bg-[#FCFAF6] px-4 py-3 transition-all hover:border-[#D6AD60]">
+                            <input type="checkbox" id="destinationAccount"
+                                class="size-4 cursor-pointer rounded border-[#D6AD60] text-[#B88A3B] accent-[#B88A3B] focus:ring-[#D6AD60]">
+                            <span class="text-sm font-semibold text-[#29251F]">
+                                حساب مقصد
+                            </span>
+                            <span class="rounded-md bg-[#EAF0E9] px-2 py-1 text-[10px] font-bold text-[#4C6B52]">
+                                مقصد
+                            </span>
+                        </label>
+
+                    </div>
+                </div>
+
+                <!-- Search Count -->
+                <div class="flex items-center justify-between border-t border-[#F0ECE5] pt-4">
+                    <p id="creditCardSearchCount" class="text-xs text-[#78716C]"></p>
+                    <button type="button" id="clearCreditCardFilters"
+                        class="text-xs font-bold text-[#B88A3B] transition hover:text-[#29251F]">
+                        پاک کردن فیلترها
+                    </button>
+                </div>
+
             </div>
         </div>
 
@@ -212,7 +342,6 @@
 
                     <thead>
                         <tr class="bg-[#F8F5EF] text-xs font-bold text-[#78716C]">
-                            <th class="border-b border-[#E7E2D9] px-4 py-4">ردیف</th>
                             <th class="border-b border-[#E7E2D9] px-4 py-4">نام و نام خانوادگی</th>
                             <th class="border-b border-[#E7E2D9] px-4 py-4">شماره کارت</th>
                             <th class="border-b border-[#E7E2D9] px-4 py-4">شماره شبا</th>
@@ -229,31 +358,22 @@
 
                     <tbody class="divide-y divide-[#E7E2D9]">
 
-                        @php
-                            $i = 1;
-                        @endphp
-
                         @foreach ($creditCards as $card)
                             <tr
                                 class="item whitespace-nowrap font-bold text-[#29251F] transition-colors hover:bg-[#F8F5EF]/70">
-
-                                <td class="px-4 py-4 text-center text-[#78716C]">
-                                    {{ $i }}
-                                </td>
-
                                 <td class="px-4 py-4 text-center font-bold">
                                     {{ $card->name }}
                                 </td>
 
-                                <td class="px-4 py-4 text-center font-bold tracking-wider text-[#B88A3B]" dir="ltr">
+                                <td class="px-4 py-4 in-fa text-center font-bold tracking-wider text-[#B88A3B]" dir="ltr">
                                     {{ $card->card_number }}
                                 </td>
 
-                                <td class="px-4 py-4 text-center text-[#57534E]" dir="ltr">
+                                <td class="px-4 py-4 in-fa text-center text-[#57534E]" dir="ltr">
                                     {{ $card->shaba_number }}
                                 </td>
 
-                                <td class="px-4 py-4 text-center text-[#57534E]" dir="ltr">
+                                <td class="px-4 py-4 in-fa text-center text-[#57534E]" dir="ltr">
                                     {{ $card->account_number }}
                                 </td>
 
@@ -304,9 +424,6 @@
 
                             </tr>
 
-                            @php
-                                $i++;
-                            @endphp
                         @endforeach
 
                     </tbody>
@@ -316,7 +433,18 @@
 
     </div>
 
+    {{-- loader --}}
+    <div id="loader"
+        class="w-full h-full bg-black/50 fixed top-0 right-0 z-999 flex items-center justify-center transition-all duration-300 invisible opacity-0">
+        <div class="p-5 bg-white shadow-xl rounded-lg flex flex-col items-center gap-10">
+            <span
+                class="w-15 md:w-20 h-15 md:h-20 animate-spin rounded-full border-4 border-yellow-100 border-t-yellow-600"></span>
+            <p class="text-gray-600 font-bold text-sm md:text-xl">در حال بارگذاری لطفا شکیبا باشید....</p>
+        </div>
+    </div>
+    {{-- loader --}}
     <script>
+        const canManageCard = @json(auth()->user()->can('access', ['create_creditCard']));
         function updateCard(cardId, userId, el, state) {
             $.ajaxSetup({
                 headers: {
@@ -349,6 +477,12 @@
                 }
             })
         }
+        modals = document.querySelectorAll('.modal');
+        modals.forEach((modal) => {
+            setTimeout(() => {
+                modal.classList.add('opacity-0', 'invisible');
+            }, 5000);
+        });
 
         // جستجوی بخشی از شماره کارت، حساب یا شبا
         const creditCardSearch = document.getElementById('creditCardSearch');
@@ -394,5 +528,6 @@
             filterCreditCards();
         }
     </script>
+    <script src="{{ asset('assets/js/creditCard.js') }}"></script>
 
 @endsection
