@@ -148,453 +148,468 @@
 
             {{-- فیلترها --}}
 
-            <div class="m-3 md:m-4 rounded-xl border border-[#E7E2D9] bg-[#F8F5EF] p-3 md:p-4">
+            <div class="m-3 md:m-4 overflow-hidden rounded-xl border border-[#E7E2D9] bg-[#F8F5EF]">
 
+                <button type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel"
+                    class="flex w-full cursor-pointer items-center justify-between px-4 py-3 md:px-5 transition hover:bg-[#F2EDE3]">
+                    <span class="text-xs md:text-sm font-bold text-[#29251F]">فیلترهای جستجو</span>
+                    <svg id="filterArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        class="size-5 text-[#B88A3B] transition-transform duration-300">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
 
+                <div id="filterPanel" inert class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
+                    <div class="min-h-0 overflow-hidden">
+                        <div class="border-t border-[#E7E2D9] p-3 md:p-4">
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <!-- ⬇️ همون grid فیلترها، دقیقاً بدون تغییر -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
 
 
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
 
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
 
-                            نام و نام خانوادگی
+                                        نام و نام خانوادگی
 
-                        </legend>
+                                    </legend>
 
-                        <input
-                            class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
-                            type="text" name="fullName" id="fullName" placeholder="نام مشتری">
+                                    <input
+                                        class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
+                                        type="text" name="fullName" id="fullName" placeholder="نام مشتری">
 
-                    </fieldset>
+                                </fieldset>
 
 
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
 
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
 
-                            نوع معامله
+                                        نوع معامله
 
-                        </legend>
+                                    </legend>
 
-                        <select id="dealType" name="dealType[]" data-placeholder="انتخاب کنید" data-multi-select
-                            data-select-all-default="true" multiple>
+                                    <select id="dealType" name="dealType[]" data-placeholder="انتخاب کنید"
+                                        data-multi-select data-select-all-default="true" multiple>
 
-                            <option value="buy">خرید</option>
+                                        <option value="buy">خرید</option>
 
-                            <option value="sell">فروش</option>
+                                        <option value="sell">فروش</option>
 
-                        </select>
+                                    </select>
 
-                    </fieldset>
+                                </fieldset>
 
 
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
 
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
 
-                            وضعیت
+                                        وضعیت
 
-                        </legend>
+                                    </legend>
 
-                        <select id="dealState" name="dealState[]" data-placeholder="انتخاب کنید" data-multi-select
-                            data-select-all-default="true" multiple>
+                                    <select id="dealState" name="dealState[]" data-placeholder="انتخاب کنید"
+                                        data-multi-select data-select-all-default="true" multiple>
 
-                            <option value="0">در انتظار</option>
+                                        <option value="0">در انتظار</option>
 
-                            <option value="1">تایید شده</option>
+                                        <option value="1">تایید شده</option>
 
-                            <option value="-1">رد شده</option>
+                                        <option value="-1">رد شده</option>
 
-                        </select>
+                                    </select>
 
-                    </fieldset>
+                                </fieldset>
 
 
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
 
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
 
-                            از تاریخ
+                                        از تاریخ
 
-                        </legend>
+                                    </legend>
 
-                        <input class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none" dir="ltr"
-                            type="text" name="fromDate" id="fromDate" placeholder="از تاریخ">
+                                    <input class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none"
+                                        dir="ltr" type="text" name="fromDate" id="fromDate" placeholder="از تاریخ">
 
-                    </fieldset>
+                                </fieldset>
 
 
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
 
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
 
-                            تا تاریخ
+                                        تا تاریخ
 
-                        </legend>
+                                    </legend>
 
-                        <input class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none" dir="ltr"
-                            type="text" name="toDate" id="toDate" placeholder="تا تاریخ">
+                                    <input class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none"
+                                        dir="ltr" type="text" name="toDate" id="toDate" placeholder="تا تاریخ">
 
-                    </fieldset>
+                                </fieldset>
 
 
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
 
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
 
-                            وزن
+                                        وزن
 
-                        </legend>
+                                    </legend>
 
-                        <input
-                            class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
-                            type="number" dir="ltr" id="weight" placeholder="وزن">
+                                    <input
+                                        class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
+                                        type="number" dir="ltr" id="weight" placeholder="وزن">
 
-                    </fieldset>
+                                </fieldset>
 
 
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
 
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
 
-                            مبلغ
+                                        مبلغ
 
-                        </legend>
+                                    </legend>
 
-                        <input
-                            class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
-                            type="number" dir="ltr" id="price" placeholder="مبلغ">
+                                    <input
+                                        class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
+                                        type="number" dir="ltr" id="price" placeholder="مبلغ">
 
-                    </fieldset>
+                                </fieldset>
 
 
 
-                    <fieldset
-                        class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
+                                <fieldset
+                                    class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 focus-within:border-[#B88A3B] transition">
 
-                        <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
+                                    <legend class="px-1 text-[10px] md:text-xs font-bold text-[#78716C]">
 
-                            شماره سند
+                                        شماره سند
 
-                        </legend>
+                                    </legend>
 
-                        <input
-                            class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
-                            type="number" dir="ltr" id="dealId" placeholder="شماره سند">
+                                    <input
+                                        class="w-full bg-transparent text-xs md:text-sm text-[#29251F] outline-none placeholder:text-[#A8A29E]"
+                                        type="number" dir="ltr" id="dealId" placeholder="شماره سند">
 
-                    </fieldset>
+                                </fieldset>
 
 
 
-                </div>
+                            </div>
 
 
 
-                <div class="flex justify-end mt-4">
+                            <div class="flex justify-end mt-4">
 
-                    <button onclick="setDatas()"
-                        class="flex items-center justify-center gap-2 rounded-lg bg-[#B88A3B] px-7 py-2.5 text-xs md:text-sm font-bold text-white transition-all duration-200 hover:bg-[#9F742F]">
+                                <button onclick="setDatas()"
+                                    class="flex items-center justify-center gap-2 rounded-lg bg-[#B88A3B] px-7 py-2.5 text-xs md:text-sm font-bold text-white transition-all duration-200 hover:bg-[#9F742F]">
 
 
 
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 4h18M6 9h12m-9 5h6m-3 0v6" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 4h18M6 9h12m-9 5h6m-3 0v6" />
 
-                        </svg>
+                                    </svg>
 
 
 
-                        اعمال فیلترها
+                                    اعمال فیلترها
 
-                    </button>
+                                </button>
 
-                </div>
+                            </div>
 
-            </div>
+                        </div>
+                    </div>
 
 
 
-            {{-- جدول معاملات --}}
+                    {{-- جدول معاملات --}}
 
-            <div class="w-full overflow-x-auto px-3 md:px-4 pb-5">
+                    <div class="w-full overflow-x-auto px-3 md:px-4 pb-5">
 
 
 
-                <table class="w-full min-w-[1050px] border-collapse text-xs md:text-sm">
+                        <table class="w-full min-w-[1050px] border-collapse text-xs md:text-sm">
 
 
 
-                    <thead>
+                            <thead>
 
-                        <tr class="bg-[#F8F5EF] text-[#78716C]">
+                                <tr class="bg-[#F8F5EF] text-[#78716C]">
 
-                            <th class="border border-[#E7E2D9] px-3 py-3">ردیف</th>
+                                    <th class="border border-[#E7E2D9] px-3 py-3">ردیف</th>
 
-                            <th class="min-w-50 border border-[#E7E2D9] px-3 py-3">نام و نام خانوادگی</th>
+                                    <th class="min-w-50 border border-[#E7E2D9] px-3 py-3">نام و نام خانوادگی</th>
 
-                            <th class="min-w-25 border border-[#E7E2D9] px-3 py-3">نوع معامله</th>
+                                    <th class="min-w-25 border border-[#E7E2D9] px-3 py-3">نوع معامله</th>
 
-                            <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">تعداد / وزن</th>
+                                    <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">تعداد / وزن</th>
 
-                            <th class="min-w-25 border border-[#E7E2D9] px-3 py-3">
+                                    <th class="min-w-25 border border-[#E7E2D9] px-3 py-3">
 
-                                مظنه <span class="text-[10px] text-gray-400">(ریال)</span>
+                                        مظنه <span class="text-[10px] text-gray-400">(ریال)</span>
 
-                            </th>
+                                    </th>
 
-                            <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">
+                                    <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">
 
-                                مبلغ <span class="text-[10px] text-gray-400">(ریال)</span>
+                                        مبلغ <span class="text-[10px] text-gray-400">(ریال)</span>
 
-                            </th>
+                                    </th>
 
-                            <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">علت رد</th>
+                                    <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">علت رد</th>
 
-                            <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">توضیحات</th>
+                                    <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">توضیحات</th>
 
-                            <th class="min-w-24 border border-[#E7E2D9] px-3 py-3">شماره سند</th>
+                                    <th class="min-w-24 border border-[#E7E2D9] px-3 py-3">شماره سند</th>
 
-                            <th class="min-w-50 border border-[#E7E2D9] px-3 py-3">تاریخ معامله</th>
+                                    <th class="min-w-50 border border-[#E7E2D9] px-3 py-3">تاریخ معامله</th>
 
-                            <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">وضعیت</th>
+                                    <th class="min-w-30 border border-[#E7E2D9] px-3 py-3">وضعیت</th>
 
-                        </tr>
+                                </tr>
 
-                    </thead>
+                            </thead>
 
 
 
-                    <tbody id="dealsTableBody">
+                            <tbody id="dealsTableBody">
 
 
 
-                        @php
+                                @php
 
-                            $counter = 0;
+                                    $counter = 0;
 
-                        @endphp
+                                @endphp
 
 
 
-                        @foreach ($deals as $deal)
-                            @php
+                                @foreach ($deals as $deal)
+                                    @php
 
-                                $counter++;
+                                        $counter++;
 
-                            @endphp
+                                    @endphp
 
 
 
-                            <tr class="item_fayle text-center text-[#29251F] transition-colors hover:bg-[#F8F5EF]/70">
+                                    <tr
+                                        class="item_fayle text-center text-[#29251F] transition-colors hover:bg-[#F8F5EF]/70">
 
 
 
-                                <td class="border border-[#E7E2D9] px-3 py-3 text-[#78716C] in-fa">
+                                        <td class="border border-[#E7E2D9] px-3 py-3 text-[#78716C] in-fa">
 
-                                    {{ $counter }}
+                                            {{ $counter }}
 
-                                </td>
+                                        </td>
 
 
 
-                                <td class="border border-[#E7E2D9] px-3 py-3">
+                                        <td class="border border-[#E7E2D9] px-3 py-3">
 
-                                    <div class="flex items-center justify-center gap-3">
+                                            <div class="flex items-center justify-center gap-3">
 
-                                        <span class="font-bold whitespace-nowrap">
+                                                <span class="font-bold whitespace-nowrap">
 
-                                            {{ $deal->user->name . ' ' . $deal->user->family }}
+                                                    {{ $deal->user->name . ' ' . $deal->user->family }}
 
-                                        </span>
+                                                </span>
 
-                                    </div>
+                                            </div>
 
-                                </td>
+                                        </td>
 
 
 
-                                <td class="border border-[#E7E2D9] px-3 py-3">
+                                        <td class="border border-[#E7E2D9] px-3 py-3">
 
-                                    <span
-                                        class="min-w-16 rounded-lg px-2 py-1 text-[10px] font-bold
+                                            <span
+                                                class="min-w-16 rounded-lg px-2 py-1 text-[10px] font-bold
 
                                         {{ $deal->transaction->type == 'buy'
                                             ? 'border border-green-200 bg-green-50 text-green-700'
                                             : 'border border-red-200 bg-red-50 text-red-700' }}">
 
-                                        {{ $deal->transaction->type == 'buy' ? 'خرید' : 'فروش' }}
+                                                {{ $deal->transaction->type == 'buy' ? 'خرید' : 'فروش' }}
 
-                                    </span>
+                                            </span>
 
-                                </td>
-
-
-
-                                <td class="border border-[#E7E2D9] px-3 py-3 in-fa">
-
-                                    {{ $deal->goldWeight }} گرم
-
-                                </td>
+                                        </td>
 
 
 
-                                <td class="border border-[#E7E2D9] px-3 py-3 font-bold in-fa">
+                                        <td class="border border-[#E7E2D9] px-3 py-3 in-fa">
 
-                                    {{ number_format($deal->goldPrice) }}
+                                            {{ $deal->goldWeight }} گرم
 
-                                </td>
-
-
-
-                                <td class="border border-[#E7E2D9] px-3 py-3 font-bold in-fa">
-
-                                    {{ $deal->buyPrice ? number_format($deal->buyPrice) : '-' }}
-
-                                </td>
+                                        </td>
 
 
 
-                                <td class="border border-[#E7E2D9] px-3 py-3 text-red-600 in-fa">
+                                        <td class="border border-[#E7E2D9] px-3 py-3 font-bold in-fa">
 
-                                    {{ $deal->message ? $deal->message : '-' }}
+                                            {{ number_format($deal->goldPrice) }}
 
-                                </td>
-
-
-
-                                <td class="border border-[#E7E2D9] px-3 py-3 in-fa">
-
-                                    @if ($deal->description)
-                                        <button type="button"
-                                            onclick="openDescription({{ Js::from($deal->description) }})"
-                                            class="font-bold text-[#B88A3B] transition hover:text-[#9F742F] hover:underline">
-
-                                            مشاهده
-
-                                        </button>
-                                    @else
-                                        <span class="text-[#A8A29E]">-</span>
-                                    @endif
-
-                                </td>
+                                        </td>
 
 
 
-                                <td class="border border-[#E7E2D9] px-3 py-3">
+                                        <td class="border border-[#E7E2D9] px-3 py-3 font-bold in-fa">
 
-                                    <span
-                                        class="inline-flex rounded-lg border border-[#D6AD60]/50 bg-[#D6AD60]/10 px-3 py-1.5 font-bold text-[#B88A3B] in-fa">
+                                            {{ $deal->buyPrice ? number_format($deal->buyPrice) : '-' }}
 
-                                        {{ '100' . $deal->id }}
-
-                                    </span>
-
-                                </td>
+                                        </td>
 
 
 
-                                <td class="border border-[#E7E2D9] px-3 py-3 whitespace-nowrap">
+                                        <td class="border border-[#E7E2D9] px-3 py-3 text-red-600 in-fa">
 
-                                    <span class="in-fa">{{ $deal->time }}</span>
+                                            {{ $deal->message ? $deal->message : '-' }}
 
-                                    <span class="mx-2 text-[#D6AD60]">|</span>
-
-                                    <span class="in-fa">{{ $deal->date }}</span>
-
-                                </td>
+                                        </td>
 
 
 
-                                <td class="border border-[#E7E2D9] px-3 py-3">
+                                        <td class="border border-[#E7E2D9] px-3 py-3 in-fa">
+
+                                            @if ($deal->description)
+                                                <button type="button"
+                                                    onclick="openDescription({{ Js::from($deal->description) }})"
+                                                    class="font-bold text-[#B88A3B] transition hover:text-[#9F742F] hover:underline">
+
+                                                    مشاهده
+
+                                                </button>
+                                            @else
+                                                <span class="text-[#A8A29E]">-</span>
+                                            @endif
+
+                                        </td>
 
 
 
-                                    @if ($deal->state == 'در انتظار')
-                                        @can('access', [['deal_confirm']])
-                                            @if ($time && $time->time)
-                                                <div class="transaction-status flex flex-col items-center gap-2"
-                                                    data-deal-id="{{ $deal->id }}" data-duration="{{ $time->time }}"
-                                                    data-unit="{{ $time->unit }}"
-                                                    data-created-at="{{ $deal->created_at->toIso8601String() }}">
+                                        <td class="border border-[#E7E2D9] px-3 py-3">
+
+                                            <span
+                                                class="inline-flex rounded-lg border border-[#D6AD60]/50 bg-[#D6AD60]/10 px-3 py-1.5 font-bold text-[#B88A3B] in-fa">
+
+                                                {{ '100' . $deal->id }}
+
+                                            </span>
+
+                                        </td>
 
 
 
-                                                    <span onclick="deal('open', {{ Js::from($deal) }})"
-                                                        style="background-color: {{ $deal->color }}20; color: {{ $deal->color }}; border-color: {{ $deal->color }};"
-                                                        class="status-label inline-flex cursor-pointer rounded-lg border px-3 py-1.5 font-bold whitespace-nowrap">
+                                        <td class="border border-[#E7E2D9] px-3 py-3 whitespace-nowrap">
 
-                                                        {{ $deal->state }}
+                                            <span class="in-fa">{{ $deal->time }}</span>
 
-                                                    </span>
+                                            <span class="mx-2 text-[#D6AD60]">|</span>
+
+                                            <span class="in-fa">{{ $deal->date }}</span>
+
+                                        </td>
 
 
 
-                                                    <div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-200">
+                                        <td class="border border-[#E7E2D9] px-3 py-3">
 
-                                                        <div
-                                                            class="progress-bar h-full w-0 rounded-full bg-amber-500 transition-all duration-500">
+
+
+                                            @if ($deal->state == 'در انتظار')
+                                                @can('access', [['deal_confirm']])
+                                                    @if ($time && $time->time)
+                                                        <div class="transaction-status flex flex-col items-center gap-2"
+                                                            data-deal-id="{{ $deal->id }}"
+                                                            data-duration="{{ $time->time }}"
+                                                            data-unit="{{ $time->unit }}"
+                                                            data-created-at="{{ $deal->created_at->toIso8601String() }}">
+
+
+
+                                                            <span onclick="deal('open', {{ Js::from($deal) }})"
+                                                                style="background-color: {{ $deal->color }}20; color: {{ $deal->color }}; border-color: {{ $deal->color }};"
+                                                                class="status-label inline-flex cursor-pointer rounded-lg border px-3 py-1.5 font-bold whitespace-nowrap">
+
+                                                                {{ $deal->state }}
+
+                                                            </span>
+
+
+
+                                                            <div class="h-1.5 w-24 overflow-hidden rounded-full bg-slate-200">
+
+                                                                <div
+                                                                    class="progress-bar h-full w-0 rounded-full bg-amber-500 transition-all duration-500">
+
+                                                                </div>
+
+                                                            </div>
+
+
 
                                                         </div>
+                                                    @else
+                                                        <span onclick="deal('open', {{ Js::from($deal) }})"
+                                                            style="background-color: {{ $deal->color }}20; color: {{ $deal->color }}; border-color: {{ $deal->color }};"
+                                                            class="inline-flex cursor-pointer rounded-lg border px-3 py-1.5 font-bold whitespace-nowrap">
 
-                                                    </div>
+                                                            {{ $deal->state }}
 
-
-
-                                                </div>
+                                                        </span>
+                                                    @endif
+                                                @endcan
                                             @else
-                                                <span onclick="deal('open', {{ Js::from($deal) }})"
+                                                <span
                                                     style="background-color: {{ $deal->color }}20; color: {{ $deal->color }}; border-color: {{ $deal->color }};"
-                                                    class="inline-flex cursor-pointer rounded-lg border px-3 py-1.5 font-bold whitespace-nowrap">
+                                                    class="inline-flex rounded-lg border px-3 py-1.5 font-bold whitespace-nowrap">
 
                                                     {{ $deal->state }}
 
                                                 </span>
                                             @endif
-                                        @endcan
-                                    @else
-                                        <span
-                                            style="background-color: {{ $deal->color }}20; color: {{ $deal->color }}; border-color: {{ $deal->color }};"
-                                            class="inline-flex rounded-lg border px-3 py-1.5 font-bold whitespace-nowrap">
-
-                                            {{ $deal->state }}
-
-                                        </span>
-                                    @endif
 
 
 
-                                </td>
+                                        </td>
 
 
 
-                            </tr>
-                        @endforeach
+                                    </tr>
+                                @endforeach
 
 
 
-                    </tbody>
+                            </tbody>
 
-                </table>
+                        </table>
 
-            </div>
+                    </div>
 
         </section>
 
@@ -1226,8 +1241,8 @@
     </script>
 
 
-
     <script src="{{ asset('assets/js/adminDeal.js') }}"></script>
+    <script src="{{ asset('assets/js/dropdownFilters.js') }}"></script>
 
 
 
