@@ -189,7 +189,18 @@
 
         <div class="w-full overflow-hidden rounded-2xl border border-[#E7E2D9] bg-white shadow-sm">
 
-            <div class="p-5 sm:p-7 space-y-5">
+            <button type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel"
+                class="flex w-full cursor-pointer items-center justify-between px-5 py-4 sm:px-7 transition hover:bg-[#FCFAF6]">
+                <span class="text-sm font-bold text-[#29251F]">فیلترهای جستجو</span>
+                <svg id="filterArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    class="size-5 text-[#B88A3B] transition-transform duration-300">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>
+            </button>
+
+            <div id="filterPanel" inert class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
+                <div class="min-h-0 overflow-hidden">
+                    <div class="border-t border-[#F0ECE5] p-5 sm:p-7 space-y-5">
 
                 <!-- Search Filters -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -444,7 +455,7 @@
     </div>
     {{-- loader --}}
     <script>
-        const canManageCard = @json(auth()->user()->can('access', ['create_creditCard']));
+        const canManageCard = @json(auth()->user()->can('access', [['create_creditCard']]));
         function updateCard(cardId, userId, el, state) {
             $.ajaxSetup({
                 headers: {
@@ -529,5 +540,6 @@
         }
     </script>
     <script src="{{ asset('assets/js/creditCard.js') }}"></script>
+    <script src="{{ asset('assets/js/dropdownFilters.js') }}"></script>
 
 @endsection
