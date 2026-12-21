@@ -968,73 +968,93 @@
                     </div>
 
 
-                    <div class="w-full bg-white py-5 px-2 mb-2">
-                        <div class="w-full grid grid-cols-2 md:grid-cols-4 justify-items-end gap-2">
-                            <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
-                                <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
-                                    نام
-                                </legend>
-                                <input class="w-full outline-none text-[10px] md:text-base" type="text" name="name"
-                                    id="filter-name" placeholder=" نام">
-                            </fieldset>
-                            <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
-                                <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
-                                    نام خانوادگی
-                                </legend>
-                                <input class="w-full outline-none text-[10px] md:text-base" type="text" name="family"
-                                    id="filter-family" placeholder=" نام خانوادگی">
-                            </fieldset>
-                            <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
-                                <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
-                                    شماره تلفن
-                                </legend>
-                                <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
-                                    type="text" name="phoneNumber" id="filter-phoneNumber" placeholder="09123456789">
-                            </fieldset>
-                            <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
-                                <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
-                                    کد ملی
-                                </legend>
-                                <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
-                                    type="text" name="nationalCode" id="filter-nationalCode"
-                                    placeholder="168*****31">
-                            </fieldset>
-                            <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
-                                <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
-                                    کد حسابداری
-                                </legend>
-                                <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
-                                    type="text" name="accountingCode" id="filter-accountingCode"
-                                    placeholder="123456">
-                            </fieldset>
-                            <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
-                                <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
-                                    وضعیت فعال
-                                </legend>
-                                <select id="filter-activity" name="activity[]" data-placeholder="انتخاب کنید"
-                                    data-multi-select data-select-all-default="true" multiple>
-                                    <option value="1">فعال</option>
-                                    <option value="0">غیرفعال</option>
-                                </select>
-                            </fieldset>
-                            <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
-                                <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
-                                    وضعیت تایید
-                                </legend>
-                                <select id="filter-approve" name="approve[]" data-placeholder="انتخاب کنید"
-                                    data-multi-select data-select-all-default="true" multiple>
-                                    <option value="0">در انتظار</option>
-                                    <option value="1">تایید شده</option>
-                                    <option value="01">رد شده</option>
-                                </select>
-                            </fieldset>
-                        </div>
-                        <div class="w-full flex justify-end">
-                            <button
-                                class="w-fit flex items-center justify-center px-3 font-bold text-xs md:text-base py-2 md:px-6 mt-5 hover:bg-(--color-blue) hover:text-white transition-all duratoin-300 col-span-1 md:text-right border-1 border-(--color-blue) text-(--color-blue) rounded-md text-center cursor-pointer"
-                                onclick="setDatas()">اعمال</button>
-                        </div>
-                    </div>
+                    <div class="w-full overflow-hidden bg-white mb-2">
+
+    <button type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel"
+        class="flex w-full cursor-pointer items-center justify-between px-3 py-3 md:px-4 transition hover:bg-gray-50">
+        <span class="text-xs md:text-base font-bold">فیلترهای جستجو</span>
+        <svg id="filterArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            class="size-5 transition-transform duration-300">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+    </button>
+
+    <div id="filterPanel" inert class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
+        <div class="min-h-0 overflow-hidden">
+            <div class="py-5 px-2">
+
+                <div class="w-full grid grid-cols-2 md:grid-cols-4 justify-items-end gap-2">
+                    <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
+                        <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
+                            نام
+                        </legend>
+                        <input class="w-full outline-none text-[10px] md:text-base" type="text" name="name"
+                            id="filter-name" placeholder=" نام">
+                    </fieldset>
+                    <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
+                        <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
+                            نام خانوادگی
+                        </legend>
+                        <input class="w-full outline-none text-[10px] md:text-base" type="text" name="family"
+                            id="filter-family" placeholder=" نام خانوادگی">
+                    </fieldset>
+                    <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
+                        <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
+                            شماره تلفن
+                        </legend>
+                        <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
+                            type="text" name="phoneNumber" id="filter-phoneNumber" placeholder="09123456789">
+                    </fieldset>
+                    <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
+                        <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
+                            کد ملی
+                        </legend>
+                        <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
+                            type="text" name="nationalCode" id="filter-nationalCode"
+                            placeholder="168*****31">
+                    </fieldset>
+                    <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
+                        <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
+                            کد حسابداری
+                        </legend>
+                        <input class="w-full outline-none text-[10px] md:text-base in-fa" dir="ltr"
+                            type="text" name="accountingCode" id="filter-accountingCode"
+                            placeholder="123456">
+                    </fieldset>
+                    <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
+                        <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
+                            وضعیت فعال
+                        </legend>
+                        <select id="filter-activity" name="activity[]" data-placeholder="انتخاب کنید"
+                            data-multi-select data-select-all-default="true" multiple>
+                            <option value="1">فعال</option>
+                            <option value="0">غیرفعال</option>
+                        </select>
+                    </fieldset>
+                    <fieldset class="w-full border-1 border-(--color-border) rounded-md p-2">
+                        <legend class="px-2 text-(--text-secondary-dashboard) text-[10px] md:text-sm">
+                            وضعیت تایید
+                        </legend>
+                        <select id="filter-approve" name="approve[]" data-placeholder="انتخاب کنید"
+                            data-multi-select data-select-all-default="true" multiple>
+                            <option value="0">در انتظار</option>
+                            <option value="1">تایید شده</option>
+                            <option value="01">رد شده</option>
+                        </select>
+                    </fieldset>
+                </div>
+
+                <div class="w-full flex justify-end">
+                    <button
+                        class="w-fit flex items-center justify-center px-3 font-bold text-xs md:text-base py-2 md:px-6 mt-5 hover:bg-(--color-blue) hover:text-white transition-all duratoin-300 col-span-1 md:text-right border-1 border-(--color-blue) text-(--color-blue) rounded-md text-center cursor-pointer"
+                        onclick="setDatas()">اعمال</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
                 </div>
                 {{-- filters --}}
                 <div id="confirmed" class="w-full">
@@ -1800,4 +1820,5 @@
         //     }
         // }
     </script>
+    <script src="{{ asset('assets/js/dropdownFilters.js') }}"></script>
 @endsection
