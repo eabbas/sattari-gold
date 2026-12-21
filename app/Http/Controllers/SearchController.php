@@ -628,6 +628,6 @@ class SearchController extends Controller
         ->orderByDesc('created_at')
         ->get();
 
-        return response()->json([$datas, $filters]);
+        return response()->json($datas);
     }
 }

@@ -444,6 +444,7 @@
     </div>
     {{-- loader --}}
     <script>
+        const canManageCard = @json(auth()->user()->can('access', ['create_creditCard']));
         function updateCard(cardId, userId, el, state) {
             $.ajaxSetup({
                 headers: {
