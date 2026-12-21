@@ -14,7 +14,7 @@
                     <path d="m5 12 4 4L19 6" />
                 </svg>
             </span>
-            <span class="text-sm font-medium text-[#29251F] in-fa">
+            <span class="text-sm font-bold text-[#29251F] in-fa">
                 {{ session('success') }}
             </span>
         </div>

@@ -82,7 +82,7 @@
                     </div>
 
                     {{-- انتخاب کاربر --}}
-                    @can('access', ['create_creditCard'])
+                    @can('access', [['create_creditCard']])
                         @isset($users)
                             <div class="flex w-full flex-col gap-2">
                                 <label for="forUser" class="text-sm font-bold text-[#29251F]">
@@ -131,7 +131,7 @@
                         </label>
                     </div>
 
-                    @can('access', ['create_creditCard'])
+                    @can('access', [['create_creditCard']])
                         <div class="flex items-center justify-between gap-4 rounded-xl bg-[#F8F5EF] p-4">
                             <div>
                                 <p class="text-sm font-bold text-[#29251F]">کارت مقصد</p>
@@ -170,17 +170,17 @@
            
 
             <div class="p-5 sm:p-7">
-                <div class="flex w-full items-center rounded-xl border border-[#E7E2D9] bg-white transition-all focus-within:border-[#D6AD60] focus-within:ring-2 focus-within:ring-[#D6AD60]/15">
+                <div
+                    class="flex w-full items-center rounded-xl border border-[#E7E2D9] bg-white transition-all focus-within:border-[#D6AD60] focus-within:ring-2 focus-within:ring-[#D6AD60]/15">
                     <span class="flex items-center justify-center border-l border-[#E7E2D9] px-4 text-[#B88A3B]">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.8" class="size-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" class="size-5">
                             <circle cx="10.5" cy="10.5" r="6.5" />
                             <path d="m16 16 5 5" />
                         </svg>
                     </span>
                     <input type="text" id="creditCardSearch"
-                        placeholder="بخشی از شماره کارت، حساب یا شبا را وارد کنید..."
-                        autocomplete="off"
+                        placeholder="بخشی از شماره کارت، حساب یا شبا را وارد کنید..." autocomplete="off"
                         class="w-full rounded-xl bg-transparent px-4 py-3 text-sm font-bold text-[#29251F] outline-none placeholder:font-normal placeholder:text-[#A8A29E]">
                 </div>
                 <p id="creditCardSearchCount" class="mt-3 text-xs text-[#78716C]"></p>
@@ -348,7 +348,7 @@
                             <th class="border-b border-[#E7E2D9] px-4 py-4">شماره حساب</th>
                             <th class="border-b border-[#E7E2D9] px-4 py-4">کارت پیش‌فرض</th>
 
-                            @can('access', ['create_creditCard'])
+                            @can('access', [['create_creditCard']])
                                 <th class="border-b border-[#E7E2D9] px-4 py-4">کارت مقصد</th>
                             @endcan
 
@@ -392,7 +392,7 @@
                                     </label>
                                 </td>
 
-                                @can('access', ['create_creditCard'])
+                                @can('access', [['create_creditCard']])
                                     <td class="px-4 py-4">
                                         <label for="active{{ $card->id }}"
                                             class="relative mx-auto flex h-7 w-[50px] cursor-pointer items-center">
@@ -483,6 +483,50 @@
                 modal.classList.add('opacity-0', 'invisible');
             }, 5000);
         });
+
+        // جستجوی بخشی از شماره کارت، حساب یا شبا
+        const creditCardSearch = document.getElementById('creditCardSearch');
+        const creditCardSearchCount = document.getElementById('creditCardSearchCount');
+
+        if (creditCardSearch) {
+            const normalizeBankNumber = (value) => {
+                return String(value ?? '')
+                    .replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))
+                    .replace(/[٠-٩]/g, digit => '٠١٢٣٤٥٦٧٨٩'.indexOf(digit))
+                    .replace(/\\s|-/g, '')
+                    .toLowerCase();
+            };
+
+            const cardRows = Array.from(document.querySelectorAll('tbody .item'));
+
+            const filterCreditCards = () => {
+                const searchValue = normalizeBankNumber(creditCardSearch.value.trim());
+                let visibleCount = 0;
+
+                cardRows.forEach(row => {
+                    const cells = row.querySelectorAll('td');
+                    const searchableValues = [
+                        cells[2]?.textContent,
+                        cells[3]?.textContent,
+                        cells[4]?.textContent
+                    ].map(normalizeBankNumber);
+
+                    const matched = !searchValue || searchableValues.some(value => value.includes(searchValue));
+
+                    row.classList.toggle('hidden', !matched);
+                    if (matched) visibleCount++;
+                });
+
+                if (creditCardSearchCount) {
+                    creditCardSearchCount.textContent = searchValue ?
+                        `${visibleCount} حساب پیدا شد` :
+                        `${visibleCount} حساب ثبت شده`;
+                }
+            };
+
+            creditCardSearch.addEventListener('input', filterCreditCards);
+            filterCreditCards();
+        }
     </script>
     <script src="{{ asset('assets/js/creditCard.js') }}"></script>
 

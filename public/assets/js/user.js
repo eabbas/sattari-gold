@@ -213,7 +213,7 @@ function submitEditUser(el) {
             //     if (el.dataset.userId == data.user.id) {
             //         el.closest('.approvedUsers').querySelector('.fullNameList').textContent = data.user.name + ' ' + data.user.family
             //         el.closest('.approvedUsers').querySelector('.phoneNumberList').textContent = data.user.phoneNumber
-            //         el.closest('.approvedUsers').querySelector('.roleList').textContent = data.user.roles.length > 0 ? data.user.roles[0].name : 'بدون نقش'
+            //         el.closest('.approvedUsers').querySelector('.roleList').textContent = data.user.roles.length > 0 ? data.user.roles[0].name : 'کاربر عمومی'
             //         el.closest('.approvedUsers').querySelector('.nationalCodeList').textContent = data.user.nationalCode
             //         el.closest('.approvedUsers').querySelector('.isActiveList').querySelector('span').classList = `px-3 py-1.5 border-1 ` + (data.user.isActive == 1 ? ` bg-(--primary-dashboard)/20 text-(--primary-dashboard) border-(--primary-dashboard)` : `bg-(--danger-dashboard)/20 text-(--danger-dashboard) border-(--danger-dashboard)`) + ` rounded-md p-1 cursor-default`
             //         el.closest('.approvedUsers').querySelector('.isActiveList').querySelector('span').textContent = data.user.isActive == 1 ? 'فعال' : 'غیرفعال'

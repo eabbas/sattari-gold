@@ -269,20 +269,16 @@ class UserController extends Controller
             'password' => $request->password,
             'referral_code' => $code,
         ]);
+        user_role::create([
+            'user_id' => $user['id'],
+            'role_id' => 0
+        ]);
         Auth::login($user);
         return to_route('home')->with('success', "$user->name $user->family عزیز با موفقیت ثبت نام شدید لطفا منتظر تایید حسابتان از طرف مدیریت باشید.");
     }
 
-    public function adminSignup()
-    {
-        $logo = logo::first();
-        $roles = role::all();
-        return view('admin.user.signup', ['roles' => $roles, 'logo' => $logo]);
-    }
-
     public function adminStore(Request $request)
     {
-        // dd($request->all());
         $validated = $request->validate(
             [
                 'name' => ['required'],
@@ -357,9 +353,9 @@ class UserController extends Controller
         $logo = logo::first();
         $roles = role::all();
         $setting = transactionSetting::first();
-        foreach($users as $user){
+        foreach ($users as $user) {
             $user->lastDeal = null;
-            if(count($user->deals)){
+            if (count($user->deals)) {
                 $user->lastDeal = $user->deals()->latest()->first()->date;
             }
         }

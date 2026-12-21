@@ -16,7 +16,7 @@
                 </svg>
             </span>
 
-            <span class="text-sm font-medium text-[#29251F] in-fa">
+            <span class="text-sm font-bold text-[#29251F] in-fa">
                 {{ session('success') }}
             </span>
         </div>

@@ -138,7 +138,7 @@
                                     </td>
                                     <td class="px-4 py-4">
                                         <div class="flex items-center justify-center gap-2">
-                                            @can('access', ['message_edit'])
+                                            @can('access', [['message_edit']])
                                                 <button type="button" onclick="popup('open', '{{ $mess->id }}')"
                                                     aria-label="ویرایش پیام"
                                                     class="flex size-9 items-center justify-center rounded-lg border border-(--active)/30 bg-(--active)/5 text-(--active) transition hover:bg-(--active) hover:text-white">
@@ -149,7 +149,7 @@
                                                     </svg>
                                                 </button>
                                             @endcan
-                                            @can('access', ['message_delete'])
+                                            @can('access', [['message_delete']])
                                                 <a href="{{ route('message.delete', $mess->id) }}" aria-label="حذف پیام"
                                                     onclick="return confirm('از حذف این پیام اطمینان دارید؟')"
                                                     class="flex size-9 items-center justify-center rounded-lg border border-(--disactive)/30 bg-(--disactive)/5 text-(--disactive) transition hover:bg-(--disactive) hover:text-white">

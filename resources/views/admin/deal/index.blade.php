@@ -528,7 +528,7 @@
 
 
                                     @if ($deal->state == 'در انتظار')
-                                        @can('access', 'deal_confirm')
+                                        @can('access', [['deal_confirm']])
                                             @if ($time && $time->time)
                                                 <div class="transaction-status flex flex-col items-center gap-2"
                                                     data-deal-id="{{ $deal->id }}" data-duration="{{ $time->time }}"

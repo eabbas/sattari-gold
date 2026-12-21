@@ -73,7 +73,7 @@
 
                 </div>
 
-                <a href="{{ route('deal.create') }}"
+                <a href="{{ route('deal.create', [$user]) }}"
                     class="w-full sm:w-fit flex items-center justify-center gap-2 rounded-xl bg-[#B88A3B] px-5 py-3 text-xs md:text-sm font-bold text-white transition-all duration-200 hover:bg-[#9F742F]">
 
 

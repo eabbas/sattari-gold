@@ -147,6 +147,8 @@ window.hamburger_menu_dashboard = hamburger_menu_dashboard;
 
 const user_pup_up_item = document.getElementById('user_pup_up_item');
 
+const user_pop_up_arrow = document.getElementById('user_pop_up_arrow');
+
 const user_pup_up_item_colse = document.getElementById(
    'user_pup_up_item_colse'
 );
@@ -182,6 +184,8 @@ function user_pup_up(type) {
       );
 
       user_pup_up_item_colse.classList.add('visible', 'opacity-100');
+
+      user_pop_up_arrow.classList.add('rotate-180')
    } else {
       user_pup_up_item.classList.add(
          'invisible',
@@ -204,6 +208,8 @@ function user_pup_up(type) {
       );
 
       user_pup_up_item_colse.classList.remove('visible', 'opacity-100');
+
+      user_pop_up_arrow.classList.remove('rotate-180')
    }
 }
 

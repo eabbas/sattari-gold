@@ -76,10 +76,10 @@ function applyuserFilter() {
             let i = 0
             let j = 0
             data.users.forEach(user => {
-                
+
                 i++
                 if (user.isApproved == 1) {
-                    
+
                     let tr = document.createElement('tr')
 
                     tr.classList = 'bg-gray-100 text-xs lg:text-base approvedUsers'
@@ -101,7 +101,7 @@ function applyuserFilter() {
                         </td>
                         <td
                             class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa roleLits">
-                            ${user.roles.length > 0 ? user.roles[0].name : 'بدون نقش'}
+                            ${user.roles.length > 0 ? user.roles[0].name : 'کاربر عمومی'}
                         </td>
                         <td
                             class="border-1 border-(--border-dashboard) p-1 md:px-3 md:py-2 text-center in-fa lastDeal">
@@ -135,7 +135,7 @@ function applyuserFilter() {
                     html += `</td>
                         <td class="relative p-1 md:px-3 md:py-2 text-center user-tools-cell w-full grid grid-cols-2 gap-2">
                       
-                            <a href="${url+'user/profile/'+user.id}"
+                            <a href="${url + 'user/profile/' + user.id}"
                                 class="w-full text-(--primary-dashboard) border-1 border-(--primary-dashboard) rounded-md px-3 py-2 cursor-pointer flex justify-center items-center walletBtn">
                                 <svg class="w-[29px] h-[29px]" aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg" width="24" height="24"

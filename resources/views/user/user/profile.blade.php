@@ -206,7 +206,7 @@
                                 @if (count($user->roles) > 0)
                                     {{ $user->roles[0]['name'] }}
                                 @else
-                                    بدون نقش
+                                    کاربر عمومی
                                 @endif
                             </p>
 
