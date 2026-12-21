@@ -49,9 +49,23 @@
             </div>
 
             {{-- فیلترها --}}
-            <div class="m-3 md:m-4 rounded-xl border border-[#E7E2D9] bg-[#F8F5EF] p-3 md:p-4">
+             <div class="m-3 md:m-4 overflow-hidden rounded-xl border border-[#E7E2D9] bg-[#F8F5EF]">
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <button type="button" id="filterToggle" aria-expanded="false" aria-controls="filterPanel"
+                    class="flex w-full cursor-pointer items-center justify-between px-4 py-3 md:px-5 transition hover:bg-[#F2EDE3]">
+                    <span class="text-xs md:text-sm font-bold text-[#29251F]">فیلترهای جستجو</span>
+                    <svg id="filterArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        class="size-5 text-[#B88A3B] transition-transform duration-300">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
+
+                <div id="filterPanel" inert class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
+                    <div class="min-h-0 overflow-hidden">
+                        <div class="border-t border-[#E7E2D9] p-3 md:p-4">
+
+                            <!-- ⬇️ همون grid فیلترها، دقیقاً بدون تغییر -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
 
                     <fieldset
                         class="min-w-0 rounded-lg border border-[#E7E2D9] bg-white px-3 py-2 transition focus-within:border-[#B88A3B]">
@@ -143,6 +157,7 @@
                     </button>
                 </div>
             </div>
+                    </div>
 
             {{-- جدول --}}
             <div class="w-full overflow-x-auto px-3 md:px-4 pb-5">
@@ -442,5 +457,6 @@
     </div>
 
     <script src="{{ asset('assets/js/transaction.js') }}"></script>
+    <script src="{{ asset('assets/js/dropdownFilters.js') }}"></script>
 
 @endsection
