@@ -24,11 +24,11 @@ class CategoryController extends Controller
         $validated = $request->validate(
             [
                 'title' => ['required'],
-                'image' => ['max:100']
+                'image' => ['max:2048']
             ],
             [
                 'title.required' => 'پر کردن این فیلد الزامی است.',
-                'image.max' => 'حجم فایل نباید بیشتر از 100 کیلوبایت باشد',
+                'image.max' => 'حجم فایل نباید بیشتر از 2 مگابایت باشد',
             ]
         );
         if ($request['image']) {
@@ -89,11 +89,11 @@ class CategoryController extends Controller
         $validated = $request->validate(
             [
                 'title' => ['required'],
-                'image' => ['max:100'],
+                'image' => ['max:2048'],
             ],
             [
                 'title.required' => 'پر کردن این فیلد الزامی است.',
-                'image.max' => 'حجم فایل نباید بیشتر از 100 کیلوبایت باشد.',
+                'image.max' => 'حجم فایل نباید بیشتر از 2 مگابایت باشد.',
             ]
         );
         if (isset($request['removedImg'])) {

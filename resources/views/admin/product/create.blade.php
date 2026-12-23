@@ -109,7 +109,7 @@
                                     <span class="text-rose-500">*</span>
                                 </label>
 
-                                <select name="category_ids[]" id="category_ids" multiple size="5"
+                                <select name="category_ids[]" id="category_ids" multiple size="1"
                                     class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition-all focus:border-[#425A8B] focus:bg-white focus:ring-2 focus:ring-[#425A8B]/10">
 
                                     @foreach ($categories as $category)
