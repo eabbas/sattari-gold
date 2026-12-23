@@ -29,13 +29,13 @@ class ProductController extends Controller
                 'title' => ['required'],
                 // 'mainImage' => ['max:100'],
                 // 'gallery.*' => ['max:500'],
-                'category_ids' => ['required'],
+                // 'category_ids' => ['required'],
             ],
             [
                 'title.required' => 'پر کردن این فیلد الزامی است.',
                 // 'mainImage.max' => 'حجم فایل نباید بیشتر از 100 کیلوبایت باشد.',
                 // 'gallery.*.max' => 'حجم کل فایل ها نباید بیشتر از 500 کیلوبایت باشد.',
-                'category_ids.required' => 'پر کردن این فیلد الزامی است.',
+                // 'category_ids.required' => 'پر کردن این فیلد الزامی است.',
             ]
         );
         $product = product::create([
@@ -54,6 +54,14 @@ class ProductController extends Controller
                     'category_id' => $cat_id
                 ]);
             }
+        }
+        if(!isset($request['category_ids'])){
+            $category = category::where('title', 'بدون دسته بندی')->first();
+            category_product::create([
+                'product_id' => $product['id'],
+                'category_id' => $category->id
+            ]);
+
         }
         if (isset($request['attributes'])) {
             foreach ($request['attributes']['attribute_key'] as $index => $key) {

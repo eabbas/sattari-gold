@@ -71,7 +71,6 @@
                 </div>
             </div>
         @endif
-
         {{-- Price Bar --}}
         <div
             class="mt-8 w-11/12 rounded-2xl border border-[#eee3d3] bg-white p-2 shadow-[0_12px_35px_rgba(75,55,30,0.07)] lg:mt-12">
@@ -137,6 +136,40 @@
             </div>
         </div>
     </section>
+
+    {{-- Categories --}}
+    @if ($categories->isNotEmpty())
+        <section class="mx-auto w-full bg-white py-10 lg:py-14 2xl:container">
+            <div class="mx-auto w-11/12">
+
+                <div class="mb-8 flex flex-col items-center gap-2 text-center">
+                    <h2 class="text-lg font-bold text-gray-800 sm:text-2xl">دسته‌بندی‌ها</h2>
+                    <div class="h-1 w-14 rounded-full bg-[#d6ad60]"></div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8">
+                    @foreach ($categories as $category)
+                        <a href="{{ route('product.index', ['category' => $category->id]) }}"
+                            class="group flex w-[28%] flex-col items-center gap-3 sm:w-32 lg:w-36">
+
+                            <div
+                                class="aspect-square w-full overflow-hidden rounded-full border border-[#eadbc5] bg-[#faf7f2] p-1.5 shadow-[0_5px_20px_rgba(45,35,20,0.06)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#c3924d] group-hover:shadow-lg">
+
+                                <img src="{{ $category->image ? asset('storage/' . $category->image) : asset('assets/img/gold.webp') }}"
+                                    class="h-full w-full rounded-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    alt="{{ $category->title }}" loading="lazy">
+                            </div>
+
+                            <span
+                                class="text-center text-xs font-bold leading-6 text-gray-700 transition-colors group-hover:text-[#a56920] sm:text-sm">
+                                {{ $category->title }}
+                            </span>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     {{-- Introduction --}}
     <section
