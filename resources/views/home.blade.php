@@ -149,14 +149,12 @@
 
                 <div class="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8">
                     @foreach ($categories as $category)
-                        <a href="{{ route('product.index', ['category' => $category->id]) }}"
+                        <a href="{{ route('search.relatedProducts', [$category]) }}"
                             class="group flex w-[28%] flex-col items-center gap-3 sm:w-32 lg:w-36">
-
                             <div
-                                class="aspect-square w-full overflow-hidden rounded-full border border-[#eadbc5] bg-[#faf7f2] p-1.5 shadow-[0_5px_20px_rgba(45,35,20,0.06)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#c3924d] group-hover:shadow-lg">
-
-                                <img src="{{ $category->image ? asset('storage/' . $category->image) : asset('assets/img/gold.webp') }}"
-                                    class="h-full w-full rounded-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                class="aspect-square w-full overflow-hidden rounded-xl border border-[#eadbc5] bg-[#faf7f2] p-1.5 shadow-[0_5px_20px_rgba(45,35,20,0.06)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#c3924d] group-hover:shadow-lg">
+                                <img src="{{ $category->image ? asset('storage/' . $category->image) : asset('storage/default.jpg') }}"
+                                    class="h-full w-full rounded-lg object-cover transition-transform duration-500 group-hover:scale-105"
                                     alt="{{ $category->title }}" loading="lazy">
                             </div>
 
@@ -227,8 +225,8 @@
 
                     <svg class="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 24 24"
                         fill="none">
-                        <path d="M19 12H5m0 0 7-7m-7 7 7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
-                            stroke-linejoin="round" />
+                        <path d="M19 12H5m0 0 7-7m-7 7 7 7" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
 
                 </a>

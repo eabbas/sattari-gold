@@ -68,5 +68,12 @@ class LivePriceController extends Controller
                 return response()->json($url[12330]['rate'] * 10);
             }
         }
+        // برای زمانی که سایت مرجع سیگنال رو انتخاب کنه
+        if ($request->source_id == 3) {
+            $url = Http::post("https://signalpardazgroup.com/service/signalData@4.0.0/list", [['filterName' => 'gold_currency']]);
+            if ($url->successful()) {
+                return response()->json($url->json()['data']['gold']['data'][0]['close']);
+            }
+        }
     }
 }
