@@ -448,11 +448,11 @@
                                 <a href="{{ route('message.create') }}"
                                     class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('message.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">پیام‌ها</a>
                             @endcan
-                            @can('access', [['referenceSite_create']])
+                            {{-- @can('access', [['referenceSite_create']])
                                 <a href="{{ route('referenceSite.create') }}"
                                     class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('referenceSite.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">سایت‌های
                                     مرجع</a>
-                            @endcan
+                            @endcan --}}
                             @can('access', [['header']])
                                 <a href="{{ route('header.create') }}"
                                     class="min-h-10 rounded-lg px-3 py-2.5 text-xs transition hover:bg-[#f6f9f8] hover:text-[#16a37a] {{ Route::is('header.create') ? 'bg-[#e9f7f1] font-bold text-[#11845f]' : 'text-[#687681]' }}">تنظیمات
