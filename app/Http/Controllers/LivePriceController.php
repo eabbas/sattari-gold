@@ -7,6 +7,8 @@ use App\Models\logo;
 use App\Models\priceLine;
 use App\Models\referenceSites;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+use Log;
 
 class LivePriceController extends Controller
 {
@@ -49,5 +51,22 @@ class LivePriceController extends Controller
             ]
         );
         return redirect()->back()->with('success', 'قیمت با موفقیت ثبت شد.');
+    }
+    public function fetchPrice(Request $request)
+    {
+        // برای زمانی که سایت مرجع اتحادیه طلا فروشان رو انتخاب کنه
+        if ($request->source_id == 1) {
+            $response = Http::asForm()->post('https://www.estjt.ir/wp-admin/admin-ajax.php', ['action' => 'tablotala_timer']);
+            if ($response->successful()) {
+                return response()->json($response->json()['data']['IRG18']['value'] * 10);
+            }
+        }
+        // برای زمانی که سایت مرجع زرنید رو انتخاب کنه
+        if ($request->source_id == 2) {
+            $url = Http::get("https://zarneed.com/wp-json/mnswmc/v1/currency/9f8e7adfcdb7c395d33d08fcd968ade8");
+            if ($url->successful()) {
+                return response()->json($url[12330]['rate'] * 10);
+            }
+        }
     }
 }

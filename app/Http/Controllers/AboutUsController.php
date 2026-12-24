@@ -10,7 +10,6 @@ use App\Models\aboutUsGallery;
 use App\Models\logo;
 use Illuminate\Support\Facades\Storage;
 use DB;
-use Log;
 
 
 class AboutUsController extends Controller{

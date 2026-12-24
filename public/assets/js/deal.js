@@ -221,7 +221,7 @@ function selectPercent(button) {
 }
 
 function showError(message = '') {
-    inputError.textContent = message;
+    inputError.innerHTML = message;
     inputError.classList.toggle('hidden', !message);
 }
 
@@ -264,7 +264,7 @@ function validateDeal(amount, weight) {
     }
 
     if (currentAction === 'buy' && amount > userWalletBalance) {
-        showError('موجودی کیف پول شما برای این معامله کافی نیست.');
+        showError(`موجودی کیف پول شما برای این معامله کافی نیست. <a href="${walletRoute}" class="text-green-400 font-bold hover:underline">افزایش موجودی</a>`);
         updateSubmitButton(false);
         return false;
     }

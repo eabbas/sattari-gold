@@ -15,7 +15,6 @@ use Hekmatinasser\Verta\Verta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Log;
 
 class OrdersController extends Controller
 {
@@ -161,8 +160,6 @@ class OrdersController extends Controller
         // }
 
         $order->save();
-
-        // Log::info($order);
 
         $order->load('state');
 

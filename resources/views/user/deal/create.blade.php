@@ -990,7 +990,9 @@
 
         };
     </script>
-
+    <script>
+        let walletRoute = "{{ route('wallet.wallet', [$user]) }}"
+    </script>
     <script src="{{ asset('assets/js/deal.js') }}"></script>
 
 @endsection
