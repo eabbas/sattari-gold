@@ -6,7 +6,7 @@
 
     @if (session('success'))
         <div
-            class="fixed top-5 right-5 z-[999999] flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-bold text-emerald-700 shadow-lg transition-all duration-300">
+            class="modal fixed top-5 right-5 z-[999999] flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-bold text-emerald-700 shadow-lg transition-all duration-300">
             <span class="flex size-7 items-center justify-center rounded-full bg-emerald-100">✓</span>
             {{ session('success') }}
         </div>
