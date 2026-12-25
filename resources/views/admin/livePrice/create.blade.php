@@ -135,19 +135,13 @@
 
                             <select id="referenceSource" name="reference_source"
                                 class="h-[46px] w-full min-w-0 cursor-pointer rounded-[9px] border border-[#EAE7E1] bg-[#FAF9F7] px-[13px] text-[13px] text-[#29251F] outline-none transition duration-200 focus:border-[#D6AD60] focus:bg-white focus:ring-[3px] focus:ring-[#D6AD60]/10">
-
                                 <option value="">انتخاب سایت مرجع</option>
-
                                 @foreach ($sites as $site)
                                     <option value="{{ $site->id }}" data-url="{{ $site->address }}"
-                                        data-price="{{ 72500000 + ($loop->iteration - 1) * 100000 }}"
                                         @selected($price?->referenceSite_id == $site->id)>
-
                                         {{ $site->title }}
-
                                     </option>
                                 @endforeach
-
                             </select>
 
                             <button type="button" id="fetchPriceBtn"
@@ -473,267 +467,270 @@
         </div>
 
     </div>
+    {{-- loader --}}
+    <div id="loader"
+        class="w-full h-full bg-black/50 fixed top-0 right-0 z-999 flex items-center justify-center transition-all duration-300 invisible opacity-0">
+        <div class="p-5 bg-white shadow-xl rounded-lg flex flex-col items-center gap-10">
+            <span
+                class="w-15 md:w-20 h-15 md:h-20 animate-spin rounded-full border-4 border-yellow-100 border-t-yellow-600"></span>
+            <p class="text-gray-600 font-bold text-sm md:text-xl">در حال بارگذاری لطفا شکیبا باشید....</p>
+        </div>
+    </div>
+    {{-- loader --}}
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            const getElement = id => document.getElementById(id);
 
-            const $ = id => document.getElementById(id);
-
-            const form = $('priceForm');
-
+            const form = getElement('priceForm');
             const modeInputs = document.querySelectorAll('[name="update_mode"]');
-
             const differenceInputs = document.querySelectorAll('[name="difference_type"]');
 
-            const manualSection = $('manualSection');
+            const manualSection = getElement('manualSection');
+            const automaticSection = getElement('automaticSection');
 
-            const automaticSection = $('automaticSection');
+            const manualPrice = getElement('manualPrice');
+            const manualPriceToman = getElement('manualPriceToman');
 
-            const manualPrice = $('manualPrice');
+            const referenceSource = getElement('referenceSource');
+            const referencePrice = getElement('referencePrice');
+            const referencePriceToman = getElement('referencePriceToman');
+            const referenceStatus = getElement('referenceStatus');
 
-            const manualPriceToman = $('manualPriceToman');
+            const fetchButton = getElement('fetchPriceBtn');
+            const fetchButtonText = getElement('fetchButtonText');
+            const fetchMessage = getElement('fetchMessage');
 
-            const referenceSource = $('referenceSource');
+            const buyDifference = getElement('buyDifference');
+            const sellDifference = getElement('sellDifference');
 
-            const referencePrice = $('referencePrice');
+            const buyDifferenceAmount = getElement('buyDifferenceAmount');
+            const sellDifferenceAmount = getElement('sellDifferenceAmount');
 
-            const referencePriceToman = $('referencePriceToman');
+            const buyFinalPrice = getElement('buyFinalPrice');
+            const sellFinalPrice = getElement('sellFinalPrice');
 
-            const referenceStatus = $('referenceStatus');
+            const buyDifferenceValue = getElement('buyDifferenceValue');
+            const sellDifferenceValue = getElement('sellDifferenceValue');
 
-            const fetchButton = $('fetchPriceBtn');
-
-            const fetchButtonText = $('fetchButtonText');
-
-            const fetchMessage = $('fetchMessage');
-
-            const buyDifference = $('buyDifference');
-
-            const sellDifference = $('sellDifference');
-
-            const buyDifferenceValue = $('buyDifferenceValue');
-
-            const sellDifferenceValue = $('sellDifferenceValue');
-
-            const sellDifferenceAmount = $('sellDifferenceAmount');
-
-            const buyDifferenceAmount = $('buyDifferenceAmount');
-
-            const sellFinalPrice = $('sellFinalPrice');
-
-            const buyFinalPrice = $('buyFinalPrice');
-
-            const priceHidden = $('price');
-
-            const saveMessage = $('saveMessage');
+            const priceHidden = getElement('price');
+            const saveMessage = getElement('saveMessage');
 
             const numberFormatter = new Intl.NumberFormat('en-US');
 
-            const lineValue = Number(@json($line?->line_value ?? 0));
-
             let currentMode = @json($price?->update_mode ?? 'manual');
-
             let differenceType = @json($price?->difference_type ?? 'line');
 
-            let manualPriceValue = currentMode === 'manual' ?
+            const lineValue = Number(@json($line?->line_value ?? 0));
 
-                @json((string) ($price?->price ?? '')) : '';
+            let manualPriceValue = currentMode === 'manual' ?
+                @json((string) ($price?->price ?? '')) :
+                '';
 
             let automaticPriceValue = currentMode === 'automatic' ?
-
-                Number(@json($price?->price ?? 0)) : null;
+                Number(@json($price?->price ?? 0)) :
+                null;
 
             let buyLineDifference = differenceType === 'line' ?
-
-                Number(@json($price?->buy_difference ?? 0)) : 0;
+                Number(@json($price?->buy_difference ?? 0)) :
+                0;
 
             let sellLineDifference = differenceType === 'line' ?
-
-                Number(@json($price?->sell_difference ?? 0)) : 0;
+                Number(@json($price?->sell_difference ?? 0)) :
+                0;
 
             let buyPercentDifference = differenceType === 'percent' ?
-
-                Number(@json($price?->buy_difference ?? 0)) : 0;
+                Number(@json($price?->buy_difference ?? 0)) :
+                0;
 
             let sellPercentDifference = differenceType === 'percent' ?
+                Number(@json($price?->sell_difference ?? 0)) :
+                0;
 
-                Number(@json($price?->sell_difference ?? 0)) : 0;
+            const fetchedPrices = {};
 
-            const fetchedPrices = currentMode === 'automatic' && referenceSource.value ? {
+            const fetchPriceUrl = "{{ route('price.fetchPrice') }}";
 
-                [referenceSource.value]: automaticPriceValue
+            let requestController = null;
 
-            } : {};
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                }
+            });
 
+            // مدیریت لودر
+            function loader(state) {
+                const loaderElement = getElement('loader');
+
+                if (state === 'open') {
+                    loaderElement.classList.remove('invisible', 'opacity-0');
+                }
+
+                if (state === 'close') {
+                    loaderElement.classList.add('invisible', 'opacity-0');
+                }
+            }
+
+            // تبدیل اعداد فارسی و عربی به انگلیسی
             function toEnglishNumber(value) {
-
                 return String(value)
-
                     .replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))
-
                     .replace(/[٠-٩]/g, digit => '٠١٢٣٤٥٦٧٨٩'.indexOf(digit));
-
             }
 
+            // تبدیل مقدار به عدد
             function getPriceNumber(value) {
+                const cleaned = toEnglishNumber(value)
+                    .replace(/,/g, '')
+                    .replace(/[^\d]/g, '');
 
-                return Number(toEnglishNumber(value).replace(/[^\d]/g, '')) || 0;
-
+                return Number(cleaned) || 0;
             }
 
+            // فرمت عدد با جداکننده هزارگان
             function formatNumber(value) {
-
                 const number = Number(value);
 
-                return Number.isFinite(number) ? numberFormatter.format(number) : '';
+                if (!Number.isFinite(number)) {
+                    return '';
+                }
 
+                return numberFormatter.format(number);
             }
 
+            // فرمت ورودی قیمت
             function formatPriceInput(input) {
-
                 const number = getPriceNumber(input.value);
 
                 input.value = number ? formatNumber(number) : '';
 
                 return number;
-
             }
 
+            // نمایش معادل تومان
             function updateTomanEquivalent(element, rialValue) {
-
                 const rial = Number(rialValue);
 
                 if (!Number.isFinite(rial) || rial <= 0) {
-
                     element.textContent = '';
-
                     return;
-
                 }
 
                 element.textContent = `${Math.floor(rial / 10).num2persian()} تومان`;
-
             }
 
+            // نمایش پیام
             function showMessage(element, message, success = false) {
-
                 element.textContent = message;
-
                 element.classList.remove('hidden');
-
                 element.style.color = success ? '#16A34A' : '#DC2626';
-
             }
 
+            // مخفی کردن پیام
             function hideMessage(element) {
-
                 element.classList.add('hidden');
-
             }
 
+            // دریافت قیمت فعال
             function getActivePrice() {
-
-                return currentMode === 'manual' ?
-
-                    getPriceNumber(manualPriceValue) :
-
-                    Number(automaticPriceValue) || 0;
-
-            }
-
-            function getBuyDifference() {
-
-                return differenceType === 'line' ?
-
-                    buyLineDifference : buyPercentDifference;
-
-            }
-
-            function getSellDifference() {
-
-                return differenceType === 'line' ?
-
-                    sellLineDifference : sellPercentDifference;
-
-            }
-
-            function getDifferenceText(value) {
-
-                return `${value > 0 ? '+' : ''}${value} ${differenceType === 'line' ? 'خط' : '%'}`;
-
-            }
-
-            // Calculate Rial difference
-
-            function getDifferenceAmount(value) {
-
-                const basePrice = getActivePrice();
-
-                if (differenceType === 'percent') {
-
-                    return Math.round(basePrice * value / 100);
-
+                if (currentMode === 'manual') {
+                    return getPriceNumber(manualPriceValue);
                 }
 
-                return Math.round(value * lineValue);
-
+                return Number(automaticPriceValue) || 0;
             }
 
-            // Update final buy and sell prices
+            // دریافت اختلاف خرید
+            function getBuyDifference() {
+                if (differenceType === 'line') {
+                    return buyLineDifference;
+                }
 
+                return buyPercentDifference;
+            }
+
+            // دریافت اختلاف فروش
+            function getSellDifference() {
+                if (differenceType === 'line') {
+                    return sellLineDifference;
+                }
+
+                return sellPercentDifference;
+            }
+
+            // تغییر رنگ ورودی بر اساس مقدار
+            function updateDifferenceColor(input, value) {
+                input.classList.remove(
+                    'text-[#26834A]',
+                    'text-[#DC5555]',
+                    'text-[#78716C]'
+                );
+
+                if (value > 0) {
+                    input.classList.add('text-[#26834A]');
+                } else if (value < 0) {
+                    input.classList.add('text-[#DC5555]');
+                } else {
+                    input.classList.add('text-[#78716C]');
+                }
+            }
+
+            // تغییر رنگ هر دو ورودی
+            function updateDifferenceColors() {
+                updateDifferenceColor(buyDifference, getBuyDifference());
+                updateDifferenceColor(sellDifference, getSellDifference());
+            }
+
+            // محاسبه و نمایش مبلغ اختلاف و قیمت نهایی
             function updateFinalPrices() {
-
                 const basePrice = getActivePrice();
+
+                const buyDifference = getBuyDifference();
+                const sellDifference = getSellDifference();
 
                 if (!basePrice || basePrice <= 0) {
-
-                    sellDifferenceAmount.textContent = '---';
                     buyDifferenceAmount.textContent = '---';
-                    sellFinalPrice.textContent = '---';
+                    sellDifferenceAmount.textContent = '---';
                     buyFinalPrice.textContent = '---';
-                    [sellDifferenceAmount, buyDifferenceAmount].forEach(element => {
-                        element.classList.remove('text-[#26834A]', 'text-[#DC5555]');
-                        element.classList.add('text-[#78716C]');
-                    });
-                    return;
+                    sellFinalPrice.textContent = '---';
 
+                    return;
                 }
 
-                const sellAmount = getDifferenceAmount(getSellDifference());
+                let buyAmount = 0;
+                let sellAmount = 0;
 
-                const buyAmount = getDifferenceAmount(getBuyDifference());
-
-                const finalSellPrice = basePrice + sellAmount;
+                if (differenceType === 'line') {
+                    buyAmount = buyDifference * lineValue;
+                    sellAmount = sellDifference * lineValue;
+                } else {
+                    buyAmount = basePrice * buyDifference / 100;
+                    sellAmount = basePrice * sellDifference / 100;
+                }
 
                 const finalBuyPrice = basePrice + buyAmount;
+                const finalSellPrice = basePrice + sellAmount;
 
-                const formatDifference = value => {
-
+                // نمایش مبلغ اختلاف همراه با علامت مثبت و منفی
+                function formatDifferenceAmount(value) {
                     const sign = value > 0 ? '+' : '';
-                    return `${sign}${formatNumber(value)} ریال`;
 
-                };
+                    return `${sign}${formatNumber(Math.round(value))} ریال`;
+                }
 
-                const updateSignColor = (element, value) => {
-                    element.classList.remove('text-[#26834A]', 'text-[#DC5555]', 'text-[#78716C]');
-                    element.classList.add(
-                        value > 0 ? 'text-[#26834A]' :
-                        value < 0 ? 'text-[#DC5555]' :
-                        'text-[#78716C]'
-                    );
-                };
+                buyDifferenceAmount.textContent = formatDifferenceAmount(buyAmount);
+                sellDifferenceAmount.textContent = formatDifferenceAmount(sellAmount);
 
-                sellDifferenceAmount.textContent = formatDifference(sellAmount);
-                buyDifferenceAmount.textContent = formatDifference(buyAmount);
-                updateSignColor(sellDifferenceAmount, sellAmount);
-                updateSignColor(buyDifferenceAmount, buyAmount);
+                buyFinalPrice.textContent = `${formatNumber(Math.round(finalBuyPrice))} ریال`;
+                sellFinalPrice.textContent = `${formatNumber(Math.round(finalSellPrice))} ریال`;
 
-                sellFinalPrice.textContent = `${formatNumber(finalSellPrice)} ریال`;
-
-                buyFinalPrice.textContent = `${formatNumber(finalBuyPrice)} ریال`;
-
+                // رنگ مبلغ اختلاف
+                updateDifferenceColor(buyDifferenceAmount, buyAmount);
+                updateDifferenceColor(sellDifferenceAmount, sellAmount);
             }
 
+            // بروزرسانی ورودی‌ها، مقادیر مخفی و محاسبات
             function updateDifferenceDisplay() {
                 const buy = getBuyDifference();
                 const sell = getSellDifference();
@@ -744,440 +741,445 @@
                 buyDifferenceValue.value = buy;
                 sellDifferenceValue.value = sell;
 
-                [buyDifference, sellDifference].forEach((input, index) => {
-                    const value = index === 0 ? buy : sell;
-
-                    input.classList.remove(
-                        'text-[#26834A]',
-                        'text-[#DC5555]',
-                        'text-[#78716C]'
-                    );
-
-                    input.classList.add(
-                        value > 0 ? 'text-[#26834A]' :
-                        value < 0 ? 'text-[#DC5555]' :
-                        'text-[#78716C]'
-                    );
-                });
-
+                updateDifferenceColors();
                 updateFinalPrices();
             }
 
-            function updateHiddenPrice() {
-
-                priceHidden.value = getActivePrice() || '';
-
-            }
-
-            function updateReferenceStatus(message, success = false) {
-
-                referenceStatus.className =
-
-                    `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-[9px] py-[5px] text-[11px] font-bold ${success ? 'bg-green-100 text-green-700' : 'bg-stone-100 text-stone-500'}`;
-
-                referenceStatus.innerHTML =
-
-                    `<span class="size-1.5 rounded-full ${success ? 'bg-green-500' : 'bg-stone-400'}"></span>${message}`;
-
-            }
-
-            function displayReferencePrice(value) {
-
-                referencePrice.textContent = value ? formatNumber(value) : '---';
-
-                updateTomanEquivalent(referencePriceToman, value);
-
-            }
-
-            function changeMode(mode) {
-
-                currentMode = mode;
-
-                manualSection.classList.toggle('hidden', mode !== 'manual');
-
-                automaticSection.classList.toggle('hidden', mode !== 'automatic');
-
-                updateHiddenPrice();
-
-                updateDifferenceDisplay();
-
-                hideMessage(saveMessage);
-
-            }
-
-            // Change update mode
-
-            modeInputs.forEach(input => {
-
-                input.addEventListener('change', function() {
-
-                    if (this.checked) changeMode(this.value);
-
-                });
-
-            });
-
-            // Manual price input
-
-            manualPrice.addEventListener('input', function() {
-
-                formatPriceInput(this);
-
-                manualPriceValue = this.value;
-
-                updateTomanEquivalent(
-
-                    manualPriceToman,
-
-                    getPriceNumber(this.value)
-
-                );
-
-                updateHiddenPrice();
-
-                updateDifferenceDisplay();
-
-                hideMessage(saveMessage);
-
-            });
-
-            // Change difference type
-
-            differenceInputs.forEach(input => {
-
-                input.addEventListener('change', function() {
-
-                    if (!this.checked) return;
-
-                    differenceType = this.value;
-
-                    $('line_price').classList.toggle(
-
-                        'hidden',
-
-                        differenceType === 'percent'
-
-                    );
-
-                    updateDifferenceDisplay();
-
-                    hideMessage(saveMessage);
-
-                });
-
-            });
-
-            // Change reference website
-
-            referenceSource.addEventListener('change', function() {
-
-                const sourceId = this.value;
-
-                hideMessage(fetchMessage);
-
-                automaticPriceValue = null;
-
-                if (!sourceId) {
-
-                    displayReferencePrice(null);
-
-                    updateReferenceStatus('هنوز دریافت نشده');
-
-                    updateHiddenPrice();
-
-                    updateDifferenceDisplay();
-
-                    return;
-
-                }
-
-                if (Object.prototype.hasOwnProperty.call(fetchedPrices, sourceId)) {
-
-                    automaticPriceValue = fetchedPrices[sourceId];
-
-                    displayReferencePrice(automaticPriceValue);
-
-                    updateReferenceStatus('دریافت موفق', true);
-
-                } else {
-
-                    displayReferencePrice(null);
-
-                    updateReferenceStatus('آماده دریافت');
-
-                }
-
-                updateHiddenPrice();
-
-                updateDifferenceDisplay();
-
-            });
-
-            // Fetch price
-
-            fetchButton.addEventListener('click', function() {
-
-                const sourceId = referenceSource.value;
-
-                const selectedOption = referenceSource.options[
-
-                    referenceSource.selectedIndex
-
-                ];
-
-                hideMessage(fetchMessage);
-
-                if (!sourceId) {
-
-                    showMessage(fetchMessage, 'ابتدا سایت مرجع را انتخاب کنید.');
-
-                    return;
-
-                }
-
-                const testPrice = Number(selectedOption.dataset.price);
-
-                if (!testPrice || testPrice <= 0) {
-
-                    showMessage(fetchMessage, 'برای این سایت قیمت آزمایشی تعریف نشده است.');
-
-                    return;
-
-                }
-
-                fetchButton.disabled = true;
-
-                fetchButtonText.textContent = 'در حال دریافت...';
-
-                setTimeout(() => {
-
-                    automaticPriceValue = testPrice;
-
-                    fetchedPrices[sourceId] = testPrice;
-
-                    displayReferencePrice(testPrice);
-
-                    updateReferenceStatus('دریافت موفق', true);
-
-                    updateHiddenPrice();
-
-                    updateDifferenceDisplay();
-
-                    showMessage(
-
-                        fetchMessage,
-
-                        `قیمت آزمایشی ${selectedOption.text.trim()} با موفقیت دریافت شد.`,
-
-                        true
-
-                    );
-
-                    fetchButton.disabled = false;
-
-                    fetchButtonText.textContent = 'دریافت مجدد قیمت';
-
-                }, 700);
-
-            });
-
-            // Increase and decrease differences
-
-            document.querySelectorAll('.price-adjust').forEach(button => {
-
-                button.addEventListener('click', function() {
-
-                    const target = this.dataset.target;
-
-                    const amount = this.dataset.action === 'increase' ? 1 : -1;
-
-                    if (target === 'buyDifference') {
-
-                        if (differenceType === 'line') {
-
-                            buyLineDifference += amount;
-
-                        } else {
-
-                            buyPercentDifference += amount;
-
-                        }
-
-                    } else if (target === 'sellDifference') {
-
-                        if (differenceType === 'line') {
-
-                            sellLineDifference += amount;
-
-                        } else {
-
-                            sellPercentDifference += amount;
-
-                        }
-
-                    }
-
-                    updateDifferenceDisplay();
-
-                    hideMessage(saveMessage);
-
-                });
-
-            });
-
-            // Direct input for differences
-            function handleDifferenceInput(input, type) {
+            // دریافت مقدار اختلاف از ورودی
+            function updateDifferenceFromInput(input, type) {
                 let value = toEnglishNumber(input.value);
 
                 // حذف کاراکترهای غیرمجاز
                 value = value.replace(/[^\d.-]/g, '');
 
-                // مدیریت علامت منفی
+                // تشخیص منفی بودن عدد
                 const isNegative = value.startsWith('-');
+
                 value = value.replace(/-/g, '');
 
                 // مدیریت اعشار
                 const parts = value.split('.');
-                value = parts[0] + (parts.length > 1 ? '.' + parts.slice(1).join('') : '');
+
+                value = parts[0];
+
+                if (parts.length > 1) {
+                    value += '.' + parts.slice(1).join('');
+                }
 
                 if (isNegative) {
                     value = '-' + value;
                 }
 
+                // حفظ امکان تایپ علامت منفی و اعشار
                 input.value = value;
 
-                // امکان تایپ علامت منفی قبل از عدد
-                const number = value === '-' || value === '' || value === '.' || value === '-.' ?
-                    0 :
-                    Number(value);
+                let number = 0;
 
-                if (!Number.isFinite(number)) return;
+                if (
+                    value !== '' &&
+                    value !== '-' &&
+                    value !== '.' &&
+                    value !== '-.'
+                ) {
+                    number = Number(value);
+                }
 
+                if (!Number.isFinite(number)) {
+                    number = 0;
+                }
+
+                // ذخیره مقدار در متغیر مربوطه
                 if (type === 'buy') {
                     if (differenceType === 'line') {
                         buyLineDifference = number;
                     } else {
                         buyPercentDifference = number;
                     }
+
+                    buyDifferenceValue.value = number;
                 } else {
                     if (differenceType === 'line') {
                         sellLineDifference = number;
                     } else {
                         sellPercentDifference = number;
                     }
+
+                    sellDifferenceValue.value = number;
                 }
 
-                // بروزرسانی مقادیر ارسالی به بک‌اند
-                buyDifferenceValue.value = getBuyDifference();
-                sellDifferenceValue.value = getSellDifference();
-
-                // بروزرسانی رنگ اعداد
-                [buyDifference, sellDifference].forEach((element, index) => {
-                    const currentValue = index === 0 ?
-                        getBuyDifference() :
-                        getSellDifference();
-
-                    element.classList.remove(
-                        'text-[#26834A]',
-                        'text-[#DC5555]',
-                        'text-[#78716C]'
-                    );
-
-                    element.classList.add(
-                        currentValue > 0 ? 'text-[#26834A]' :
-                        currentValue < 0 ? 'text-[#DC5555]' :
-                        'text-[#78716C]'
-                    );
-                });
-
+                // بروزرسانی رنگ هر دو ورودی و محاسبات
+                updateDifferenceColors();
                 updateFinalPrices();
+
                 hideMessage(saveMessage);
             }
 
+            // بروزرسانی فیلد مخفی قیمت
+            function updateHiddenPrice() {
+                priceHidden.value = getActivePrice() || '';
+                updateFinalPrices();
+            }
+
+            // بروزرسانی وضعیت دریافت قیمت
+            function updateReferenceStatus(message, success = false) {
+                referenceStatus.className = `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-[9px] py-[5px] text-[11px] font-bold ${
+            success
+                ? 'bg-green-100 text-green-700'
+                : 'bg-stone-100 text-stone-500'
+        }`;
+
+                referenceStatus.innerHTML = `
+            <span class="size-1.5 rounded-full ${
+                success ? 'bg-green-500' : 'bg-stone-400'
+            }"></span>
+            ${message}
+        `;
+            }
+
+            // نمایش قیمت دریافت‌شده
+            function displayReferencePrice(value) {
+                referencePrice.textContent = value ? formatNumber(value) : '---';
+                updateTomanEquivalent(referencePriceToman, value);
+            }
+
+            // تغییر روش بروزرسانی قیمت
+            function changeMode(mode) {
+                currentMode = mode;
+
+                manualSection.classList.toggle('hidden', mode !== 'manual');
+                automaticSection.classList.toggle('hidden', mode !== 'automatic');
+
+                updateHiddenPrice();
+                hideMessage(saveMessage);
+            }
+
+            // انتخاب روش دستی یا اتوماتیک
+            modeInputs.forEach(function(input) {
+                input.addEventListener('change', function() {
+                    if (this.checked) {
+                        changeMode(this.value);
+                    }
+                });
+            });
+
+            // تغییر قیمت دستی
+            manualPrice.addEventListener('input', function() {
+                formatPriceInput(this);
+
+                manualPriceValue = this.value;
+
+                updateTomanEquivalent(
+                    manualPriceToman,
+                    getPriceNumber(this.value)
+                );
+
+                updateHiddenPrice();
+                hideMessage(saveMessage);
+            });
+
+            // تغییر نوع اختلاف قیمت
+            differenceInputs.forEach(function(input) {
+                input.addEventListener('change', function() {
+                    if (!this.checked) {
+                        return;
+                    }
+
+                    differenceType = this.value;
+
+                    getElement('line_price').classList.toggle(
+                        'hidden',
+                        differenceType === 'percent'
+                    );
+
+                    updateDifferenceDisplay();
+                    hideMessage(saveMessage);
+                });
+            });
+
+            // تغییر سایت مرجع
+            referenceSource.addEventListener('change', function() {
+                const sourceId = this.value;
+
+                hideMessage(fetchMessage);
+
+                // لغو درخواست قبلی
+                if (requestController) {
+                    requestController.abort();
+                    requestController = null;
+                }
+
+                automaticPriceValue = null;
+
+                if (!sourceId) {
+                    displayReferencePrice(null);
+                    updateReferenceStatus('هنوز دریافت نشده');
+                    updateHiddenPrice();
+
+                    return;
+                }
+
+                if (Object.prototype.hasOwnProperty.call(fetchedPrices, sourceId)) {
+                    automaticPriceValue = fetchedPrices[sourceId];
+
+                    displayReferencePrice(automaticPriceValue);
+                    updateReferenceStatus('دریافت موفق', true);
+                } else {
+                    displayReferencePrice(null);
+                    updateReferenceStatus('آماده دریافت');
+                }
+
+                updateHiddenPrice();
+            });
+
+            // دریافت قیمت از سایت مرجع با Ajax
+            function fetchReferencePrice() {
+                // لغو درخواست قبلی
+                if (requestController) {
+                    requestController.abort();
+                    requestController = null;
+                }
+
+                const sourceId = referenceSource.value;
+
+                const selectedOption = referenceSource.options[
+                    referenceSource.selectedIndex
+                ];
+
+                hideMessage(fetchMessage);
+
+                if (!sourceId) {
+                    displayReferencePrice(null);
+                    updateReferenceStatus('هنوز دریافت نشده');
+
+                    showMessage(
+                        fetchMessage,
+                        'ابتدا سایت مرجع را انتخاب کنید.'
+                    );
+
+                    loader('close');
+
+                    return;
+                }
+
+                fetchButton.disabled = true;
+                fetchButtonText.textContent = 'در حال دریافت...';
+
+                updateReferenceStatus('در حال دریافت...');
+
+                const currentRequest = $.ajax({
+                    url: fetchPriceUrl,
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        source_id: sourceId,
+                        source_url: selectedOption.dataset.url || ''
+                    },
+
+                    success: function(data) {
+                        loader('close');
+
+                        if (data.success === false) {
+                            automaticPriceValue = null;
+
+                            displayReferencePrice(null);
+                            updateReferenceStatus('دریافت ناموفق');
+
+                            updateHiddenPrice();
+
+                            showMessage(
+                                fetchMessage,
+                                data.message || 'دریافت قیمت ناموفق بود.'
+                            );
+
+                            fetchButtonText.textContent = 'تلاش مجدد';
+
+                            return;
+                        }
+
+                        const receivedPrice = getPriceNumber(data);
+
+                        if (receivedPrice <= 0) {
+                            automaticPriceValue = null;
+
+                            displayReferencePrice(null);
+                            updateReferenceStatus('دریافت ناموفق');
+
+                            updateHiddenPrice();
+
+                            showMessage(
+                                fetchMessage,
+                                'قیمت معتبری از سایت مرجع دریافت نشد.'
+                            );
+
+                            fetchButtonText.textContent = 'تلاش مجدد';
+
+                            return;
+                        }
+
+                        automaticPriceValue = receivedPrice;
+                        fetchedPrices[sourceId] = receivedPrice;
+
+                        displayReferencePrice(receivedPrice);
+                        updateReferenceStatus('دریافت موفق', true);
+
+                        updateHiddenPrice();
+
+                        showMessage(
+                            fetchMessage,
+                            'قیمت ' + selectedOption.text.trim() + ' با موفقیت دریافت شد.',
+                            true
+                        );
+
+                        fetchButtonText.textContent = 'دریافت مجدد قیمت';
+                    },
+
+                    error: function(xhr, status) {
+                        loader('close');
+
+                        if (status === 'abort') {
+                            return;
+                        }
+
+                        automaticPriceValue = null;
+
+                        displayReferencePrice(null);
+                        updateReferenceStatus('دریافت ناموفق');
+
+                        updateHiddenPrice();
+
+                        let errorMessage = 'خطا در دریافت قیمت.';
+
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+
+                        showMessage(fetchMessage, errorMessage);
+
+                        fetchButtonText.textContent = 'تلاش مجدد';
+                    },
+
+                    complete: function() {
+                        if (requestController === currentRequest) {
+                            fetchButton.disabled = false;
+                            requestController = null;
+                        }
+                    }
+                });
+
+                requestController = currentRequest;
+            }
+
+            // کلیک روی دکمه دریافت قیمت
+            fetchButton.addEventListener('click', function() {
+                loader('open');
+                fetchReferencePrice();
+            });
+
+            // افزایش و کاهش اختلاف قیمت
+            document.querySelectorAll('.price-adjust').forEach(function(button) {
+                button.addEventListener('click', function() {
+                    const target = this.dataset.target;
+
+                    const amount = this.dataset.action === 'increase' ? 1 : -1;
+
+                    if (target === 'buyDifference') {
+                        if (differenceType === 'line') {
+                            buyLineDifference += amount;
+                        } else {
+                            buyPercentDifference += amount;
+                        }
+                    } else if (target === 'sellDifference') {
+                        if (differenceType === 'line') {
+                            sellLineDifference += amount;
+                        } else {
+                            sellPercentDifference += amount;
+                        }
+                    }
+
+                    // استفاده از همان تابع بروزرسانی ورودی‌ها
+                    updateDifferenceDisplay();
+
+                    hideMessage(saveMessage);
+                });
+            });
+
+            // تغییر اختلاف خرید با تایپ مستقیم
             buyDifference.addEventListener('input', function() {
-                handleDifferenceInput(this, 'buy');
+                updateDifferenceFromInput(this, 'buy');
             });
 
+            // تغییر اختلاف فروش با تایپ مستقیم
             sellDifference.addEventListener('input', function() {
-                handleDifferenceInput(this, 'sell');
+                updateDifferenceFromInput(this, 'sell');
             });
 
-            // Submit form
+            // مرتب‌سازی مقدار ورودی بعد از خروج از آن
+            buyDifference.addEventListener('blur', function() {
+                updateDifferenceDisplay();
+            });
 
+            sellDifference.addEventListener('blur', function() {
+                updateDifferenceDisplay();
+            });
+
+            // اعتبارسنجی فرم قبل از ثبت
             form.addEventListener('submit', function(event) {
-
                 hideMessage(saveMessage);
 
                 const price = getActivePrice();
 
                 if (!price || price <= 0) {
-
                     event.preventDefault();
 
                     showMessage(
-
                         saveMessage,
-
                         currentMode === 'manual' ?
-
                         'لطفاً قیمت مظنه را وارد کنید.' :
-
                         'ابتدا قیمت را از سایت مرجع دریافت کنید.'
-
                     );
 
                     return;
-
                 }
 
                 if (currentMode === 'automatic') {
-
                     const sourceId = referenceSource.value;
 
                     if (!sourceId) {
-
                         event.preventDefault();
 
-                        showMessage(saveMessage, 'لطفاً سایت مرجع را انتخاب کنید.');
+                        showMessage(
+                            saveMessage,
+                            'لطفاً سایت مرجع را انتخاب کنید.'
+                        );
 
                         return;
-
                     }
 
                     if (
-
                         !Object.prototype.hasOwnProperty.call(fetchedPrices, sourceId) ||
-
                         automaticPriceValue === null
-
                     ) {
-
                         event.preventDefault();
 
-                        showMessage(saveMessage, 'لطفاً قیمت سایت مرجع انتخاب‌شده را دریافت کنید.');
+                        showMessage(
+                            saveMessage,
+                            'لطفاً قیمت سایت مرجع انتخاب‌شده را دریافت کنید.'
+                        );
 
                         return;
-
                     }
-
                 }
 
                 updateHiddenPrice();
 
                 buyDifferenceValue.value = getBuyDifference();
-
                 sellDifferenceValue.value = getSellDifference();
-
             });
 
-            // Initial values
-
+            // مقداردهی اولیه صفحه
             updateTomanEquivalent(
-
                 manualPriceToman,
-
                 getPriceNumber(manualPrice.value)
-
             );
 
             displayReferencePrice(automaticPriceValue);
@@ -1187,7 +1189,6 @@
             changeMode(currentMode);
 
             updateHiddenPrice();
-
         });
     </script>
 

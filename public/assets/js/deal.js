@@ -221,7 +221,7 @@ function selectPercent(button) {
 }
 
 function showError(message = '') {
-    inputError.textContent = message;
+    inputError.innerHTML = message;
     inputError.classList.toggle('hidden', !message);
 }
 
@@ -264,7 +264,7 @@ function validateDeal(amount, weight) {
     }
 
     if (currentAction === 'buy' && amount > userWalletBalance) {
-        showError('موجودی کیف پول شما برای این معامله کافی نیست.');
+        showError(`موجودی کیف پول شما برای این معامله کافی نیست. <a href="${walletRoute}" class="text-green-400 font-bold hover:underline">افزایش موجودی</a>`);
         updateSubmitButton(false);
         return false;
     }
@@ -432,10 +432,21 @@ weightInput.addEventListener('input', () => {
 
     clearPercentSelection();
 
-    const value = getNumber(weightInput.value);
+    let value = weightInput.value
+        .replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))
+        .replace(/[٠-٩]/g, digit => '٠١٢٣٤٥٦٧٨٩'.indexOf(digit))
+        .replace(/٫/g, '.')
+        .replace(/[^0-9.]/g, '');
+
+    const decimalIndex = value.indexOf('.');
+
+    if (decimalIndex !== -1) {
+        value = value.slice(0, decimalIndex + 1) +
+            value.slice(decimalIndex + 1).replace(/\./g, '');
+    }
 
     isFormattingWeight = true;
-    weightInput.value = value ? formatWeight(value) : '';
+    weightInput.value = value;
     isFormattingWeight = false;
 
     calculateByWeight();

@@ -7,8 +7,6 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
-use Log;
-
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -26,7 +24,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Route::model("user", User::class);
         Gate::define("access", function (User $user, $permissions) {
-            Log::info($permissions);
             return $user->hasAccess($permissions);
         });
     }

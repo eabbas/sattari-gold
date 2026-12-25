@@ -11,7 +11,6 @@ use App\Models\role;
 use App\Models\User;
 use App\Models\creditCard;
 use Illuminate\Http\Request;
-use Log;
 
 class SearchController extends Controller
 {

@@ -10,7 +10,6 @@ use App\Models\pack;
 use Illuminate\Http\Request;
 use App\Models\province_cities;
 use Illuminate\Support\Facades\Auth;
-use Log;
 
 class CartsController extends Controller
 {

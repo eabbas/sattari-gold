@@ -24,7 +24,6 @@ use App\Http\Controllers\TransactionConfirmTimeController;
 use App\Http\Controllers\ContactUsController;
 use App\Http\Controllers\TransactionSettingController;
 use App\Http\Controllers\AboutUsController;
-use App\Http\Controllers\BalanceController;
 use App\Http\Middleware\checkAccess;
 use App\Http\Middleware\checkIsActive;
 use App\Http\Middleware\checkIsApproved;
@@ -329,6 +328,7 @@ Route::group([
 ], function () {
     Route::get('/create', 'create')->name('create');
     Route::post('/store', 'store')->name('store');
+    Route::post('/fetchPrice', 'fetchPrice')->name('fetchPrice');
 });
 
 // price line routes
