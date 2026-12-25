@@ -153,7 +153,7 @@
                             class="group flex w-[28%] flex-col items-center gap-3 sm:w-32 lg:w-36">
 
                             <div
-                                class="aspect-square w-full overflow-hidden rounded-full border border-[#eadbc5] bg-[#faf7f2] p-1.5 shadow-[0_5px_20px_rgba(45,35,20,0.06)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#c3924d] group-hover:shadow-lg">
+                                class="aspect-square w-full overflow-hidden rounded-xl border-1 border-[#eadbc5] bg-[#faf7f2] p-1.5 shadow-[0_5px_20px_rgba(45,35,20,0.06)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#c3924d] group-hover:shadow-lg">
 
                                 <img src="{{ $category->image ? asset('storage/' . $category->image) : asset('assets/img/gold.webp') }}"
                                     class="h-full w-full rounded-full object-cover transition-transform duration-500 group-hover:scale-105"
