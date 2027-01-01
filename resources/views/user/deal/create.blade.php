@@ -790,6 +790,13 @@
 
                     </div>
 
+                    {{-- خطای ورودی --}}
+
+                    <p id="inputError"
+                        class="in-fa hidden text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2.5">
+
+                    </p>
+
                     {{-- ورود مبلغ --}}
 
                     <div>
@@ -903,13 +910,6 @@
 
                     </div>
 
-                    {{-- خطای ورودی --}}
-
-                    <p id="inputError"
-                        class="in-fa hidden text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2.5">
-
-                    </p>
-
                     {{-- توضیحات --}}
 
                     <div>
@@ -924,7 +924,7 @@
 
                         <textarea id="dealDescription" name="description" rows="2"
                             placeholder="در صورت نیاز توضیحات خود را وارد کنید..."
-                            class="w-full border border-gray-200 rounded-xl px-3 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#D6AD60] focus:ring-2 focus:ring-[#D6AD60]/20 transition resize-none"></textarea>
+                            class="w-full border-1 border-gray-200 rounded-xl px-3 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-[#D6AD60] focus:ring-2 focus:ring-[#D6AD60]/20 transition resize-none"></textarea>
 
                     </div>
 
