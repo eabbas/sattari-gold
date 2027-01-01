@@ -149,11 +149,11 @@
 
                         </div>
 
-                        <div>
+                        <div class="w-full flex flex-row items-center gap-3">
 
                             <h2 class="font-bold text-sm text-gray-800">اطلاعیه‌ها</h2>
 
-                            <p class="text-[11px] text-gray-400 mt-1">آخرین اخبار و اطلاع‌رسانی‌ها</p>
+                            <p class="text-[11px] text-gray-400">(آخرین اخبار و اطلاع‌رسانی‌ها)</p>
 
                         </div>
 
