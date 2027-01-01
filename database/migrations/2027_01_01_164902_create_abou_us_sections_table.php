@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('abou_us_sections', function (Blueprint $table) {
+        Schema::create('about_us_sections', function (Blueprint $table) {
             $table->id();
             $table->text('video_path')->nullable();
             $table->text('video_cover')->nullable();
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('abou_us_sections');
+        Schema::dropIfExists('about_us_sections');
     }
 };

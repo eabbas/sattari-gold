@@ -28,6 +28,7 @@ use App\Http\Middleware\checkAccess;
 use App\Http\Middleware\checkIsActive;
 use App\Http\Middleware\checkIsApproved;
 use App\Http\Middleware\checklogin;
+use App\Http\Controllers\AboutUsSectionController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -386,6 +387,15 @@ Route::group([
     Route::post('/store', 'store')->middleware(checkAccess::class . ":manageAboutUs")->name('store');
     Route::get('/edit/{id}', 'edit')->middleware(checkAccess::class . ":manageAboutUs")->name('edit');
     Route::post('/delete', 'delete')->middleware(checkAccess::class . ":manageAboutUs")->name('delete');
+});
+
+Route::group([
+    'prefix'=> 'aboutUsSection',
+    'as'=>'abs.',
+    'controller'=> AboutUsSectionController::class
+], function(){
+    Route::get('/upsert', 'upsert')->name('upsert');
+    Route::post('/set', 'set')->name('set');
 });
 
 // fallback and missing
