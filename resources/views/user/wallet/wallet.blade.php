@@ -699,55 +699,55 @@
 
                                 </div>
                             </div>
+                            <div class="col-span-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                {{-- مبلغ واریزی --}}
+                                <label class="relative block text-sm font-bold text-[#29251F]" for="depositFee">
+                                    مبلغ واریزی
+                                    <span class="text-red-500 text-xs">(اجباری)</span>
 
-                            {{-- مبلغ واریزی --}}
-                            <label class="relative block text-sm font-bold text-[#29251F]" for="depositFee">
-                                مبلغ واریزی
-                                <span class="text-red-500 text-xs">(اجباری)</span>
+                                    <input
+                                        class="mt-2 w-full rounded-xl border border-[#E7E2D9] bg-white py-3.5 pr-4 pl-14 text-sm text-[#29251F] outline-none transition-all placeholder:text-[#A8A29E] focus:border-[#B88A3B] focus:ring-4 focus:ring-[#D6AD60]/10 in-fa"
+                                        type="text"
+                                        inputmode="numeric"
+                                        name="depositFee"
+                                        id="depositFee"
+                                        placeholder="مبلغ را به ریال وارد کنید"
+                                        autocomplete="off"
+                                        required
+                                    >
 
-                                <input
-                                    class="mt-2 w-full rounded-xl border border-[#E7E2D9] bg-white py-3.5 pr-4 pl-14 text-sm text-[#29251F] outline-none transition-all placeholder:text-[#A8A29E] focus:border-[#B88A3B] focus:ring-4 focus:ring-[#D6AD60]/10 in-fa"
-                                    type="text"
-                                    inputmode="numeric"
-                                    name="depositFee"
-                                    id="depositFee"
-                                    placeholder="مبلغ را به ریال وارد کنید"
-                                    autocomplete="off"
-                                    required
-                                >
+                                    <span class="absolute left-4 top-[43px] text-xs font-normal text-[#78716C]">ریال</span>
 
-                                <span class="absolute left-4 top-[43px] text-xs font-normal text-[#78716C]">ریال</span>
+                                    <div class="my-2 flex flex-col gap-1">
+                                        <span class="text-xs font-bold text-[#B88A3B]"></span>
+                                        <span class="text-xs text-red-500"></span>
+                                    </div>
+                                </label>
 
-                                <div class="my-2 flex flex-col gap-1">
-                                    <span class="text-xs font-bold text-[#B88A3B]"></span>
-                                    <span class="text-xs text-red-500"></span>
-                                </div>
-                            </label>
+                                {{-- تصویر فیش --}}
+                                <label class="block text-sm font-bold text-[#29251F]" for="receipt">
+                                    تصویر فیش واریزی
+                                    <span class="text-red-500 text-xs">(اجباری)</span>
 
-                            {{-- تصویر فیش --}}
-                            <label class="block text-sm font-bold text-[#29251F]" for="receipt">
-                                تصویر فیش واریزی
-                                <span class="text-red-500 text-xs">(اجباری)</span>
+                                    <div class="mt-2 flex min-h-[112px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#D6AD60]/50 bg-white px-4 py-4 text-center transition-all hover:border-[#B88A3B] hover:bg-[#FFFCF7]">
+                                        <svg class="size-7 text-[#B88A3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                            <path d="M12 16V4m-5 5 5-5 5 5"/>
+                                            <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+                                        </svg>
+                                        <span class="mt-2 text-xs font-bold text-[#29251F]">انتخاب تصویر فیش</span>
+                                        <span class="mt-1 text-[10px] text-[#78716C]">برای بارگذاری کلیک کنید</span>
+                                    </div>
 
-                                <div class="mt-2 flex min-h-[112px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#D6AD60]/50 bg-white px-4 py-4 text-center transition-all hover:border-[#B88A3B] hover:bg-[#FFFCF7]">
-                                    <svg class="size-7 text-[#B88A3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                                        <path d="M12 16V4m-5 5 5-5 5 5"/>
-                                        <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
-                                    </svg>
-                                    <span class="mt-2 text-xs font-bold text-[#29251F]">انتخاب تصویر فیش</span>
-                                    <span class="mt-1 text-[10px] text-[#78716C]">برای بارگذاری کلیک کنید</span>
-                                </div>
-
-                                <input
-                                    class="w-full mt-2 text-xs text-[#78716C] file:ml-3 file:rounded-lg file:border-0 file:bg-[#F8F5EF] file:px-3 file:py-2 file:text-xs file:font-bold file:text-[#B88A3B] hover:file:bg-[#E7E2D9]"
-                                    type="file"
-                                    name="receipt"
-                                    id="receipt"
-                                    accept="image/*"
-                                    required
-                                >
-                            </label>
-
+                                    <input
+                                        class="w-full mt-2 text-xs text-[#78716C] file:ml-3 file:rounded-lg file:border-0 file:bg-[#F8F5EF] file:px-3 file:py-2 file:text-xs file:font-bold file:text-[#B88A3B] hover:file:bg-[#E7E2D9]"
+                                        type="file"
+                                        name="receipt"
+                                        id="receipt"
+                                        accept="image/*"
+                                        required
+                                    >
+                                </label>
+                            </div>
                         </div>
 
                         {{-- توضیحات --}}
