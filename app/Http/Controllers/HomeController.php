@@ -8,6 +8,7 @@ use App\Models\header;
 use App\Models\logo;
 use App\Models\menu;
 use App\Models\product;
+use App\Models\aboutUsSection;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -27,6 +28,7 @@ class HomeController extends Controller
     public function index()
     {
         $header = header::first();
+        $aboutUsSection = aboutUsSection::first();
         $comments = defaultComments::all();
         $menus = menu::where('parent_id', 0)->where('status', 1)->get();
         $products = product::where('show_in_home', 1)->get();
@@ -58,6 +60,7 @@ class HomeController extends Controller
         // return $products;
         return view('home', [
             'header' => $header,
+            'aboutUsSection' => $aboutUsSection,
             'menus' => $menus,
             'products' => $products,
             'categories' => $categories,

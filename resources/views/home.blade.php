@@ -170,16 +170,42 @@
     @endif
 
     {{-- Introduction --}}
-    <section
-        class="relative mx-auto w-full overflow-hidden bg-gradient-to-b from-[#fff] to-[#fcf8f2] py-12 lg:py-16 2xl:container">
+    
+<section
+    class="relative mx-auto w-full overflow-hidden bg-gradient-to-b from-[#fff] to-[#fcf8f2] py-12 lg:py-16 2xl:container">
 
-        <div class="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#e1a84f]/5 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#e1a84f]/5 blur-3xl"></div>
 
-        <div class="relative mx-auto grid w-11/12 grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">
+    <div class="relative mx-auto grid w-11/12 grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">
 
-            {{-- Video Placeholder --}}
-            <div
-                class="group relative aspect-video w-full overflow-hidden rounded-3xl border border-[#eadbc5] bg-gradient-to-br from-[#f9f0e3] to-[#eee0ca] shadow-[0_15px_35px_rgba(70,50,25,0.08)]">
+        {{-- Video --}}
+        <div
+            class="group relative aspect-video w-full overflow-hidden rounded-3xl border border-[#eadbc5] bg-gradient-to-br from-[#f9f0e3] to-[#eee0ca] shadow-[0_15px_35px_rgba(70,50,25,0.08)]">
+
+            @if($aboutUsSection?->video_path)
+
+                <video
+                    class="h-full w-full object-cover"
+                    controls
+                    preload="metadata"
+                    @if($aboutUsSection->video_cover)
+                        poster="{{ asset('storage/' . $aboutUsSection->video_cover) }}"
+                    @endif>
+
+                    <source src="{{ asset('storage/' . $aboutUsSection->video_path) }}">
+
+                    مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+
+                </video>
+
+            @elseif($aboutUsSection?->video_cover)
+
+                <img
+                    src="{{ asset('storage/' . $aboutUsSection->video_cover) }}"
+                    alt="{{ $aboutUsSection->title ?? 'معرفی ستاری گلد' }}"
+                    class="h-full w-full object-cover">
+
+            @else
 
                 <div class="absolute inset-0 flex flex-col items-center justify-center gap-4">
 
@@ -198,42 +224,56 @@
                     </span>
 
                 </div>
-            </div>
 
-            {{-- Introduction Text --}}
-            <div class="flex flex-col gap-4 lg:pr-5">
+            @endif
 
-                <span class="flex items-center gap-2 text-xs font-bold text-[#c3924d] sm:text-sm">
-                    <span class="h-1.5 w-7 rounded-full bg-[#c3924d]"></span>
-                    آشنایی با ستاری گلد
-                </span>
-
-                <h2 class="text-xl font-bold leading-[1.9] text-gray-800 sm:text-2xl lg:text-3xl">
-                    همراه مطمئن شما در مسیر سرمایه‌گذاری طلا
-                </h2>
-
-                <p class="text-justify text-xs leading-8 text-gray-600 sm:text-sm sm:leading-9 lg:text-base">
-                    در ستاری گلد تلاش می‌کنیم تجربه‌ای ساده، شفاف و مطمئن از خرید و فروش طلا برای شما فراهم کنیم.
-                    هدف ما ایجاد بستری قابل اعتماد است تا بتوانید با آگاهی بیشتر برای سرمایه خود تصمیم بگیرید
-                    و با خیالی آسوده مسیر سرمایه‌گذاری خود را دنبال کنید.
-                </p>
-
-                <a href="{{ route('aboutUs.aboutUs') }}"
-                    class="group flex w-fit items-center gap-2 rounded-full bg-gradient-to-b from-[#e3ab5a] to-[#a56920] px-5 py-3 text-xs font-bold text-white shadow-lg shadow-[#a56920]/15 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#a56920]/20 sm:text-sm">
-
-                    آشنایی بیشتر با ما
-
-                    <svg class="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 24 24"
-                        fill="none">
-                        <path d="M19 12H5m0 0 7-7m-7 7 7 7" stroke="currentColor" stroke-width="1.7"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-
-                </a>
-
-            </div>
         </div>
-    </section>
+
+
+        {{-- Introduction Text --}}
+        <div class="flex flex-col gap-4 lg:pr-5">
+
+            <span class="flex items-center gap-2 text-xs font-bold text-[#c3924d] sm:text-sm">
+
+                <span class="h-1.5 w-7 rounded-full bg-[#c3924d]"></span>
+
+                {{ $aboutUsSection?->title ?? 'آشنایی با ستاری گلد' }}
+
+            </span>
+
+
+            <h2 class="text-xl font-bold leading-[1.9] text-gray-800 sm:text-2xl lg:text-3xl">
+
+                {{ $aboutUsSection?->main_title ?? 'همراه مطمئن شما در مسیر سرمایه‌گذاری طلا' }}
+
+            </h2>
+
+
+            <p class="text-justify text-xs leading-8 text-gray-600 sm:text-sm sm:leading-9 lg:text-base">
+
+                {{ $aboutUsSection?->description ?? 'در ستاری گلد تلاش می‌کنیم تجربه‌ای ساده، شفاف و مطمئن از خرید و فروش طلا برای شما فراهم کنیم. هدف ما ایجاد بستری قابل اعتماد است تا بتوانید با آگاهی بیشتر برای سرمایه خود تصمیم بگیرید و با خیالی آسوده مسیر سرمایه‌گذاری خود را دنبال کنید.' }}
+
+            </p>
+
+
+            <a href="{{ $aboutUsSection?->buttonLink ?: route('aboutUs.aboutUs') }}"
+                class="group flex w-fit items-center gap-2 rounded-full bg-gradient-to-b from-[#e3ab5a] to-[#a56920] px-5 py-3 text-xs font-bold text-white shadow-lg shadow-[#a56920]/15 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#a56920]/20 sm:text-sm">
+
+                {{ $aboutUsSection?->buttonText ?? 'آشنایی بیشتر با ما' }}
+
+                <svg class="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1" viewBox="0 0 24 24"
+                    fill="none">
+                    <path d="M19 12H5m0 0 7-7m-7 7 7 7" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
 
     {{-- Products --}}
     <section class="mx-auto w-full bg-white py-12 lg:py-16 2xl:container">
