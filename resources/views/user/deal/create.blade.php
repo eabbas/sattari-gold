@@ -793,7 +793,7 @@
                     {{-- خطای ورودی --}}
 
                     <p id="inputError"
-                        class="in-fa hidden text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2.5">
+                        class="in-fa hidden text-xs text-red-600 border border-red-100 rounded-lg px-3 py-2.5">
 
                     </p>
 

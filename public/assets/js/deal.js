@@ -264,7 +264,7 @@ function validateDeal(amount, weight) {
     }
 
     if (currentAction === 'buy' && amount > userWalletBalance) {
-        showError(`موجودی کیف پول شما برای این معامله کافی نیست. <a href="${walletRoute}" class="text-green-400 font-bold hover:underline">افزایش موجودی</a>`);
+        showError(`موجودی کیف پول شما برای این معامله کافی نیست. <a href="${walletRoute}" class="text-gray-800 p-1.5 bg-gray-100 shadow-sm font-bold hover:underline rounded-md">افزایش موجودی</a>`);
         updateSubmitButton(false);
         return false;
     }

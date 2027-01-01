@@ -20,7 +20,7 @@
 
         {{-- پیام موفقیت --}}
         @if(session('success'))
-            <div class="mb-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+            <div class="modal mb-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
                 {{ session('success') }}
             </div>
         @endif
