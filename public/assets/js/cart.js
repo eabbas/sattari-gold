@@ -152,14 +152,15 @@ function setCount(btn) {
                 }
             })
             if (window.currentPage == 'cart') {
-                console.log('first-condition')
+                
                 document.querySelectorAll('.cartPages').forEach(item => {
                     if (item.dataset.productId == productId) {
-                        console.log('second-condition')
                         item.remove()
-                        location.assign(url)
                     }
                 })
+                if(localProducts.length == 0){
+                    location.assign(url)
+                }
             }
         } else {
             let parentItem = btn.closest('.parentItem')
